@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>세림원예 · 그린오피스케어</title>
+<meta name="description" content="세림원예는 2001년부터 대형 오피스의 관엽화분 유지관리와 보식 납품, 조경·공간 시공, 대외용 단품 화분과 경조화환을 맡아 온 그린오피스 전문 기업입니다.">
+<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1611" media="(prefers-color-scheme: dark)">
+<style>
+  :root{
+    --paper:#FAF8F3;
+    --paper-2:#F3EFE6;
+    --ink:#1B4332;
+    --ink-strong:#12291F;
+    --ink-soft:#5A6B5F;
+    --green:#1B4332;
+    --green-2:#2D6A4F;
+    --gold:#C9A96E;
+    --gold-soft:#E2CFA6;
+    --line:rgba(27,67,50,.14);
+    --line-strong:rgba(27,67,50,.26);
+    --card:#FFFFFF;
+    --shadow:0 18px 44px -28px rgba(18,41,31,.45);
+    --hero-veil:radial-gradient(82% 66% at 50% 54%, rgba(7,17,12,.82) 0%, rgba(7,17,12,.64) 58%, rgba(7,17,12,.34) 100%);
+    --radius:18px;
+    --maxw:1180px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0D1611;
+      --paper-2:#111F18;
+      --ink:#EDE7D9;
+      --ink-strong:#F7F2E6;
+      --ink-soft:#9FB0A4;
+      --green:#2D6A4F;
+      --green-2:#40916C;
+      --gold:#D6BB86;
+      --gold-soft:#8A7549;
+      --line:rgba(237,231,217,.14);
+      --line-strong:rgba(237,231,217,.26);
+      --card:#12201A;
+      --shadow:0 18px 44px -28px rgba(0,0,0,.8);
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px;
+    line-height:1.72;
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    overflow-x:clip;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  [hidden]{display:none!important}
+  h1,h2,h3,h4{font-family:Hahmlet,"Nanum Myeongjo",serif;font-weight:600;letter-spacing:-.02em;line-height:1.28;margin:0}
+  p{margin:0}
+
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .serif{font-family:Hahmlet,"Nanum Myeongjo",serif}
+  .latin{font-family:"Barlow Condensed","Pretendard",sans-serif;letter-spacing:.3em;text-transform:uppercase;font-weight:500}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    padding-top:env(safe-area-inset-top);
+    background:var(--paper);
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    -webkit-backdrop-filter:saturate(150%) blur(14px);
+    backdrop-filter:saturate(150%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:14px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .txt{min-width:0;overflow:hidden}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand b{font-family:Hahmlet,serif;font-size:19px;font-weight:600;letter-spacing:.02em;display:block;line-height:1.1;white-space:nowrap;color:var(--ink-strong)}
+  .brand .sub{display:block;font-size:8.5px;color:var(--ink-soft);letter-spacing:.24em;line-height:1.5;white-space:nowrap;font-family:"Barlow Condensed",Pretendard,sans-serif}
+  .hide-sm{display:none}
+  @media (min-width:900px){ .hide-sm{display:inline} }
+  nav.top{display:none;margin-left:auto;gap:24px;font-size:13.5px;color:var(--ink-soft)}
+  nav.top a{position:relative;padding:4px 0}
+  nav.top a:hover{color:var(--ink)}
+  .call-btn{
+    margin-left:auto;display:inline-flex;align-items:center;gap:7px;
+    border:1px solid var(--line-strong);border-radius:999px;
+    padding:8px 15px;font-size:13px;font-weight:600;color:var(--ink);
+    white-space:nowrap;
+  }
+  .call-btn svg{width:14px;height:14px}
+  .call-btn:active{transform:scale(.98)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:#0B1B14;color:#F6F1E4;isolation:isolate}
+  .hero-bg{position:absolute;inset:0;overflow:hidden}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;opacity:.95}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:var(--hero-veil)}
+  .hero-inner{
+    position:relative;z-index:2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    min-height:min(64vh,520px);
+    padding:calc(58px + env(safe-area-inset-top)) 22px 60px;
+  }
+  .hero-copy{position:relative;z-index:3;min-width:0;max-width:720px}
+  .hero-copy>*{animation:copyIn .95s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*:nth-child(1){animation-delay:.1s}
+  .hero-copy>*:nth-child(2){animation-delay:.2s}
+  .hero-copy>*:nth-child(3){animation-delay:.32s}
+  .hero-copy>*:nth-child(4){animation-delay:.42s}
+  @keyframes copyIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .eyebrow{
+    font-size:10px;letter-spacing:.26em;color:var(--gold-soft);
+    margin-bottom:20px;text-indent:.13em;
+  }
+  .hero h1{
+    font-size:clamp(31px,7.6vw,50px);line-height:1.26;color:#FBF7EC;
+    text-wrap:balance;text-shadow:0 2px 26px rgba(0,0,0,.38);
+  }
+  .hero h1 em{font-style:normal;color:var(--gold-soft)}
+  .hero .lead{
+    margin:22px auto 0;max-width:31em;font-size:14.5px;line-height:1.92;
+    color:rgba(248,244,233,.88);font-weight:300;word-break:keep-all;text-wrap:pretty;
+    text-shadow:0 1px 16px rgba(0,0,0,.45);
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;
+    border:1px solid transparent;transition:transform .15s ease,background .2s ease;
+    min-height:46px;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-gold{background:var(--gold);color:#20170A;border-color:var(--gold)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#F6F1E4;border-color:rgba(255,255,255,.38)}
+  .btn svg{width:15px;height:15px}
+
+  /* fact strip */
+  .facts{border-bottom:1px solid var(--line);background:var(--paper)}
+  .facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+  .facts li{padding:22px 8px 22px 0}
+  .facts li:nth-child(n+3){border-top:1px solid var(--line)}
+  .facts li:nth-child(even){padding-left:20px}
+  .facts b{display:block;font-family:Hahmlet,serif;font-size:20px;font-weight:600;line-height:1.3}
+  .facts span{display:block;font-size:11.5px;color:var(--ink-soft);letter-spacing:.02em;margin-top:4px;word-break:keep-all}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .sec{padding:70px 0}
+  .sec-head{margin-bottom:32px}
+  .sec-label{
+    display:flex;align-items:center;gap:10px;
+    font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold);font-family:"Barlow Condensed",Pretendard,sans-serif;font-weight:600;
+    margin-bottom:14px;
+  }
+  .sec-label i{display:block;width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg);flex:none}
+  .sec-head h2{font-size:clamp(25px,6.6vw,34px)}
+  .sec-head p{margin-top:12px;color:var(--ink-soft);font-size:14.5px;max-width:40em;line-height:1.85;font-weight:300;word-break:keep-all}
+
+  /* greeting */
+  .greet{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .greet-grid{display:grid;gap:30px}
+  .quote{
+    font-family:Hahmlet,serif;font-size:clamp(22px,5.6vw,30px);line-height:1.55;
+    letter-spacing:-.02em;color:var(--ink-strong);
+  }
+  .quote span{color:var(--gold)}
+  .greet-body{margin-top:22px;color:var(--ink-soft);font-size:14.5px;line-height:1.95;font-weight:300}
+  .greet-body p+p{margin-top:14px}
+  .greet-body b{color:var(--ink);font-weight:600}
+  .sign{display:flex;align-items:center;gap:12px;margin-top:26px}
+  .sign b{font-family:Hahmlet,serif;font-size:17px;letter-spacing:.04em}
+  .sign em{font-style:normal;font-size:11px;letter-spacing:.24em;color:var(--ink-soft);font-family:"Barlow Condensed",sans-serif}
+  .sign .seal{
+    width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;
+    display:grid;place-items:center;color:var(--gold);flex:none;
+  }
+  .greet-photo{position:relative}
+  .greet-photo img{width:100%;border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3.2;object-fit:cover;position:relative;z-index:1}
+  .greet-photo::after{
+    content:"";position:absolute;inset:12px -12px -12px 12px;
+    border:1px solid var(--gold);border-radius:var(--radius);opacity:.55;
+  }
+
+  /* business */
+  .biz{display:grid;gap:16px}
+  .biz-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .biz-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .biz-photo{aspect-ratio:16/10;overflow:hidden;background:var(--paper-2)}
+  .biz-photo img{width:100%;height:100%;object-fit:cover}
+  /* 03 경조화환: 세로로 긴 화환 사진이 잘리지 않게 전체를 담고, 양옆은 사진을 번지게 깐 배경으로 채움 */
+  .biz-photo-full{position:relative;background:#141815;isolation:isolate}
+  .biz-photo-full::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background-image:url("img/wreath-congrats-set.jpg");
+    background-size:cover;background-position:50% 50%;
+    filter:blur(26px) saturate(1.1) brightness(.55);
+    transform:scale(1.2);
+  }
+  .biz-photo-full::after{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:radial-gradient(115% 105% at 50% 48%, rgba(6,10,8,0) 30%, rgba(6,10,8,.40) 70%, rgba(6,10,8,.78) 100%);
+  }
+  .biz-photo-full img{position:relative;z-index:1;object-fit:contain;object-position:50% 50%}
+  .biz-body{padding:22px 20px 24px;position:relative;flex:1;display:flex;flex-direction:column}
+  .biz-no{
+    position:absolute;top:18px;right:20px;font-family:"Barlow Condensed",sans-serif;
+    font-size:11px;letter-spacing:.22em;color:var(--gold);
+  }
+  .biz-body h3{font-size:20px;margin-bottom:10px;line-height:1.38;padding-right:34px}
+  .biz-body p{font-size:13.8px;color:var(--ink-soft);line-height:1.85;font-weight:300;word-break:keep-all}
+  .biz-tags{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .biz-tags li{
+    font-size:11.5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;
+    color:var(--ink-soft);letter-spacing:-.01em;white-space:nowrap;
+  }
+  .biz-link{
+    margin-top:auto;padding-top:18px;display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:600;color:var(--green-2);align-self:flex-start;
+  }
+  .biz-link svg{width:12px;height:12px}
+  .biz-link span{border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+  /* care strip */
+  .care{
+    margin-top:16px;display:flex;gap:14px;align-items:flex-start;
+    padding:20px 20px;border:1px dashed var(--line-strong);border-radius:var(--radius);
+    background:var(--paper-2);
+  }
+  .care svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:3px}
+  .care b{display:block;font-size:14px;font-family:Hahmlet,serif;color:var(--ink-strong)}
+  .care p{font-size:12.8px;color:var(--ink-soft);line-height:1.8;margin-top:4px;font-weight:300;word-break:keep-all}
+
+  /* process */
+  .process{background:var(--green);color:#EFF3EA;position:relative;overflow:hidden}
+  @media (prefers-color-scheme: dark){ .process{background:#0A1710} }
+  .process::before{
+    content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;
+    border:1px solid rgba(201,169,110,.28);border-radius:50%;
+  }
+  .process .sec-label{color:var(--gold-soft)}
+  .process .sec-head h2{color:#FBF7EC}
+  .process .sec-head p{color:rgba(239,243,234,.72)}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:2px;position:relative}
+  .steps li{position:relative;padding:20px 0 20px 58px;border-top:1px solid rgba(201,169,110,.22)}
+  .steps li:first-child{border-top:0}
+  .steps .n{
+    position:absolute;left:0;top:20px;width:38px;height:38px;border-radius:50%;
+    border:1px solid rgba(201,169,110,.45);display:grid;place-items:center;
+    font-family:"Barlow Condensed",sans-serif;font-size:14px;color:var(--gold-soft);letter-spacing:.06em;
+  }
+  .steps h4{font-size:17px;color:#FBF7EC;margin-bottom:5px;font-family:Hahmlet,serif}
+  .steps p{font-size:13.3px;color:rgba(239,243,234,.7);font-weight:300;line-height:1.8}
+
+  /* ---------- portfolio ---------- */
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{
+    flex:none;padding:10px 17px;border-radius:999px;border:1px solid var(--line-strong);
+    font-size:13.5px;color:var(--ink-soft);background:transparent;white-space:nowrap;
+    transition:all .2s ease;
+  }
+  .tabs button .n{font-size:11px;opacity:.6;margin-left:5px;font-family:"Barlow Condensed",sans-serif}
+  .tabs button[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#FBF7EC}
+  .tabs button[aria-selected="true"] .n{opacity:.75}
+  @media (prefers-color-scheme: dark){ .tabs button[aria-selected="true"]{background:var(--green-2);border-color:var(--green-2);color:#0D1611} }
+
+  .chips{display:flex;gap:7px;overflow-x:auto;margin-bottom:20px;padding-bottom:2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{
+    flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-soft);background:var(--card);
+  }
+  .chips button[aria-pressed="true"]{
+    border-color:var(--gold);color:var(--ink-strong);font-weight:600;
+    background:color-mix(in srgb, var(--gold) 15%, transparent);
+  }
+
+  .gal{columns:2;column-gap:12px}
+  .card{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 12px;display:block}
+  .card-btn{
+    display:block;width:100%;padding:0;line-height:0;
+    border-radius:14px;overflow:hidden;background:var(--paper-2);
+    border:1px solid var(--line);
+  }
+  .card-btn img{width:100%;height:auto;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .card-btn img{transform:scale(1.035)}
+  .card figcaption{padding:9px 3px 16px}
+  .card strong{display:block;font-size:12.8px;font-weight:600;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+  .card small{display:block;font-size:10px;color:var(--ink-soft);letter-spacing:.02em;margin-top:3px;line-height:1.5}
+  /* 경조화환 갤러리: 축하·근조 화환 사진 영역을 같은 비율(3:4)로 맞춰 두 카드 높이를 일치시킴.
+     화환은 세로로 길어 잘라내지 않고 전체가 보이게 담고(contain), 남는 양옆은 어두운 톤으로 채움 */
+  .card[data-cat="wreath"] .card-btn{aspect-ratio:3 / 4;background:#141815}
+  .card[data-cat="wreath"] .card-btn img{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+
+  .gal-note{
+    margin-top:22px;display:flex;gap:12px;align-items:flex-start;
+    padding:16px 18px;border:1px dashed var(--line-strong);border-radius:14px;
+    font-size:12.6px;color:var(--ink-soft);line-height:1.85;background:var(--paper-2);
+  }
+  .gal-note svg{width:17px;height:17px;color:var(--gold);flex:none;margin-top:2px}
+
+  /* clients */
+  .clients{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid-cli{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .grid-cli li{background:var(--paper);padding:18px 14px;min-height:88px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .grid-cli b{font-size:13.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+  .grid-cli span{font-size:9.5px;letter-spacing:.22em;color:var(--gold);font-family:"Barlow Condensed",sans-serif;font-weight:600}
+  .grid-cli li.more{background:var(--green);color:#F3F6EE}
+  @media (prefers-color-scheme: dark){ .grid-cli li.more{background:var(--green)} .grid-cli li.more span{color:var(--gold-soft)} }
+
+  /* contact */
+  .contact-grid{display:grid;gap:26px}
+  .info-table{width:100%;border-collapse:collapse;font-size:13.6px}
+  .info-table th,.info-table td{padding:13px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  .info-table th{width:6.4em;color:var(--ink-soft);font-weight:500;letter-spacing:.02em;white-space:nowrap;font-size:12.5px}
+  .info-table td{font-weight:500;color:var(--ink);word-break:keep-all}
+  .info-table tr:last-child th,.info-table tr:last-child td{border-bottom:0}
+  .contact-card{
+    background:var(--green);color:#F3F6EE;border-radius:var(--radius);
+    padding:28px 24px 26px;position:relative;overflow:hidden;
+  }
+  @media (prefers-color-scheme: dark){ .contact-card{background:#12251C;border:1px solid var(--line-strong)} }
+  .contact-card::after{
+    content:"";position:absolute;right:-50px;bottom:-70px;width:200px;height:200px;
+    border:1px solid rgba(201,169,110,.3);border-radius:50%;
+  }
+  .contact-card h3{font-size:22px;color:#FBF7EC;margin-bottom:8px}
+  .contact-card p{font-size:13px;color:rgba(243,246,238,.74);position:relative;line-height:1.8;font-weight:300;word-break:keep-all}
+  .contact-lines{margin:22px 0 0;display:grid;gap:10px;position:relative}
+  .contact-lines a{
+    display:flex;align-items:center;gap:12px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-radius:12px;padding:13px 15px;transition:background .2s ease;
+  }
+  .contact-lines a:active{background:rgba(255,255,255,.14)}
+  .contact-lines svg{width:17px;height:17px;color:var(--gold-soft);flex:none}
+  .contact-lines b{display:block;font-size:14.5px;font-weight:600;letter-spacing:.01em;color:#FBF7EC}
+  .contact-lines small{display:block;font-size:10.5px;color:rgba(243,246,238,.6);letter-spacing:.14em;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase}
+
+  .dir{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}
+  .dir h4{font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .dir h4 svg{width:15px;height:15px;color:var(--green-2)}
+  .dir p{font-size:13.2px;color:var(--ink-soft);line-height:1.8;font-weight:300}
+  .dir-links{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .dir-links a{
+    font-size:12px;padding:7px 13px;border-radius:999px;border:1px solid var(--line-strong);
+    color:var(--ink);display:inline-flex;align-items:center;gap:6px;
+  }
+  .dir-links a svg{width:12px;height:12px}
+
+  /* footer */
+  footer.site{background:var(--paper-2);border-top:1px solid var(--line);padding:34px 0 calc(28px + env(safe-area-inset-bottom))}
+  .foot-top{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+  .foot-brand{display:flex;align-items:center;gap:10px}
+  .foot-brand svg{width:26px;height:26px}
+  .foot-brand b{font-family:Hahmlet,serif;font-size:16px;display:block;line-height:1.2;color:var(--ink-strong)}
+  .foot-brand .bwrap{display:block;font-size:8px;letter-spacing:.24em;color:var(--ink-soft)}
+  .foot-meta{font-size:11.5px;color:var(--ink-soft);line-height:1.95;font-weight:300}
+  .foot-copy{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  .foot-copy small{font-size:10.5px;letter-spacing:.16em;color:var(--ink-soft);font-family:"Barlow Condensed",sans-serif;text-transform:uppercase}
+  .feedback{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--ink);
+    border:1px solid var(--line-strong);border-radius:999px;padding:8px 14px;background:var(--paper);
+  }
+  .feedback svg{width:13px;height:13px;color:var(--gold)}
+
+  /* mobile action bar */
+  .mobile-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:45;
+    display:flex;gap:8px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+    background:var(--paper);
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+  }
+  .mobile-bar a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:46px;border-radius:12px;font-size:13.5px;font-weight:600;
+  }
+  .mobile-bar a.primary{background:var(--green);color:#FBF7EC;flex:1.4}
+  @media (prefers-color-scheme: dark){ .mobile-bar a.primary{background:var(--green-2);color:#0D1611} }
+  .mobile-bar a.ghost{border:1px solid var(--line-strong);color:var(--ink)}
+  .mobile-bar svg{width:15px;height:15px}
+
+  /* lightbox */
+  .lb{
+    position:fixed;inset:0;z-index:80;display:none;
+    background:rgba(8,16,12,.95);
+    padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+    overflow-y:auto;
+  }
+  .lb.open{display:block}
+  .lb-panel{max-width:960px;margin:0 auto;text-align:center;padding-top:44px}
+  .lb-imgwrap{display:flex;justify-content:center;align-items:center}
+  .lb img{max-width:100%;max-height:64vh;border-radius:10px;object-fit:contain}
+  .lb-cap{color:#F2ECDE;margin-top:16px}
+  .lb-cap strong{display:block;font-family:Hahmlet,serif;font-size:17px;font-weight:600;letter-spacing:-.01em;color:#FBF7EC}
+  .lb-cap small{display:block;color:var(--gold-soft);font-size:10.5px;letter-spacing:.18em;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;margin-top:5px}
+  .lb-cap p{font-size:13px;color:rgba(242,236,222,.78);line-height:1.85;max-width:34em;margin:10px auto 0;font-weight:300;word-break:keep-all}
+  .lb-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+  .lb-bar button{
+    width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+    display:grid;place-items:center;color:#F2ECDE;
+  }
+  .lb-bar button svg{width:16px;height:16px}
+  .lb-count{font-size:11px;letter-spacing:.2em;color:rgba(242,236,222,.55);font-family:"Barlow Condensed",sans-serif}
+  .lb-close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;color:#F2ECDE;position:fixed}
+  .lb-close svg{width:16px;height:16px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .card-btn img{transition:none}
+    .hero-copy>*{animation:none!important;opacity:1!important;transform:none!important}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- wide ---------- */
+  @media (min-width:560px){
+    .gal{columns:3}
+  }
+  @media (min-width:720px){
+    .wrap{padding:0 34px}
+    .facts ul{grid-template-columns:repeat(4,1fr)}
+    .facts li{border-top:0!important;padding:26px 12px}
+    .facts li:nth-child(even){padding-left:12px}
+    .facts li:first-child{padding-left:0}
+    .facts li:last-child{padding-right:0}
+    .facts b{font-size:22px}
+    .hero-inner{padding:calc(84px + env(safe-area-inset-top)) 34px 76px;min-height:min(68vh,580px)}
+    .mobile-bar{display:none}
+    footer.site{padding-bottom:34px}
+    body{padding-bottom:0}
+    .gal{columns:3;column-gap:16px}
+    .card{margin-bottom:16px}
+    .grid-cli{grid-template-columns:repeat(5,1fr)}
+  }
+  @media (min-width:900px){
+    nav.top{display:flex}
+    .call-btn{margin-left:0}
+    .hero-inner{min-height:min(78vh,700px);padding:calc(96px + env(safe-area-inset-top)) 34px 96px}
+    .hero h1{font-size:clamp(40px,4.4vw,58px)}
+    .hero .lead{font-size:15.5px;margin-top:24px}
+    .eyebrow{font-size:11px;margin-bottom:24px}
+    .hero-cta{margin-top:38px;gap:12px}
+    .bar{height:72px}
+    .sec{padding:98px 0}
+    .greet-grid{grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+    .biz{grid-template-columns:repeat(3,1fr);gap:20px}
+    .steps{grid-template-columns:repeat(4,1fr);gap:26px}
+    .steps li{border-top:1px solid rgba(201,169,110,.22);padding:24px 0 0 0}
+    .steps li:first-child{border-top:1px solid rgba(201,169,110,.22)}
+    .steps .n{position:static;margin-bottom:16px}
+    .contact-grid{grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+    .gal{columns:4}
+    .sec-head h2{font-size:38px}
+    .lb img{max-height:70vh}
+  }
+  @media (max-width:719px){
+    body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  }
+  @media (max-width:379px){
+    .brand .sub{letter-spacing:.14em;font-size:8px}
+    .call-btn{padding:8px 11px;font-size:12px}
+    .brand svg{width:26px;height:26px}
+    .gal{column-gap:8px}
+    .card{margin-bottom:10px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M7 27C7 18.7 13.7 12 22 12c3.7 0 7 1.3 9.6 3.5C31 24.2 25.7 30 18.6 30c-4.6 0-8.6-1.2-11.6-3Z" fill="currentColor" opacity=".92" style="color:var(--green-2)"/>
+        <path d="M6.5 33.5C10 31 12 27.6 12 23.6" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="txt">
+        <b>세림원예</b>
+        <span class="sub">SERIM HORTICULTURE<span class="hide-sm"> · GREEN OFFICE CARE</span></span>
+      </span>
+    </div>
+    <nav class="top">
+      <a href="#about">회사소개</a>
+      <a href="#service">사업분야</a>
+      <a href="#portfolio">작업사진</a>
+      <a href="#clients">주요고객사</a>
+      <a href="#contact">문의</a>
+    </nav>
+    <a class="call-btn" href="tel:02-529-8280">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.5v3a2.6 2.6 0 0 1-2.9 2.6C10.6 19.4 4.6 13.4 4 5.9A2.6 2.6 0 0 1 6.6 3Z"/></svg>
+      02-529-8280
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="img/hero-ceiling-hanging.jpg" alt="오피스 아트리움 천장에 늘어뜨린 행잉 플랜트" fetchpriority="high">
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow latin">Green Office Care · Since 2001</div>
+        <h1>공간 인테리어의<br><em>마침표</em></h1>
+        <p class="lead">2001년부터 대형 오피스의 관엽화분 유지관리와 보식 납품, 조경·공간 시공을 해온 세림원예입니다. 공간에 맞춘 설계부터 정기 방문 관리까지 한 곳에서 책임집니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="tel:02-529-8280">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.5v3a2.6 2.6 0 0 1-2.9 2.6C10.6 19.4 4.6 13.4 4 5.9A2.6 2.6 0 0 1 6.6 3Z"/></svg>
+            전화 상담
+          </a>
+          <a class="btn btn-ghost" href="#portfolio">작업사진 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <div class="facts">
+    <div class="wrap">
+      <ul>
+        <li><b>2001</b><span>최초 설립 · 25년째 오피스 녹화</span></li>
+        <li><b>10곳+</b><span>SK 텔레콤·포스코 등 주요 고객사</span></li>
+        <li><b>3가지</b><span>시공 · 단품 화분 · 경조화환</span></li>
+        <li><b>4단계</b><span>진단부터 유지관리까지 케어</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="sec greet" id="about">
+    <div class="wrap greet-grid">
+      <div class="reveal">
+        <div class="sec-label"><i></i>Greeting</div>
+        <p class="quote">신뢰를 기반으로<br>고객과 함께 <span>성장</span>하겠습니다.</p>
+        <div class="greet-body">
+          <p>세림원예는 대형 오피스의 사무공간에 원예식물을 활용한 <b>그린오피스 통합 케어 솔루션</b>을 제공하는 회사입니다. 사무환경이 단순한 업무 공간을 넘어 사람의 창의성과 생산성을 키우는 공간으로 바뀌는 흐름에 맞춰, 자연의 아름다움과 관리의 기술을 함께 담아 왔습니다.</p>
+          <p>공간의 채광과 동선, 근무 환경을 살핀 맞춤형 배치와 계절에 맞춘 관리로 식물이 늘 제 상태를 유지하도록 합니다. 2001년 첫 거래처에서 시작해 지금도 같은 자리에서 함께하는 고객사들이 그 결과를 말해 줍니다.</p>
+        </div>
+        <div class="sign">
+          <div class="seal">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:22px;height:22px"><path d="M4.5 16.5C4.5 10.7 9.6 6 16 6c3 0 5.6 1 7.3 2.6-1 6.6-5.6 10.9-11.2 10.9-3.1 0-5.9-.9-7.6-2Z" fill="currentColor" opacity=".9"/><path d="M4 21c2.4-1.8 3.6-4.2 3.6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <b>김치완</b>
+            <em>대표 · SERIM HORTICULTURE</em>
+          </div>
+        </div>
+      </div>
+      <div class="greet-photo reveal">
+        <img src="img/work-lobby-bench.jpg" alt="로비 벤치 위에 연출한 테라코타 화분과 수목">
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section class="sec" id="service">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label"><i></i>Business Area</div>
+        <h2>세림원예가 하는 세 가지 일</h2>
+        <p>공간을 만드는 시공, 자리마다 들이는 화분, 그리고 경조 자리에 보내는 화환입니다. 세 갈래 모두 같은 마음의 사람이 끝까지 맡습니다.</p>
+      </div>
+      <div class="biz">
+        <article class="biz-card reveal">
+          <div class="biz-photo"><img src="img/work-eco-atrium.jpg" alt="유리 케이스 안에 관엽과 행잉 플랜트를 담은 공용공간 에코리움" loading="lazy"></div>
+          <div class="biz-body">
+            <span class="biz-no latin">01</span>
+            <h3>조경 · 공간 시공</h3>
+            <p>오피스 플랜터와 파티션, 벽면 녹화와 천장 행잉, 선반 조경부터 야외 정원과 라운지·시즌 연출까지. 현장을 실측해 배치를 잡고 공간에 맞춰 시공합니다.</p>
+            <ul class="biz-tags">
+              <li>오피스 플랜터 · 파티션</li>
+              <li>벽면녹화 · 천장 행잉 · 선반</li>
+              <li>야외 정원 · 라운지 · 시즌 연출</li>
+            </ul>
+            <button class="biz-link" type="button" data-goto="build">
+              <span>시공 사진 보기</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="biz-card reveal">
+          <div class="biz-photo"><img src="img/plant-white-ceramic.jpg" alt="유리벽 앞 화이트 세라믹 화분의 대형 관엽" loading="lazy"></div>
+          <div class="biz-body">
+            <span class="biz-no latin">02</span>
+            <h3>대외용 단품 화분</h3>
+            <p>중·대형 관엽화분을 비롯해 난과 선물용 화분, 시즌 화분까지. 공간의 마감과 크기에 맞춰 화분을 골라 준비해 드립니다.</p>
+            <ul class="biz-tags">
+              <li>중·대형 관엽화분</li>
+              <li>난 · 선물 화분</li>
+              <li>시즌 화분</li>
+            </ul>
+            <button class="biz-link" type="button" data-goto="plant">
+              <span>단품 화분 보기</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="biz-card reveal">
+          <div class="biz-photo biz-photo-full"><img src="img/wreath-congrats-set.jpg" alt="축하 문구를 단 리본과 함께 세워진 3단 축하화환" loading="lazy"></div>
+          <div class="biz-body">
+            <span class="biz-no latin">03</span>
+            <h3>경조화환</h3>
+            <p>개업과 취임 자리에 보내는 축하화환, 조문 자리의 근조화환을 준비합니다. 전달 시간과 장소를 맞춰 여러 개를 한 번에 보내는 자리도 함께 전달 드립니다.</p>
+            <ul class="biz-tags">
+              <li>축하화환</li>
+              <li>근조화환</li>
+            </ul>
+            <button class="biz-link" type="button" data-goto="wreath">
+              <span>화환 사진 보기</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="care reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-2.6-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7.4-7 10Z"/><path d="M12 11v6M9 14h6"/></svg>
+        <div>
+          <b>화분 유지관리 · 보식 교체</b>
+          <p>세 가지 일 모두에 정기 방문 관리가 붙습니다. 물과 영양, 병해충과 잎 손질을 주기대로 살피고, 상태가 나빠진 화분은 보식·교체로 채워 둡니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label"><i></i>04 · Care Process</div>
+        <h2>4단계 전문 케어 프로세스</h2>
+        <p>문의 한 통에서 시작해 상담 · 시공 · 관리까지 같은 담당자가 책임을 다합니다.</p>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span class="n">01</span><h4>상담 · 현장 진단</h4><p>공간 규모와 채광, 동선을 확인하고 현재 식물의 상태를 점검합니다.</p></li>
+        <li class="reveal"><span class="n">02</span><h4>설계 · 제안</h4><p>배치 계획과 수량·규격을 정하고, 수종과 화분을 골라 제안합니다.</p></li>
+        <li class="reveal"><span class="n">03</span><h4>시공 · 납품</h4><p>화분과 식물을 납품·시공하고, 초기 활착이 안정될 때까지 상태를 봅니다.</p></li>
+        <li class="reveal"><span class="n">04</span><h4>정기 방문 관리</h4><p>방문 주기를 정해 관리하고, 불량 화분은 보식·교체로 채워 둡니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="sec" id="portfolio">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label"><i></i>Portfolio</div>
+        <h2>작업 사진</h2>
+        <p>시공 현장과 화분, 화환 사진을 모았습니다. 위의 분류를 눌러 보시고, 사진을 누르면 크게 보실 수 있습니다.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="작업 사진 분류">
+        <button role="tab" data-cat="build" aria-selected="true">시공사례<span class="n">37</span></button>
+        <button role="tab" data-cat="plant" aria-selected="false">단품 화분<span class="n">23</span></button>
+        <button role="tab" data-cat="wreath" aria-selected="false">경조화환<span class="n">2</span></button>
+      </div>
+
+      <div class="chips" id="chips" aria-label="세부 분류">
+        <button type="button" aria-pressed="true" data-cat="build" data-sub="all">전체</button>
+        <button type="button" aria-pressed="false" data-cat="build" data-sub="lobby">로비·라운지·휴게</button>
+        <button type="button" aria-pressed="false" data-cat="build" data-sub="office">오피스·회의공간</button>
+        <button type="button" aria-pressed="false" data-cat="build" data-sub="wall">벽면·행잉·수직정원</button>
+        <button type="button" aria-pressed="false" data-cat="build" data-sub="garden">정원·야외</button>
+        <button type="button" aria-pressed="true" data-cat="plant" data-sub="all">전체</button>
+        <button type="button" aria-pressed="false" data-cat="plant" data-sub="foliage" hidden>관엽 화분</button>
+        <button type="button" aria-pressed="false" data-cat="plant" data-sub="gift" hidden>난·선물·시즌</button>
+        <button type="button" aria-pressed="true" data-cat="wreath" data-sub="all">전체</button>
+        <button type="button" aria-pressed="false" data-cat="wreath" data-sub="congrats" hidden>축하화환</button>
+        <button type="button" aria-pressed="false" data-cat="wreath" data-sub="condolence" hidden>근조화환</button>
+      </div>
+
+      <div class="gal" id="gal">
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="공용공간 에코리움" data-tags="에코리움 · 유리 케이스" data-desc="공용공간 복도에 유리 케이스 두 개를 이어 붙여 에코리움을 세웠습니다. 바닥에는 관엽과 다육을 심고 케이스 안쪽 위에는 매다는 식물을 걸어 아래위로 채웠습니다.">
+        <button class="card-btn" type="button" aria-label="공용공간 에코리움 크게 보기">
+          <img src="img/work-eco-atrium.jpg" alt="유리 케이스 안에 관엽과 행잉 플랜트를 담은 공용공간 에코리움" loading="lazy" width="888" height="809">
+        </button>
+        <figcaption><strong>공용공간 에코리움</strong><small># 에코리움  # 유리 케이스</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="로비 매립 플랜터" data-tags="로비 · 매립 플랜터 · 벤치" data-desc="로비 가운데에 큰 나무 한 그루를 중심으로 매립 플랜터를 두고, 둘레에 벤치를 붙였습니다. 앉는 자리와 식물이 한 덩어리로 보이도록 마감을 맞췄습니다.">
+        <button class="card-btn" type="button" aria-label="로비 매립 플랜터 크게 보기">
+          <img src="img/work-lobby-tree.jpg" alt="로비 가운데 매립 플랜터의 큰 나무와 둘레 벤치" loading="lazy" width="762" height="615">
+        </button>
+        <figcaption><strong>로비 매립 플랜터</strong><small># 로비  # 매립 플랜터  # 벤치</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="카페테리아 라운지 플랜터" data-tags="카페테리아 · 라운지 · 대형 플랜터" data-desc="카페테리아 창가를 따라 긴 대형 플랜터를 두르고 야자류와 관엽을 채웠습니다. 앉은 사람의 눈높이를 넘지 않게 수종을 골라 창밖 풍경을 가리지 않습니다.">
+        <button class="card-btn" type="button" aria-label="카페테리아 라운지 플랜터 크게 보기">
+          <img src="img/work-cafe-lounge.jpg" alt="카페테리아 창가를 따라 길게 놓인 대형 플랜터" loading="lazy" width="957" height="809">
+        </button>
+        <figcaption><strong>카페테리아 라운지 플랜터</strong><small># 카페테리아  # 라운지  # 대형 플랜터</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="로비 입구 대나무 열" data-tags="로비 · 입구 · 대나무" data-desc="출입구의 세로 격자 벽을 따라 검은 사각 화분에 대나무를 한 줄로 세웠습니다. 대리석 바닥에 비치는 반사까지 고려해 간격을 같게 맞췄습니다.">
+        <button class="card-btn" type="button" aria-label="로비 입구 대나무 열 크게 보기">
+          <img src="img/work-lobby-bamboo.jpg" alt="유리 출입구 옆 격자 벽을 따라 선 대나무 화분" loading="lazy" width="936" height="695">
+        </button>
+        <figcaption><strong>로비 입구 대나무 열</strong><small># 로비  # 입구  # 대나무</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="에코리움 바닥 식재" data-tags="에코리움 · 바닥 식재 · 조명" data-desc="에코리움 안쪽 바닥 식재를 가까이에서 본 컷입니다. 잎색이 밝은 수종과 어두운 수종을 섞고 아래에서 조명을 받쳐 잎의 결이 살도록 했습니다.">
+        <button class="card-btn" type="button" aria-label="에코리움 바닥 식재 크게 보기">
+          <img src="img/work-eco-corner.jpg" alt="에코리움 안쪽 바닥 식재와 조명이 비친 관엽" loading="lazy" width="495" height="365">
+        </button>
+        <figcaption><strong>에코리움 바닥 식재</strong><small># 에코리움  # 바닥 식재  # 조명</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="커튼월 라인 플랜터" data-tags="로비 · 라인 플랜터 · 야자류" data-desc="커튼월을 따라 긴 플랜터를 두고 키 큰 야자류를 한 줄로 세웠습니다. 바닥은 흰 자갈과 돌로 마감하고 줄기를 곱게 세워 높낮이를 맞췄습니다.">
+        <button class="card-btn" type="button" aria-label="커튼월 라인 플랜터 크게 보기">
+          <img src="img/work-lobby-row.jpg" alt="커튼월을 따라 늘어선 키 큰 야자류 플랜터" loading="lazy" width="716" height="606">
+        </button>
+        <figcaption><strong>커튼월 라인 플랜터</strong><small># 로비  # 라인 플랜터  # 야자류</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="맞춤 플랜터 입구" data-tags="맞춤 플랜터 · 입구" data-desc="건물 입구 유리벽 앞에 검은 맞춤 플랜터를 놓고 키 큰 관엽을 심었습니다. 실내외 경계에 두어 들어오는 사람이 먼저 지나치는 자리입니다.">
+        <button class="card-btn" type="button" aria-label="맞춤 플랜터 입구 크게 보기">
+          <img src="img/work-entry-planter.jpg" alt="건물 입구 유리벽 앞 맞춤 플랜터와 키 큰 관엽" loading="lazy" width="385" height="309">
+        </button>
+        <figcaption><strong>맞춤 플랜터 입구</strong><small># 맞춤 플랜터  # 입구</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="라운지 원형 테이블 화단" data-tags="라운지 · 원형 테이블 · 화단" data-desc="라운지 가운데 둥근 테이블 안에 나무를 심고 그 둘레를 벤치로 둘렀습니다. 원형 아치와 낮은 화단을 함께 두어 앉는 자리마다 식물이 곁에 있게 했습니다.">
+        <button class="card-btn" type="button" aria-label="라운지 원형 테이블 화단 크게 보기">
+          <img src="img/work-lounge-round.jpg" alt="라운지 원형 테이블 안에 심은 나무와 둘레 벤치" loading="lazy" width="522" height="452">
+        </button>
+        <figcaption><strong>라운지 원형 테이블 화단</strong><small># 라운지  # 원형 테이블  # 화단</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="휴게공간 매립 플랜터" data-tags="휴게공간 · 매립 플랜터" data-desc="휴게공간 기둥 사이를 따라 낮은 매립 플랜터를 두르고, 가운데에 리라타를 세웠습니다. 소파와 테이블 곁에서 잎이 그늘을 만들어 줍니다.">
+        <button class="card-btn" type="button" aria-label="휴게공간 매립 플랜터 크게 보기">
+          <img src="img/work-rest-fiddle.jpg" alt="휴게공간 기둥을 따라 조성한 플랜터와 리라타" loading="lazy" width="880" height="695">
+        </button>
+        <figcaption><strong>휴게공간 매립 플랜터</strong><small># 휴게공간  # 매립 플랜터</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="휴게공간 창가 화분" data-tags="휴게공간 · 창가 · 세라믹" data-desc="휴게공간 창가에 화이트 세라믹 화분을 놓고 키 큰 관엽을 세웠습니다. 창밖 풍경과 잎이 겹쳐 보이도록 화분 높이를 낮춰 잡았습니다.">
+        <button class="card-btn" type="button" aria-label="휴게공간 창가 화분 크게 보기">
+          <img src="img/work-rest-window.jpg" alt="휴게공간 창가에 놓인 화이트 세라믹 화분" loading="lazy" width="328" height="462">
+        </button>
+        <figcaption><strong>휴게공간 창가 화분</strong><small># 휴게공간  # 창가  # 세라믹</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="카페테리아 원형 플랜터" data-tags="카페테리아 · 원형 플랜터 · 행잉" data-desc="카페테리아 바닥에 화이트 원형 플랜터를 두고 관엽을 풍성하게 심었습니다. 벽에는 유리 액자에 매달아 둔 행잉과 계단식 수직 화단을 올려 좁은 공간을 위로 살렸습니다.">
+        <button class="card-btn" type="button" aria-label="카페테리아 원형 플랜터 크게 보기">
+          <img src="img/work-cafe-round.jpg" alt="카페테리아 바닥 원형 플랜터와 벽면 행잉" loading="lazy" width="433" height="397">
+        </button>
+        <figcaption><strong>카페테리아 원형 플랜터</strong><small># 카페테리아  # 원형 플랜터  # 행잉</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="카페테리아 라인 플랜터" data-tags="카페테리아 · 라인 플랜터 · 야자류" data-desc="카페테리아 한쪽 흰 라인 플랜터를 따라 야자류와 작은 관엽을 함께 심었습니다. 잎이 위로 뻗는 수종과 낮게 퍼지는 수종을 섞어 단조롭지 않게 했습니다.">
+        <button class="card-btn" type="button" aria-label="카페테리아 라인 플랜터 크게 보기">
+          <img src="img/work-hydro-wall.jpg" alt="수경재배로 채운 실내 수직정원" loading="lazy" width="456" height="396">
+        </button>
+        <figcaption><strong>카페테리아 라인 플랜터</strong><small># 카페테리아  # 라인 플랜터  # 야자류</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="office" data-title="회의실 매립 플랜터" data-tags="회의실 · 매립 플랜터 · 금속 마감" data-desc="회의실 벽면을 금속 마감으로 세우고 그 아래를 매립 플랜터로 비워 식물을 채웠습니다. 회의 중에도 시선이 닿는 벽이 되도록 조명을 안쪽에 두었습니다.">
+        <button class="card-btn" type="button" aria-label="회의실 매립 플랜터 크게 보기">
+          <img src="img/work-meeting-wall.jpg" alt="금속 마감 벽 아래 매립 플랜터에 심은 관엽" loading="lazy" width="841" height="676">
+        </button>
+        <figcaption><strong>회의실 매립 플랜터</strong><small># 회의실  # 매립 플랜터  # 금속 마감</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="office" data-title="회의실 창가 플랜터" data-tags="회의실 · 창가 · 스테인리스" data-desc="창가를 따라 스테인리스 플랜터를 붙이고 관엽과 아가베를 섞었습니다. 도시가 내려다보이는 창에 잎의 초록이 걸리도록 배치했습니다.">
+        <button class="card-btn" type="button" aria-label="회의실 창가 플랜터 크게 보기">
+          <img src="img/work-meeting-window.jpg" alt="회의 테이블 옆 창가 스테인리스 플랜터" loading="lazy" width="595" height="428">
+        </button>
+        <figcaption><strong>회의실 창가 플랜터</strong><small># 회의실  # 창가  # 스테인리스</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="office" data-title="회의실 곡선 매립정원" data-tags="회의실 · 매립정원 · 곡선" data-desc="회의실 창가를 곡선으로 돌린 매립정원입니다. 키 큰 수목과 낮은 관엽, 다육을 층으로 두어 앉은 자리에서도 수형이 보입니다.">
+        <button class="card-btn" type="button" aria-label="회의실 곡선 매립정원 크게 보기">
+          <img src="img/work-meeting-curve.jpg" alt="회의실 창가를 따라 곡선으로 조성한 매립정원" loading="lazy" width="427" height="305">
+        </button>
+        <figcaption><strong>회의실 곡선 매립정원</strong><small># 회의실  # 매립정원  # 곡선</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="office" data-title="데스크 파티션 화분" data-tags="오피스 · 파티션 · 데스크" data-desc="데스크 사이 수납장 위에 파티션 화분을 올렸습니다. 낮은 관엽을 일정한 간격으로 두어 자리마다 초록이 하나씩 보이게 했습니다.">
+        <button class="card-btn" type="button" aria-label="데스크 파티션 화분 크게 보기">
+          <img src="img/work-office-deskrow.jpg" alt="오피스 데스크 사이 수납장 위 파티션 화분" loading="lazy" width="527" height="446">
+        </button>
+        <figcaption><strong>데스크 파티션 화분</strong><small># 오피스  # 파티션  # 데스크</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="wall" data-title="에코리움 행잉" data-tags="행잉 플랜트 · 에코리움" data-desc="유리 케이스 안쪽 위에 이끼 볼과 늘어지는 식물을 매달았습니다. 아래쪽 바닥 식재와 함께 보면 케이스 안이 작은 정원처럼 채워집니다.">
+        <button class="card-btn" type="button" aria-label="에코리움 행잉 크게 보기">
+          <img src="img/work-eco-hanging.jpg" alt="유리 케이스 위쪽에 매달린 행잉 플랜트" loading="lazy" width="416" height="365">
+        </button>
+        <figcaption><strong>에코리움 행잉</strong><small># 행잉 플랜트  # 에코리움</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="wall" data-title="아트리움 천장 행잉" data-tags="천장 행잉 · 공용공간" data-desc="층고가 높은 사무동 중정에 행잉 플랜트를 늘어뜨렸습니다. 손이 닿지 않는 높이까지 물과 영양을 공급하며 관리하고 있습니다.">
+        <button class="card-btn" type="button" aria-label="아트리움 천장 행잉 크게 보기">
+          <img src="img/work-ceiling-hanging.jpg" alt="오피스 아트리움 천장에 늘어뜨린 행잉 플랜트" loading="lazy" width="1100" height="619">
+        </button>
+        <figcaption><strong>아트리움 천장 행잉</strong><small># 천장 행잉  # 공용공간</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="wall" data-title="라운지 벽면 녹화" data-tags="그린월 · 벽면 녹화" data-desc="라운지 한쪽 벽 전체를 식물로 채웠습니다. 잎의 결이 고르게 살도록 수종을 섞어 심고, 공간의 표정을 바꾸는 벽이 되었습니다.">
+        <button class="card-btn" type="button" aria-label="라운지 벽면 녹화 크게 보기">
+          <img src="img/work-living-wall.jpg" alt="조명이 켜진 실내 라운지의 대형 벽면 녹화" loading="lazy" width="1100" height="825">
+        </button>
+        <figcaption><strong>라운지 벽면 녹화</strong><small># 그린월  # 벽면 녹화</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="wall" data-title="기둥 녹화 (아이비)" data-tags="그린월 · 구조물 녹화" data-desc="흰 기둥을 따라 아이비를 올린 입면 녹화입니다. 구조를 가리지 않고 자연스럽게 흐르는 수형으로 시공했습니다.">
+        <button class="card-btn" type="button" aria-label="기둥 녹화 (아이비) 크게 보기">
+          <img src="img/work-living-wall-pillar.jpg" alt="흰 기둥을 감아 올라간 아이비 벽면 녹화" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>기둥 녹화 (아이비)</strong><small># 그린월  # 구조물 녹화</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="wall" data-title="선반 조경 · 라운지" data-tags="선반 조경 · 라운지" data-desc="철제 프레임과 목재 선반 사이사이에 화분을 올린 작업입니다. 수종의 키를 달리해 선반마다 다른 높이가 생기도록 배치했습니다.">
+        <button class="card-btn" type="button" aria-label="선반 조경 · 라운지 크게 보기">
+          <img src="img/work-shelf-frame.jpg" alt="철제 프레임 선반 칸마다 놓인 관엽 화분" loading="lazy" width="1100" height="825">
+        </button>
+        <figcaption><strong>선반 조경 · 라운지</strong><small># 선반 조경  # 라운지</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="wall" data-title="스태그혼 · 유목 연출" data-tags="벽면 오브제 · 자연 소재" data-desc="유목에 스태그혼을 붙여 세운 오브제입니다. 화분 대신 자연 소재를 그대로 살린 연출입니다.">
+        <button class="card-btn" type="button" aria-label="스태그혼 · 유목 연출 크게 보기">
+          <img src="img/work-staghorn.jpg" alt="유목에 붙인 스태그혼 화분 연출" loading="lazy" width="876" height="1100">
+        </button>
+        <figcaption><strong>스태그혼 · 유목 연출</strong><small># 벽면 오브제  # 자연 소재</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="wall" data-title="테이블 플랜터" data-tags="테이블 조경 · 이끼" data-desc="긴 테이블 가운데를 따라 놓은 얕은 플랜터입니다. 이끼와 작은 관엽, 석재를 함께 담아 상담 공간의 중심이 되게 했습니다.">
+        <button class="card-btn" type="button" aria-label="테이블 플랜터 크게 보기">
+          <img src="img/work-table-planter.jpg" alt="긴 테이블 위 이끼와 석재로 꾸민 플랜터" loading="lazy" width="1100" height="825">
+        </button>
+        <figcaption><strong>테이블 플랜터</strong><small># 테이블 조경  # 이끼</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="office" data-title="오피스 파티션 화분" data-tags="오피스 플랜터 · 파티션" data-desc="사무 데스크 사이 파티션 상단을 따라 화분을 배치했습니다. 시선은 가리되 답답하지 않도록 키가 낮은 수종과 흑색 자갈로 정리했습니다.">
+        <button class="card-btn" type="button" aria-label="오피스 파티션 화분 크게 보기">
+          <img src="img/work-office-partition.jpg" alt="사무실 파티션 상단을 따라 배치된 화분들" loading="lazy" width="1100" height="825">
+        </button>
+        <figcaption><strong>오피스 파티션 화분</strong><small># 오피스 플랜터  # 파티션</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="office" data-title="스테인리스 플랜터" data-tags="오피스 플랜터 · 스테인리스" data-desc="원목 벽면과 마감이 맞는 스테인리스 플랜터에 고사리를 심었습니다. 로비에서 엘리베이터로 가는 동선을 따라 이어집니다.">
+        <button class="card-btn" type="button" aria-label="스테인리스 플랜터 크게 보기">
+          <img src="img/work-steel-planter.jpg" alt="원목 벽면 아래 스테인리스 플랜터에 심은 고사리" loading="lazy" width="1100" height="825">
+        </button>
+        <figcaption><strong>스테인리스 플랜터</strong><small># 오피스 플랜터  # 스테인리스</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="office" data-title="화단형 플랜터" data-tags="오피스 플랜터 · 화단" data-desc="복도 폭을 그대로 살린 화단형 플랜터입니다. 성장이 느린 상록 위주로 구성해 오래 같은 모습을 유지합니다.">
+        <button class="card-btn" type="button" aria-label="화단형 플랜터 크게 보기">
+          <img src="img/work-office-planter.jpg" alt="사무실 복도를 따라 길게 놓인 화단형 플랜터" loading="lazy" width="1100" height="825">
+        </button>
+        <figcaption><strong>화단형 플랜터</strong><small># 오피스 플랜터  # 화단</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="office" data-title="창가 화분열" data-tags="오피스 화분열 · 창가" data-desc="캐비닛 상판을 따라 화분을 늘어놓은 작업입니다. 창으로 들어오는 빛을 받는 수종 위주로 골랐습니다.">
+        <button class="card-btn" type="button" aria-label="창가 화분열 크게 보기">
+          <img src="img/work-cabinet-row.jpg" alt="사무실 캐비닛 위에 줄지어 놓인 화분들" loading="lazy" width="1100" height="825">
+        </button>
+        <figcaption><strong>창가 화분열</strong><small># 오피스 화분열  # 창가</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="garden" data-title="실내 정원 (수목과 그라스)" data-tags="실내 정원 · 상록수목" data-desc="실내에 흙을 두고 정원처럼 꾸민 공간입니다. 키 큰 수목과 그라스, 이끼를 층지게 배치하고 자연 채광을 그대로 살렸습니다.">
+        <button class="card-btn" type="button" aria-label="실내 정원 (수목과 그라스) 크게 보기">
+          <img src="img/work-indoor-garden.jpg" alt="실내에 조성된 수목과 그라스 정원" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>실내 정원 (수목과 그라스)</strong><small># 실내 정원  # 상록수목</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="garden" data-title="석재벽 화단 조명" data-tags="실내 정원 · 조명 연출" data-desc="어두운 석재 벽에 그라스를 심고 하부 조명을 넣었습니다. 낮에는 수형이, 밤에는 조명이 공간을 만듭니다.">
+        <button class="card-btn" type="button" aria-label="석재벽 화단 조명 크게 보기">
+          <img src="img/work-stone-alcove.jpg" alt="석재 벽 아래 하부 조명으로 비춘 그라스 화단" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>석재벽 화단 조명</strong><small># 실내 정원  # 조명 연출</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="garden" data-title="그라스 라인 플랜터" data-tags="그라스 · 복도" data-desc="복도 한쪽을 따라 긴 라인 플랜터를 두었습니다. 바람에 흔들리는 그라스와 낮은 관엽을 섞어 리듬을 만들었습니다.">
+        <button class="card-btn" type="button" aria-label="그라스 라인 플랜터 크게 보기">
+          <img src="img/work-grass-corridor.jpg" alt="복도를 따라 이어지는 그라스 라인 플랜터" loading="lazy" width="1100" height="825">
+        </button>
+        <figcaption><strong>그라스 라인 플랜터</strong><small># 그라스  # 복도</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="garden" data-title="뮬리 그라스 플랜터" data-tags="그라스 · 실내 화단" data-desc="뮬리 그라스를 모아 심은 실내 화단입니다. 계절마다 색이 달라지는 그라스로 공간의 계절감을 냈습니다.">
+        <button class="card-btn" type="button" aria-label="뮬리 그라스 플랜터 크게 보기">
+          <img src="img/work-muhly.jpg" alt="실내 화단에 심은 뮬리 그라스" loading="lazy" width="808" height="1100">
+        </button>
+        <figcaption><strong>뮬리 그라스 플랜터</strong><small># 그라스  # 실내 화단</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="로비 벤치 화분 연출" data-tags="로비 연출 · 테라코타" data-desc="로비 가구 위에 테라코타 화분과 수목을 올린 연출입니다. 벽등 조명과 수형의 그림자가 어우러지도록 배치했습니다.">
+        <button class="card-btn" type="button" aria-label="로비 벤치 화분 연출 크게 보기">
+          <img src="img/work-lobby-bench.jpg" alt="로비 벤치 위 테라코타 화분과 수목 연출" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>로비 벤치 화분 연출</strong><small># 로비 연출  # 테라코타</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="가지 오브제 연출" data-tags="오브제 · 라운지" data-desc="큰 가지 하나를 세라믹 볼에 담은 오브제입니다. 식물을 잎으로만 보지 않고 공간의 구조물로 쓴 작업입니다.">
+        <button class="card-btn" type="button" aria-label="가지 오브제 연출 크게 보기">
+          <img src="img/work-branch-object.jpg" alt="라운지 테이블 위 세라믹 볼에 담은 가지 오브제" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>가지 오브제 연출</strong><small># 오브제  # 라운지</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="황동 플랜터 · 창가" data-tags="황동 플랜터 · 로비" data-desc="창가를 따라 놓은 황동 플랜터입니다. 잎의 색과 금속의 색이 서로를 받아주도록 수종을 맞췄습니다.">
+        <button class="card-btn" type="button" aria-label="황동 플랜터 · 창가 크게 보기">
+          <img src="img/work-brass-planter.jpg" alt="창가에 나란히 놓인 황동 플랜터와 관엽 식물" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>황동 플랜터 · 창가</strong><small># 황동 플랜터  # 로비</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="lobby" data-title="시즌 연출 · 포인세티아" data-tags="시즌 연출 · 연말" data-desc="연말 시즌에 맞춰 포인세티아로 공간을 바꿔 드립니다. 짧은 기간 쓰는 연출도 정기 관리 범위 안에서 준비합니다.">
+        <button class="card-btn" type="button" aria-label="시즌 연출 · 포인세티아 크게 보기">
+          <img src="img/work-poinsettia.jpg" alt="창가 테이블 위에 놓인 포인세티아 화분" loading="lazy" width="1100" height="825">
+        </button>
+        <figcaption><strong>시즌 연출 · 포인세티아</strong><small># 시즌 연출  # 연말</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="garden" data-title="야외 정원 · 화단" data-tags="야외 정원 · 화단" data-desc="건물 앞 화단을 숙근초와 그라스, 상록으로 다시 짠 작업입니다. 계절마다 다른 꽃이 이어지도록 수종을 조합했습니다.">
+        <button class="card-btn" type="button" aria-label="야외 정원 · 화단 크게 보기">
+          <img src="img/work-garden-flower.jpg" alt="야외 화단에 조성된 꽃과 그라스 정원" loading="lazy" width="1079" height="844">
+        </button>
+        <figcaption><strong>야외 정원 · 화단</strong><small># 야외 정원  # 화단</small></figcaption>
+      </figure>
+      <figure class="card" data-cat="build" data-sub="garden" data-title="야외 정원 · 산책로" data-tags="야외 정원 · 그라스" data-desc="잔디와 그라스 사이로 산책로를 낸 정원입니다. 물이 고이지 않게 지형을 잡고 흙을 다져 길을 냈습니다.">
+        <button class="card-btn" type="button" aria-label="야외 정원 · 산책로 크게 보기">
+          <img src="img/work-garden-path.jpg" alt="잔디와 그라스 사이로 난 정원 산책로" loading="lazy" width="801" height="1000">
+        </button>
+        <figcaption><strong>야외 정원 · 산책로</strong><small># 야외 정원  # 그라스</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="떡갈나무 · 다크 매트 플랜터" data-tags="떡갈나무 · 매트 마감" data-desc="세미대형 플랜터에 잎이 큰 떡갈나무를 담았습니다. 바닥에 무겁게 보이지 않도록 마감이 낮은 통 하나로 정리했습니다.">
+        <button class="card-btn" type="button" aria-label="떡갈나무 · 다크 매트 플랜터 크게 보기">
+          <img src="img/plant-ficus-dark.jpg" alt="복도에 놓인 다크 매트 플랜터의 떡갈나무 화분" loading="lazy" width="619" height="1100">
+        </button>
+        <figcaption><strong>떡갈나무 · 다크 매트 플랜터</strong><small># 떡갈나무  # 매트 마감</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="행운목 · 화이트 세라믹" data-tags="행운목 · 화이트 세라믹" data-desc="키가 큰 행운목을 화이트 세라믹에 담았습니다. 유리와 석재 마감이 많은 로비에 두루 어울립니다.">
+        <button class="card-btn" type="button" aria-label="행운목 · 화이트 세라믹 크게 보기">
+          <img src="img/plant-white-ceramic.jpg" alt="유리벽 앞 화이트 세라믹 화분의 행운목" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>행운목 · 화이트 세라믹</strong><small># 행운목  # 화이트 세라믹</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="관음죽 · 스퀘어 플랜터" data-tags="관음죽 · 세미대형" data-desc="잎이 촘촘히 올라오는 관음죽 화분입니다. 그늘이 넉넉한 실내에서도 오래 상태를 유지합니다.">
+        <button class="card-btn" type="button" aria-label="관음죽 · 스퀘어 플랜터 크게 보기">
+          <img src="img/plant-rhapis.jpg" alt="흰 벽 앞 스퀘어 플랜터에 심은 관음죽" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>관음죽 · 스퀘어 플랜터</strong><small># 관음죽  # 세미대형</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="중대형 관엽 · 화이트 슬림" data-tags="중대형 · 화이트 슬림" data-desc="세로로 긴 화이트 슬림 화분에 관엽을 심었습니다. 창가나 코너처럼 좁은 자리에 두기 좋은 형태입니다.">
+        <button class="card-btn" type="button" aria-label="중대형 관엽 · 화이트 슬림 크게 보기">
+          <img src="img/plant-white-slim.jpg" alt="창가 창틀 옆 화이트 슬림 화분의 관엽" loading="lazy" width="605" height="1008">
+        </button>
+        <figcaption><strong>중대형 관엽 · 화이트 슬림</strong><small># 중대형  # 화이트 슬림</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="중형 관엽 · 베이지 세라믹" data-tags="중형 · 베이지 세라믹" data-desc="원목 벽면과 마감이 맞는 베이지 세라믹 화분입니다. 인접 공간의 재료가 다양한 로비와 복도에 어울립니다.">
+        <button class="card-btn" type="button" aria-label="중형 관엽 · 베이지 세라믹 크게 보기">
+          <img src="img/plant-beige-ceramic.jpg" alt="원목 벽 앞 베이지 세라믹 화분의 관엽" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>중형 관엽 · 베이지 세라믹</strong><small># 중형  # 베이지 세라믹</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="무늬 관엽 · 화이트" data-tags="무늬 관엽 · 세미대형" data-desc="잎 색이 밝은 무늬 관엽을 흰 화분에 담았습니다. 빛이 적은 실내에서도 자리하는 색이 있습니다.">
+        <button class="card-btn" type="button" aria-label="무늬 관엽 · 화이트 크게 보기">
+          <img src="img/plant-variegated-white.jpg" alt="회색 바닥 위 화이트 화분의 무늬 관엽" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>무늬 관엽 · 화이트</strong><small># 무늬 관엽  # 세미대형</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="중형화분" data-tags="중형화분 · 그린 세라믹" data-desc="넓게 퍼지는 수형의 중형 화분입니다. 가구 옆 빈 코너를 채우는 용도로 자주 나갑니다.">
+        <button class="card-btn" type="button" aria-label="중형화분 크게 보기">
+          <img src="img/plant-green-ceramic.jpg" alt="원목 벽 옆 그린 세라믹 중형화분" loading="lazy" width="489" height="511">
+        </button>
+        <figcaption><strong>중형화분</strong><small># 중형화분  # 그린 세라믹</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="아이스톤" data-tags="아이스톤 · 포인트 관엽" data-desc="잎마다 붉은색과 노란색이 섞인 아이스톤입니다. 단색 공간에 색을 하나 더하는 수종입니다.">
+        <button class="card-btn" type="button" aria-label="아이스톤 크게 보기">
+          <img src="img/plant-croton.jpg" alt="흰 벽 앞 화이트 화분에 심은 아이스톤" loading="lazy" width="619" height="1100">
+        </button>
+        <figcaption><strong>아이스톤</strong><small># 아이스톤  # 포인트 관엽</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="피쿠스 · 화이트 세라믹" data-tags="피쿠스 · 세미대형" data-desc="잎에 윤기가 있는 피쿠스를 화이트 세라믹에 담았습니다. 반사가 강한 유리벽 앞에서도 수형이 흐트러지지 않습니다.">
+        <button class="card-btn" type="button" aria-label="피쿠스 · 화이트 세라믹 크게 보기">
+          <img src="img/plant-ficus-white.jpg" alt="창가 화이트 세라믹 화분에 심은 피쿠스" loading="lazy" width="625" height="1100">
+        </button>
+        <figcaption><strong>피쿠스 · 화이트 세라믹</strong><small># 피쿠스  # 세미대형</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="아가베" data-tags="아가베 · 키큰 화분" data-desc="잎이 단단한 아가베를 세로로 긴 화분에 심었습니다. 물 주는 주기가 길어도 되는 자리에 알맞습니다.">
+        <button class="card-btn" type="button" aria-label="아가베 크게 보기">
+          <img src="img/plant-agave.jpg" alt="창가 키큰 화분에 심은 아가베" loading="lazy" width="611" height="1100">
+        </button>
+        <figcaption><strong>아가베</strong><small># 아가베  # 키큰 화분</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="관음죽 · 다크 오벨" data-tags="관음죽 · 다크 플랜터" data-desc="키가 크게 자란 관음죽을 다크 오벨 화분에 담았습니다. 그늘이 넉넉한 실내에서도 오래 상태를 유지합니다.">
+        <button class="card-btn" type="button" aria-label="관음죽 · 다크 오벨 크게 보기">
+          <img src="img/plant-pachira.jpg" alt="출입구 옆 다크 오벨 화분에 심은 관음죽" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>관음죽 · 다크 오벨</strong><small># 관음죽  # 다크 플랜터</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="라탄 바구니 세트" data-tags="라탄 · 세트 구성" data-desc="크기가 다른 세 개를 함께 놓은 라탄 화분 세트입니다. 높낮이 차로 한 폭의 그림처럼 보이게 했습니다.">
+        <button class="card-btn" type="button" aria-label="라탄 바구니 세트 크게 보기">
+          <img src="img/plant-jute-set.jpg" alt="라탄 바구니 세 개에 담아 나란히 놓은 관엽 화분" loading="lazy" width="1058" height="945">
+        </button>
+        <figcaption><strong>라탄 바구니 세트</strong><small># 라탄  # 세트 구성</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="여인초" data-tags="여인초 · 그레이 플랜터" data-desc="잎이 크고 곧게 서는 여인초입니다. 회색 플랜터와 함께 두면 사무 공간에서도 크게 보입니다.">
+        <button class="card-btn" type="button" aria-label="여인초 크게 보기">
+          <img src="img/plant-bird-paradise.jpg" alt="창가 그레이 플랜터에 심은 여인초" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>여인초</strong><small># 여인초  # 그레이 플랜터</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="무늬 관엽 · 그레이 플랜터" data-tags="무늬 관엽 · 단품 컷" data-desc="현장에서 촬영한 무늬 관엽입니다. 배경만 정리하고 수형과 화분은 그대로 담았습니다.">
+        <button class="card-btn" type="button" aria-label="무늬 관엽 · 그레이 플랜터 크게 보기">
+          <img src="img/plant-umbrella-grey.jpg" alt="밝은 회색 배경에 세운 무늬 관엽 화분" loading="lazy" width="619" height="1100">
+        </button>
+        <figcaption><strong>무늬 관엽 · 그레이 플랜터</strong><small># 무늬 관엽  # 단품 컷</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="foliage" data-title="드라세나 · 테라코타" data-tags="드라세나 · 테라코타" data-desc="줄기가 곧게 뻗는 드라세나입니다. 테라코타 통과 함께 흙의 질감을 그대로 보여 줍니다.">
+        <button class="card-btn" type="button" aria-label="드라세나 · 테라코타 크게 보기">
+          <img src="img/plant-dracaena-terra.jpg" alt="테라코타 화분에 심은 드라세나" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>드라세나 · 테라코타</strong><small># 드라세나  # 테라코타</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="gift" data-title="동양란 · 청자 도자기" data-tags="동양란 · 청자 도자기" data-desc="청자 화분에 동양란을 심고 금색 리본과 노란 포장을 함께 했습니다. 선물 자리에 그대로 놓을 수 있습니다.">
+        <button class="card-btn" type="button" aria-label="동양란 · 청자 도자기 크게 보기">
+          <img src="img/plant-dongyangran-celadon.jpg" alt="청자 화분에 심고 금색 리본을 단 동양란" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>동양란 · 청자 도자기</strong><small># 동양란  # 청자 도자기</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="gift" data-title="동양란 · 백자 매화" data-tags="동양란 · 백자 매화" data-desc="매화가 그려진 백자 화분에 동양란을 담았습니다. 난의 잎과 도자기의 그림이 서로 어울립니다.">
+        <button class="card-btn" type="button" aria-label="동양란 · 백자 매화 크게 보기">
+          <img src="img/plant-dongyangran-white-plum.jpg" alt="매화 그림이 있는 백자 화분에 심은 동양란" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>동양란 · 백자 매화</strong><small># 동양란  # 백자 매화</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="gift" data-title="동양란 · 대리석 도자기" data-tags="동양란 · 대리석 도자기" data-desc="대리석 무늬가 흐르는 흰 화분에 동양란을 심었습니다. 차분한 색이라 손님을 맞는 자리나 접수 공간에 놓기 좋습니다.">
+        <button class="card-btn" type="button" aria-label="동양란 · 대리석 도자기 크게 보기">
+          <img src="img/plant-dongyangran-marble.jpg" alt="대리석 무늬 화분에 심은 동양란" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>동양란 · 대리석 도자기</strong><small># 동양란  # 대리석 도자기</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="gift" data-title="백색 호접란 · 화이트 세라믹" data-tags="호접란 · 세미대형" data-desc="꽃대를 살려 올린 백색 호접란입니다. 색이 차분해 어떤 공간에도 놓을 수 있습니다.">
+        <button class="card-btn" type="button" aria-label="백색 호접란 · 화이트 세라믹 크게 보기">
+          <img src="img/plant-orchid-white.jpg" alt="화이트 세라믹 화분에 담은 백색 호접란" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>백색 호접란 · 화이트 세라믹</strong><small># 호접란  # 세미대형</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="gift" data-title="백색 호접란 · 리본 장식" data-tags="호접란 · 축하 선물" data-desc="축하 문구를 리본으로 달아 드리는 호접란입니다. 취임과 승진, 개업 자리에 많이 나갑니다.">
+        <button class="card-btn" type="button" aria-label="백색 호접란 · 리본 장식 크게 보기">
+          <img src="img/plant-orchid-ribbon.jpg" alt="축하 리본을 단 백색 호접란 화분" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>백색 호접란 · 리본 장식</strong><small># 호접란  # 축하 선물</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="gift" data-title="핑크 호접란 · 선물 화분" data-tags="호접란 · 선물 포장" data-desc="핑크 호접란을 바구니에 담고 리본을 달았습니다. 색이 분명해 선물 자리에서 눈에 띕니다.">
+        <button class="card-btn" type="button" aria-label="핑크 호접란 · 선물 화분 크게 보기">
+          <img src="img/plant-orchid-pink.jpg" alt="핑크 호접란을 담고 리본을 단 선물 화분" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>핑크 호접란 · 선물 화분</strong><small># 호접란  # 선물 포장</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="gift" data-title="화이트 시클라멘 · 골드 바구니" data-tags="시클라멘 · 시즌 화분" data-desc="흰 꽃이 풍성한 시클라멘을 금색 바구니에 담았습니다. 겨울철 선물용으로 나가는 화분입니다.">
+        <button class="card-btn" type="button" aria-label="화이트 시클라멘 · 골드 바구니 크게 보기">
+          <img src="img/plant-cyclamen-basket.jpg" alt="금색 바구니에 담은 화이트 시클라멘" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>화이트 시클라멘 · 골드 바구니</strong><small># 시클라멘  # 시즌 화분</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="plant" data-sub="gift" data-title="스톤 볼 화분" data-tags="스톤 볼 · 소품" data-desc="돌을 깎아 만든 볼에 작은 꽃과 관엽을 함께 심었습니다. 테이블 위 한 자리를 채우는 크기입니다.">
+        <button class="card-btn" type="button" aria-label="스톤 볼 화분 크게 보기">
+          <img src="img/plant-white-flower-bowl.jpg" alt="스톤 볼에 작은 꽃과 관엽을 심은 화분" loading="lazy" width="689" height="973">
+        </button>
+        <figcaption><strong>스톤 볼 화분</strong><small># 스톤 볼  # 소품</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="wreath" data-sub="congrats" data-title="축하화환" data-tags="축하 화환 · 3단 화환" data-desc="개업과 취임, 승진을 축하하는 자리에 세우는 3단 축하화환입니다. 꽃의 색과 구성, 리본 문구를 자리와 분위기에 맞춰 준비하고, 전달 시간과 장소를 맞춰 보내 드립니다.">
+        <button class="card-btn" type="button" aria-label="축하화환 크게 보기">
+          <img src="img/wreath-congrats-set.jpg" alt="축하 문구를 단 리본과 함께 세워진 3단 축하화환" loading="lazy" width="654" height="1100">
+        </button>
+        <figcaption><strong>축하화환</strong><small># 축하 화환  # 3단 화환</small></figcaption>
+      </figure>
+      <figure class="card" hidden data-cat="wreath" data-sub="condolence" data-title="근조화환" data-tags="근조 화환 · 조문" data-desc="조문 자리에 보내는 근조화환입니다. 전달 시간과 장소를 맞춰 보내 드립니다.">
+        <button class="card-btn" type="button" aria-label="근조화환 크게 보기">
+          <img src="img/wreath-condolence.jpg" alt="벽돌 벽 앞에 세워진 근조화환" loading="lazy" width="825" height="1100">
+        </button>
+        <figcaption><strong>근조화환</strong><small># 근조 화환  # 조문</small></figcaption>
+      </figure>
+      </div>
+
+      <div class="gal-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span>사진에 없는 현장도 많습니다. 비슷한 공간의 사례나 지금 관리 중인 화분 이야기는 전화로 문의해 주시면 바로 알려 드립니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="sec clients" id="clients">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label"><i></i>Major Clients</div>
+        <h2>주요 고객사</h2>
+        <p>1998년부터 이어온 거래처를 포함해, 오랜 기간 같은 자리에서 관리해 온 고객사들입니다.</p>
+      </div>
+      <ul class="grid-cli reveal">
+        <li><span class="latin">01</span><b>SK 텔레콤</b></li>
+        <li><span class="latin">02</span><b>SK 브로드밴드</b></li>
+        <li><span class="latin">03</span><b>SK 스퀘어</b></li>
+        <li><span class="latin">04</span><b>SK 스토아</b></li>
+        <li><span class="latin">05</span><b>SK 홈 앤 서비스</b></li>
+        <li><span class="latin">06</span><b>포스코 경영연구원</b></li>
+        <li><span class="latin">07</span><b>프레지니우스메디컬</b></li>
+        <li><span class="latin">08</span><b>서비스 에이스</b></li>
+        <li><span class="latin">09</span><b>에프앤유신용정보</b></li>
+        <li class="more"><span class="latin">10</span><b>그 외 다수</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label"><i></i>Company & Contact</div>
+        <h2>회사 정보 · 상담 문의</h2>
+        <p>현장 방문 상담은 전화나 이메일로 문의해 주시면 순서대로 연락드립니다.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <table class="info-table">
+            <tbody>
+              <tr><th>상호</th><td>세림원예 <span style="color:var(--ink-soft);font-size:11px;letter-spacing:.14em">SERIM HORTICULTURE</span></td></tr>
+              <tr><th>브랜드</th><td>그린오피스케어 GREEN OFFICE CARE</td></tr>
+              <tr><th>대표</th><td>김치완</td></tr>
+              <tr><th>사업분야</th><td>조경관리 · 화훼<br>조경·공간 시공 / 대외용 단품 화분 / 경조화환</td></tr>
+              <tr><th>최초 설립</th><td>2001년 4월 20일 <span style="color:var(--ink-soft);font-size:12px">(현 사업자 2011년 3월 31일)</span></td></tr>
+              <tr><th>사업자번호</th><td>129-36-93852</td></tr>
+              <tr><th>주소</th><td>서울특별시 서초구 신원동 110</td></tr>
+              <tr><th>전화</th><td><a href="tel:02-529-8280" style="border-bottom:1px solid var(--line-strong)">02-529-8280</a></td></tr>
+              <tr><th>이메일</th><td>wan2133@nate.com</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reveal">
+          <div class="contact-card">
+            <h3>상담 문의</h3>
+            <p>공간 시공, 화분 납품, 화환 주문 모두 같은 번호로 문의하실 수 있습니다.</p>
+            <div class="contact-lines">
+              <a href="tel:02-529-8280">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.5v3a2.6 2.6 0 0 1-2.9 2.6C10.6 19.4 4.6 13.4 4 5.9A2.6 2.6 0 0 1 6.6 3Z"/></svg>
+                <span><small>Call</small><b>02-529-8280</b></span>
+              </a>
+              <a href="prompt:세림원예 홈페이지에서 이메일 문의 버튼을 눌렀어. wan2133@nate.com으로 보낼 문의 메일을 대신 보내줘">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+                <span><small>E-mail</small><b>wan2133@nate.com</b></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="dir">
+            <h4>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              찾아오시는 길
+            </h4>
+            <p>서울특별시 서초구 신원동 110<br>방문 상담은 전화로 일정을 먼저 잡아 주세요.</p>
+            <div class="dir-links">
+              <a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%8B%A0%EC%9B%90%EB%8F%99%20110">
+                카카오맵
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+              <a href="https://maps.google.com/?q=37.4369635,127.0658058">
+                구글 지도
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M7 27C7 18.7 13.7 12 22 12c3.7 0 7 1.3 9.6 3.5C31 24.2 25.7 30 18.6 30c-4.6 0-8.6-1.2-11.6-3Z" fill="var(--green-2)"/>
+          <path d="M6.5 33.5C10 31 12 27.6 12 23.6" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="bwrap">
+          <b>세림원예</b>
+          <span class="latin" style="font-size:8px">Serim Horticulture</span>
+        </span>
+      </div>
+      <div class="foot-meta">
+        서울특별시 서초구 신원동 110<br>
+        T. <a href="tel:02-529-8280">02-529-8280</a> · E. wan2133@nate.com<br>
+        대표 김치완 · 사업자등록번호 129-36-93852
+      </div>
+    </div>
+    <div class="foot-copy">
+      <small>© 2026 Serim Horticulture. All rights reserved.</small>
+      <a class="feedback" href="prompt:세림원예 홈페이지에서 바꾸고 싶은 부분이 있어요">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-4.6A8 8 0 0 1 12 4a8 8 0 0 1 9 8Z"/></svg>
+        시안 수정 요청
+      </a>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="primary" href="tel:02-529-8280">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.5v3a2.6 2.6 0 0 1-2.9 2.6C10.6 19.4 4.6 13.4 4 5.9A2.6 2.6 0 0 1 6.6 3Z"/></svg>
+    전화 상담
+  </a>
+  <a class="ghost" href="#portfolio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 16 5-5 4 4 3-3 4 4"/><circle cx="9" cy="8.5" r="1.4"/></svg>
+    작업사진
+  </a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="작업 사진 크게 보기">
+  <button class="lb-close" id="lbClose" aria-label="닫기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="lb-panel">
+    <div class="lb-imgwrap"><img id="lbImg" src="" alt=""></div>
+    <div class="lb-cap">
+      <strong id="lbTitle"></strong>
+      <small id="lbTags"></small>
+      <p id="lbDesc"></p>
+    </div>
+    <div class="lb-bar">
+      <button id="lbPrev" aria-label="이전 사진">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="lb-count" id="lbCount"></span>
+      <button id="lbNext" aria-label="다음 사진">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* 스크롤 등장 */
+  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* 분류 */
+  var cards = [].slice.call(document.querySelectorAll('#gal .card'));
+  var tabBtns = [].slice.call(document.querySelectorAll('.tabs button'));
+  var chips = [].slice.call(document.querySelectorAll('#chips button'));
+  var curCat = (tabBtns[0] && tabBtns[0].getAttribute('data-cat')) || 'build';
+  var curSub = 'all';
+
+  function visible() {
+    return cards.filter(function (c) {
+      return c.getAttribute('data-cat') === curCat &&
+        (curSub === 'all' || c.getAttribute('data-sub') === curSub);
+    });
+  }
+
+  function apply() {
+    tabBtns.forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.getAttribute('data-cat') === curCat));
+    });
+    chips.forEach(function (ch) {
+      var same = ch.getAttribute('data-cat') === curCat;
+      ch.hidden = !same;
+      ch.setAttribute('aria-pressed', String(same && ch.getAttribute('data-sub') === curSub));
+    });
+    cards.forEach(function (c) {
+      var show = c.getAttribute('data-cat') === curCat &&
+        (curSub === 'all' || c.getAttribute('data-sub') === curSub);
+      c.hidden = !show;
+    });
+  }
+
+  tabBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = b.getAttribute('data-cat');
+      if (next === curCat) return;
+      curCat = next; curSub = 'all'; apply();
+    });
+  });
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      curSub = ch.getAttribute('data-sub');
+      apply();
+    });
+  });
+  apply();
+
+  /* 사업 카드에서 분류로 이동 */
+  [].slice.call(document.querySelectorAll('.biz-link')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var target = b.getAttribute('data-goto');
+      curCat = target; curSub = 'all'; apply();
+      var el = document.getElementById('portfolio');
+      var hh = (document.querySelector('header.site') || {}).offsetHeight || 66;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - hh - 4;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+
+  /* 라이트박스 */
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbTitle = document.getElementById('lbTitle');
+  var lbTags = document.getElementById('lbTags');
+  var lbDesc = document.getElementById('lbDesc');
+  var lbCount = document.getElementById('lbCount');
+  var idx = 0;
+
+  function openAt(n) {
+    var list = visible();
+    if (!list.length) return;
+    idx = (n + list.length) % list.length;
+    var card = list[idx];
+    var img = card.querySelector('img');
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.getAttribute('alt') || '';
+    lbTitle.textContent = card.getAttribute('data-title') || '';
+    lbTags.textContent = card.getAttribute('data-tags') || '';
+    lbDesc.textContent = card.getAttribute('data-desc') || '';
+    lbCount.textContent = (idx + 1) + ' / ' + list.length;
+    lb.classList.add('open');
+    lb.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach(function (c) {
+    var btn = c.querySelector('.card-btn');
+    btn.addEventListener('click', function () {
+      openAt(visible().indexOf(c));
+    });
+  });
+
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function () { openAt(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function () { openAt(idx + 1); });
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target.classList.contains('lb-imgwrap')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') openAt(idx - 1);
+    if (e.key === 'ArrowRight') openAt(idx + 1);
+  });
+  /* 손가락 밀기 */
+  var sx = 0, sy = 0;
+  lb.addEventListener('touchstart', function (e) {
+    if (!e.touches.length) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (!e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      openAt(idx + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  /* 부드러운 이동 */
+  [].slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      var el = id && id.length > 1 ? document.querySelector(id) : null;
+      if (!el) return;
+      e.preventDefault();
+      var hh = (document.querySelector('header.site') || {}).offsetHeight || 66;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - hh - 4;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
