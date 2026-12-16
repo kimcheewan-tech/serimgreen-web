@@ -6,7 +6,7 @@
 <title>김치완 대표 · 세림원예 디지털 명함</title>
 <meta name="description" content="세림원예 김치완 대표의 디지털 명함입니다. 대형 오피스 화분 유지관리·보식, 조경·공간 시공, 대외용 단품 화분, 경조화환. T. 010-5213-2133">
 <meta name="author" content="김치완">
-<meta name="theme-color" content="#2C5543">
+<meta name="theme-color" content="#FDFEFD">
 <link rel="canonical" href="http://serimgreen.co.kr/card/">
 
 <!-- 카카오톡·SNS 공유 미리보기 -->
@@ -56,18 +56,21 @@
 
 <style>
   :root{
-    --deep:#2C5543;
-    --deep-2:#3E6E59;
-    --deep-3:#244838;
-    --gold:#C5A059;
-    --gold-b:#E7CD92;
-    --gold-b2:#F3E3B8;
-    --gold-ink:#8A6F3A;
-    --ivory:#F8F6F0;
-    --ivory-2:#F1EDE3;
-    --ink:#1B3B2B;
-    --ink-soft:#5F6F64;
-    --line:rgba(27,59,43,.13);
+    --ink:#161917;
+    --ink-soft:#555C58;
+    --ink-soft2:#6A716C;
+    --deep:#23533D;
+    --deep-2:#2E6F4E;
+    --deep-3:#1B3F2F;
+    --gold:#B8934D;
+    --gold-b:#C9A45C;
+    --gold-b2:#E0C68F;
+    --gold-ink:#8C6B34;
+    --terra:#D46A34;
+    --terra-2:#C25B2B;
+    --paper:#FDFEFD;
+    --line:rgba(22,25,23,.12);
+    --leaf-line:rgba(35,83,61,.14);
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -76,7 +79,7 @@
     min-height:100dvh;
     padding:22px 16px calc(30px + env(safe-area-inset-bottom));
     background:
-      radial-gradient(130% 70% at 50% -10%, #457460 0%, #35604E 46%, #264B3C 100%) fixed;
+      radial-gradient(120% 70% at 50% -10%, #F1F8F3 0%, #FBFDFB 54%, #FFFFFF 100%) fixed;
     color:var(--ink);
     font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
     font-size:15px;
@@ -90,9 +93,9 @@
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
   .bg-decor{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .leaf-decor{position:absolute;display:block;width:min(54vw,390px);height:auto;opacity:.8}
-  .leaf-tr{top:-16px;right:-44px}
-  .leaf-bl{bottom:-20px;left:-48px}
+  .leaf-decor{position:absolute;display:block;width:min(56vw,420px);height:auto;opacity:.95}
+  .leaf-tr{top:-24px;right:-56px}
+  .leaf-bl{bottom:-34px;left:-64px}
 
   .sheet{
     position:relative;
@@ -100,45 +103,47 @@
     width:100%;
     max-width:440px;
     margin:0 auto;
-    background:var(--ivory);
+    background:var(--paper);
     border-radius:26px;
     overflow:hidden;
-    box-shadow:0 30px 70px -40px rgba(0,0,0,.85), 0 2px 0 rgba(255,255,255,.06) inset;
+    box-shadow:0 30px 70px -46px rgba(18,45,32,.42), 0 0 0 1px rgba(35,83,61,.09);
   }
+  .sheet-leaf{position:absolute;display:block;height:auto;pointer-events:none;z-index:0}
+  .sheet-leaf-tr{top:-12px;right:-20px;width:min(58%,236px)}
+  .sheet-leaf-bl{left:-22px;bottom:-64px;width:min(48%,205px)}
+  .sheet > *:not(.sheet-leaf){position:relative;z-index:1}
 
   /* ---------- masthead ---------- */
   .mast{
     position:relative;
     overflow:hidden;
-    background:linear-gradient(155deg,#44735F 0%, #36614F 52%, #2A5041 100%);
-    color:var(--ivory);
+    background:transparent;
+    color:var(--ink);
     padding:20px 22px 19px;
     display:flex;align-items:center;gap:11px;
-    border-bottom:1px solid rgba(231,205,146,.42);
+    border-bottom:1px solid var(--leaf-line);
   }
-  .mast-leaf{position:absolute;right:-6px;top:-20px;width:136px;height:auto;z-index:0;pointer-events:none}
-  .mast .mark,.mast .txt,.mast .tag{position:relative;z-index:1}
-  .mast .mark{filter:brightness(1.14) saturate(1.06)}
   .mast .mark{height:38px;width:auto;flex:none;display:block}
   .mast .txt{min-width:0;flex:1}
-  .mast b{display:block;font-family:"Nanum Myeongjo","Hahmlet",serif;font-size:19px;font-weight:600;letter-spacing:.04em;line-height:1.2}
-  .mast .sub{display:block;font-size:7.5px;letter-spacing:.22em;color:rgba(248,246,240,.62);text-transform:uppercase;margin-top:3px}
+  .mast b{display:block;font-family:"Nanum Myeongjo","Hahmlet",serif;font-size:19px;font-weight:700;letter-spacing:.04em;line-height:1.2;color:var(--ink)}
+  .mast .sub{display:block;font-size:7.5px;letter-spacing:.22em;color:var(--ink-soft);text-transform:uppercase;margin-top:3px}
   .mast .tag{
-    flex:none;font-size:9px;letter-spacing:.2em;color:var(--gold-b);
-    border:1px solid rgba(231,205,146,.5);border-radius:999px;
-    padding:5px 9px 4px;white-space:nowrap;
+    flex:none;font-size:9px;letter-spacing:.2em;color:var(--gold-ink);
+    border:1px solid rgba(156,122,60,.5);border-radius:999px;
+    background:rgba(255,255,255,.82);
+    padding:5px 9px 4px;white-space:nowrap;position:relative;z-index:2;
   }
 
   /* ---------- identity ---------- */
   .id{padding:27px 22px 20px}
-  .eyebrow{font-size:9px;letter-spacing:.24em;color:var(--gold-ink);text-transform:uppercase;font-weight:600}
-  .name{margin:9px 0 0;font-family:"Nanum Myeongjo","Hahmlet",serif;font-size:35px;font-weight:600;letter-spacing:-.01em;line-height:1.18;color:var(--ink)}
+  .eyebrow{font-size:9px;letter-spacing:.24em;color:var(--ink-soft);text-transform:uppercase;font-weight:600}
+  .name{margin:9px 0 0;font-family:"Nanum Myeongjo","Hahmlet",serif;font-size:35px;font-weight:700;letter-spacing:-.01em;line-height:1.18;color:var(--ink)}
   .name .role{font-family:"Pretendard",sans-serif;font-size:16px;font-weight:600;color:var(--ink-soft);margin-left:7px;letter-spacing:.02em}
-  .name-en{margin:4px 0 0;font-family:"Georgia","Times New Roman",serif;font-size:15px;letter-spacing:.04em;color:var(--gold-ink)}
+  .name-en{margin:4px 0 0;font-family:"Georgia","Times New Roman",serif;font-size:15px;letter-spacing:.04em;color:var(--ink-soft)}
   .role-line{margin:8px 0 0;font-size:14px;color:var(--ink-soft);line-height:1.6}
   .role-line b{color:var(--ink);font-weight:600}
 
-  .rule{height:1px;background:linear-gradient(90deg,var(--gold) 0%, rgba(197,160,89,.15) 46%, transparent 100%);margin:20px 22px 0}
+  .rule{height:2px;background:linear-gradient(90deg,var(--gold) 0%, rgba(184,147,77,.28) 46%, transparent 100%);margin:20px 22px 0;border-radius:2px}
 
   /* ---------- actions ---------- */
   .actions{padding:18px 22px 0}
@@ -151,9 +156,9 @@
   .btn:active{transform:scale(.975)}
   .btn svg{width:17px;height:17px;flex:none}
   .btn.primary{
-    background:linear-gradient(155deg,#3B6955 0%, #2A5041 100%);color:var(--ivory);
-    box-shadow:0 12px 24px -15px rgba(18,40,30,.95), inset 0 1px 0 rgba(255,255,255,.10);
-    border:1px solid rgba(231,205,146,.28);
+    background:linear-gradient(155deg,#30644E 0%, #1F4636 100%);color:var(--paper);
+    box-shadow:0 12px 24px -15px rgba(18,40,30,.55), inset 0 1px 0 rgba(255,255,255,.10);
+    border:1px solid rgba(184,147,77,.35);
     width:100%;
   }
   .btn.primary span{letter-spacing:.02em}
@@ -164,14 +169,14 @@
     padding:13px 6px;font-size:13px;
   }
   .btn.ghost svg{width:16px;height:16px;color:var(--gold-ink)}
-  .btn.quiet{background:rgba(27,59,43,.045);border:1px solid transparent;color:var(--ink-soft);font-weight:500;padding:11px 6px;font-size:12.5px}
+  .btn.quiet{background:rgba(35,83,61,.05);border:1px solid transparent;color:var(--ink-soft);font-weight:500;padding:11px 6px;font-size:12.5px}
   .btn.quiet svg{width:15px;height:15px}
 
   /* ---------- info ---------- */
   .info{padding:22px 22px 0}
   .sect-label{
     display:flex;align-items:center;gap:10px;
-    font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);font-weight:600;
+    font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;
     margin:0 0 6px;
   }
   .sect-label:after{content:"";height:1px;flex:1;background:var(--line)}
@@ -187,50 +192,50 @@
   .maps{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
   .maps a{
     font-size:11px;font-weight:600;letter-spacing:0;color:var(--deep);
-    background:rgba(197,160,89,.16);border:1px solid rgba(197,160,89,.42);
+    background:rgba(184,147,77,.14);border:1px solid rgba(156,122,60,.42);
     border-radius:999px;padding:5px 10px 4px;display:inline-flex;align-items:center;gap:4px;
   }
-  .maps a:active{background:rgba(197,160,89,.3)}
+  .maps a:active{background:rgba(184,147,77,.3)}
 
   /* ---------- services ---------- */
   .services{padding:24px 22px 0}
   .svc{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
   .svc:last-child{border-bottom:0}
   .svc .num{
-    flex:none;width:26px;height:26px;border-radius:8px;border:1px solid rgba(197,160,89,.5);
+    flex:none;width:26px;height:26px;border-radius:8px;border:1px solid rgba(156,122,60,.5);
     color:var(--gold-ink);font-size:10px;font-weight:700;letter-spacing:.04em;
     display:flex;align-items:center;justify-content:center;margin-top:2px;
   }
   .svc h3{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
   .svc p{margin:3px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.55}
 
-  .clients{margin:16px 22px 0;padding:13px 15px;background:var(--ivory-2);border-radius:12px;border:1px solid var(--line)}
-  .clients .k{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+  .clients{margin:16px 22px 0;padding:13px 15px;background:#F4FAF6;border-radius:12px;border:1px solid var(--leaf-line)}
+  .clients .k{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
   .clients p{margin:5px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.7}
 
   /* ---------- qr ---------- */
-  .qr{position:relative;overflow:hidden;margin:22px 22px 0;background:linear-gradient(155deg,#3F6D5A 0%, #2B5142 100%);border-radius:16px;padding:16px;display:flex;align-items:center;gap:15px;box-shadow:0 14px 30px -24px rgba(18,40,30,.9)}
-  .qr-leaf{position:absolute;right:-16px;bottom:-34px;width:128px;height:auto;z-index:0;pointer-events:none}
+  .qr{position:relative;overflow:hidden;margin:22px 22px 0;background:linear-gradient(150deg,#F6FBF7 0%, #EAF4EE 100%);border:1px solid rgba(35,83,61,.16);border-radius:16px;padding:16px;display:flex;align-items:center;gap:15px;box-shadow:0 14px 30px -26px rgba(18,40,30,.32)}
+  .qr-leaf{position:absolute;right:-18px;bottom:-46px;width:150px;height:auto;z-index:0;pointer-events:none}
   .qr .txt,.qr .tile{position:relative;z-index:1}
   .qr .txt{flex:1;min-width:0}
-  .qr .k{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-b);font-weight:600}
-  .qr b{display:block;margin-top:6px;color:var(--ivory);font-size:14.5px;font-weight:600;line-height:1.4}
-  .qr .url{display:block;margin-top:4px;font-size:11px;color:rgba(248,246,240,.74);word-break:break-all}
-  .qr .tile{flex:none;width:106px;height:106px;background:#fff;border-radius:10px;padding:6px;box-shadow:0 0 0 1px rgba(231,205,146,.45), 0 8px 18px -10px rgba(10,26,19,.7)}
+  .qr .k{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  .qr b{display:block;margin-top:6px;color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.4}
+  .qr .url{display:block;margin-top:4px;font-size:11px;color:var(--gold-ink);word-break:break-all}
+  .qr .tile{flex:none;width:106px;height:106px;background:#fff;border-radius:10px;padding:6px;box-shadow:0 0 0 1px rgba(156,122,60,.5), 0 8px 18px -12px rgba(10,26,19,.35)}
   .qr .tile img{display:block;width:100%;height:100%}
 
   /* ---------- footer ---------- */
-  .foot{padding:20px 22px 24px;text-align:center}
-  .foot p{margin:0;font-size:10.5px;color:#8A968C;line-height:1.8;letter-spacing:.01em}
-  .foot .sep{color:rgba(197,160,89,.7);padding:0 5px}
+  .foot{padding:20px 22px calc(250px + env(safe-area-inset-bottom));text-align:center}
+  .foot p{margin:0;font-size:10.5px;color:var(--ink-soft2);line-height:1.8;letter-spacing:.01em}
+  .foot .sep{color:rgba(156,122,60,.8);padding:0 5px}
 
   /* ---------- toast ---------- */
   .toast{
     position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
-    background:rgba(38,72,58,.96);color:var(--ivory);border:1px solid rgba(231,205,146,.45);
+    background:rgba(31,70,54,.96);color:var(--paper);border:1px solid rgba(184,147,77,.45);
     padding:11px 16px;border-radius:999px;font-size:13px;line-height:1.4;max-width:88vw;
     opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;z-index:50;
-    box-shadow:0 14px 30px -18px rgba(0,0,0,.9);text-align:center;
+    box-shadow:0 14px 30px -18px rgba(0,0,0,.5);text-align:center;
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -248,6 +253,9 @@
     .clients{margin:14px 20px 0}
     .qr{margin:20px 20px 0}
     .name{font-size:32px}
+    .sheet-leaf-tr{width:208px;right:-22px}
+    .sheet-leaf-bl{width:186px;left:-20px;bottom:-56px}
+    .foot{padding-bottom:calc(228px + env(safe-area-inset-bottom))}
   }
   @media (min-width:520px){
     body{padding-top:34px}
@@ -260,16 +268,19 @@
 </head>
 <body>
 
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><path id="msLeaf" d="M49.8,0.0,49.0,3.2,47.8,5.8,43.2,12.0,35.0,20.5,27.0,27.2,32.2,28.2,39.2,28.8,39.8,29.2,30.5,29.5,25.0,29.0,14.5,38.2,23.2,40.2,32.2,41.8,37.8,42.0,39.8,42.8,31.2,43.0,11.8,41.0,8.5,44.5,5.2,49.0,5.8,49.5,9.2,50.0,21.0,53.2,32.8,55.2,38.2,55.5,39.8,56.2,31.8,56.5,24.2,56.0,12.0,54.5,3.0,52.8,0.2,60.2,0.2,61.2,14.5,65.2,16.0,65.2,27.5,68.0,35.2,69.0,39.2,69.0,39.8,69.8,32.5,70.0,22.0,69.2,7.5,67.2,0.0,65.8,0.0,68.2,1.0,72.5,4.0,78.5,8.2,83.2,10.8,85.2,14.8,87.5,21.2,89.5,27.2,89.8,30.8,89.2,35.8,87.5,40.2,84.8,45.8,79.0,48.5,74.0,49.8,70.0,50.2,70.2,51.2,74.0,54.8,80.0,58.2,83.8,63.5,87.2,69.0,89.2,72.5,89.8,76.5,89.8,82.5,88.5,89.0,85.2,95.0,79.5,97.0,76.5,98.8,72.5,99.8,68.2,99.8,65.8,92.2,67.2,77.8,69.2,67.2,70.0,60.2,70.0,60.2,69.2,67.0,68.8,78.8,66.8,99.5,61.2,99.5,60.2,98.5,56.8,96.8,52.8,87.8,54.5,75.5,56.0,68.0,56.5,60.0,56.2,61.5,55.5,67.0,55.2,78.8,53.2,90.5,50.0,94.0,49.5,94.5,49.0,91.2,44.5,88.0,41.0,72.5,42.8,60.0,42.8,62.0,42.0,67.5,41.8,76.5,40.2,85.2,38.2,74.8,29.0,69.2,29.5,60.0,29.2,60.5,28.8,67.5,28.2,72.8,27.2,64.8,20.5,56.5,12.0,52.0,5.8Z M84.2,70.5,83.5,71.8,72.8,74.5,70.0,74.5,68.2,75.0,58.5,74.8,57.5,73.8,58.0,73.0,60.5,71.8,70.8,69.8,80.0,69.2,82.8,69.5Z M15.5,70.5,17.0,69.5,19.8,69.2,29.0,69.8,39.2,71.8,41.8,73.0,42.2,73.8,41.2,74.8,31.5,75.0,29.8,74.5,27.0,74.5,16.2,71.8Z M84.5,57.2,83.2,59.0,74.2,61.2,67.0,62.0,58.8,61.8,57.5,60.8,60.5,58.8,72.2,56.5,81.2,56.2Z M15.2,57.2,18.5,56.2,27.5,56.5,39.2,58.8,42.2,60.8,41.5,61.5,39.8,62.0,32.8,62.0,25.5,61.2,16.5,59.0Z M79.8,44.0,79.8,44.5,78.0,46.0,69.8,48.0,60.2,48.5,57.5,48.0,56.5,47.2,56.5,46.8,58.2,45.5,63.0,44.0,68.0,43.2,77.0,43.0Z M20.0,44.0,22.8,43.0,31.8,43.2,36.8,44.0,42.5,46.0,43.2,47.2,42.2,48.0,39.5,48.5,30.0,48.0,21.8,46.0,20.0,44.5Z M54.2,33.2,55.2,32.0,57.2,31.0,62.2,29.8,67.8,29.8,70.5,31.0,70.2,32.0,68.8,33.0,65.2,34.2,61.8,34.8,57.0,34.8Z M29.2,31.0,32.0,29.8,37.5,29.8,42.5,31.0,44.5,32.0,45.5,33.2,42.8,34.8,38.0,34.8,34.5,34.2,31.0,33.0,29.5,32.0Z"/></defs></svg>
+
 <div class="bg-decor">
-<svg class="leaf-decor leaf-tr" viewBox="0 0 260 300" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><mask id="trm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120"><path d="M49.2 105.8 L49.7 107.3 L50.3 107.3 L49.8 107.7 L51.0 110.2 L53.3 117.7 L53.8 117.8 L53.3 118.0 L53.7 119.3 L54.2 119.5 L53.7 119.8 L55.3 119.8 L54.8 116.8 L52.5 109.5 L51.8 109.5 L52.3 109.2 L51.2 106.7 L51.0 105.2Z M0.0 75.5 L0.0 81.5 L0.3 82.2 L21.3 90.0 L22.2 89.0 L24.0 88.5 L26.7 88.8 L31.0 90.5 L33.0 91.8 L34.7 93.5 L40.0 92.2 L44.8 90.0 L46.8 88.7 L49.2 86.3 L49.8 83.5 L50.2 83.7 L50.7 86.3 L53.0 88.7 L55.0 90.0 L59.8 92.2 L65.2 93.5 L66.8 91.8 L70.2 89.8 L73.2 88.8 L75.8 88.5 L77.7 89.0 L78.5 90.0 L99.2 82.3 L99.8 81.5 L99.7 74.0 L98.7 69.3 L97.7 66.8 L54.7 76.2 L53.8 75.8 L54.2 75.2 L64.3 71.5 L64.3 70.8 L65.5 69.0 L66.8 67.8 L70.2 65.8 L73.2 64.8 L75.8 64.5 L77.7 65.0 L78.5 66.0 L94.5 60.0 L89.3 52.3 L83.7 45.8 L54.7 52.2 L53.8 51.8 L54.2 51.2 L64.3 47.5 L64.3 46.8 L65.5 45.0 L66.8 43.8 L70.2 41.8 L73.2 40.8 L75.8 40.5 L77.7 41.0 L78.5 42.0 L79.7 41.7 L64.3 26.7 L57.5 18.8 L54.3 14.3 L54.2 8.7 L51.5 6.3 L50.5 5.0 L50.0 3.5 L48.3 6.3 L45.7 8.7 L45.5 14.3 L42.3 18.8 L35.5 26.7 L20.2 41.7 L21.3 42.0 L22.2 41.0 L24.0 40.5 L26.7 40.8 L29.7 41.8 L33.0 43.8 L34.3 45.0 L35.5 46.8 L35.5 47.5 L45.7 51.2 L46.0 51.8 L45.2 52.2 L16.2 45.8 L10.5 52.3 L5.3 60.0 L21.3 66.0 L22.2 65.0 L24.0 64.5 L26.7 64.8 L29.7 65.8 L33.0 67.8 L34.3 69.0 L35.5 70.8 L35.5 71.5 L45.7 75.2 L46.0 75.8 L45.2 76.2 L2.2 66.7 L1.2 69.3Z" fill="#fff"/><ellipse cx="71.5" cy="45.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 45.0)" fill="#000"/><ellipse cx="71.5" cy="69.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 69.0)" fill="#000"/><ellipse cx="71.5" cy="93.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 93.0)" fill="#000"/><ellipse cx="28.5" cy="45.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 45.0)" fill="#000"/><ellipse cx="28.5" cy="69.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 69.0)" fill="#000"/><ellipse cx="28.5" cy="93.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 93.0)" fill="#000"/></mask><linearGradient id="trg0" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CDE1D0" stop-opacity="0.34"/><stop offset="1" stop-color="#CDE1D0" stop-opacity="0.0"/></linearGradient><linearGradient id="trg1" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#E6DAB6" stop-opacity="0.26"/><stop offset="1" stop-color="#E6DAB6" stop-opacity="0.0"/></linearGradient><linearGradient id="trg2" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#CDE1D0" stop-opacity="0.32"/><stop offset="1" stop-color="#CDE1D0" stop-opacity="0.02"/></linearGradient><linearGradient id="trg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6DAB6" stop-opacity="0.22"/><stop offset="1" stop-color="#E6DAB6" stop-opacity="0.0"/></linearGradient></defs><g transform="translate(150 40) rotate(-22) scale(2.9) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#trg0)" mask="url(#trm)"/></g><g transform="translate(190 120) rotate(18) scale(2.2) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#trg1)" mask="url(#trm)"/></g><g transform="translate(230 60) rotate(-54) scale(1.6) scale(-1,1) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#trg2)" mask="url(#trm)"/></g><g transform="translate(120 150) rotate(52) scale(1.35) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#trg3)" mask="url(#trm)"/></g></svg>
-<svg class="leaf-decor leaf-bl" viewBox="0 0 260 300" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><mask id="blm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120"><path d="M49.2 105.8 L49.7 107.3 L50.3 107.3 L49.8 107.7 L51.0 110.2 L53.3 117.7 L53.8 117.8 L53.3 118.0 L53.7 119.3 L54.2 119.5 L53.7 119.8 L55.3 119.8 L54.8 116.8 L52.5 109.5 L51.8 109.5 L52.3 109.2 L51.2 106.7 L51.0 105.2Z M0.0 75.5 L0.0 81.5 L0.3 82.2 L21.3 90.0 L22.2 89.0 L24.0 88.5 L26.7 88.8 L31.0 90.5 L33.0 91.8 L34.7 93.5 L40.0 92.2 L44.8 90.0 L46.8 88.7 L49.2 86.3 L49.8 83.5 L50.2 83.7 L50.7 86.3 L53.0 88.7 L55.0 90.0 L59.8 92.2 L65.2 93.5 L66.8 91.8 L70.2 89.8 L73.2 88.8 L75.8 88.5 L77.7 89.0 L78.5 90.0 L99.2 82.3 L99.8 81.5 L99.7 74.0 L98.7 69.3 L97.7 66.8 L54.7 76.2 L53.8 75.8 L54.2 75.2 L64.3 71.5 L64.3 70.8 L65.5 69.0 L66.8 67.8 L70.2 65.8 L73.2 64.8 L75.8 64.5 L77.7 65.0 L78.5 66.0 L94.5 60.0 L89.3 52.3 L83.7 45.8 L54.7 52.2 L53.8 51.8 L54.2 51.2 L64.3 47.5 L64.3 46.8 L65.5 45.0 L66.8 43.8 L70.2 41.8 L73.2 40.8 L75.8 40.5 L77.7 41.0 L78.5 42.0 L79.7 41.7 L64.3 26.7 L57.5 18.8 L54.3 14.3 L54.2 8.7 L51.5 6.3 L50.5 5.0 L50.0 3.5 L48.3 6.3 L45.7 8.7 L45.5 14.3 L42.3 18.8 L35.5 26.7 L20.2 41.7 L21.3 42.0 L22.2 41.0 L24.0 40.5 L26.7 40.8 L29.7 41.8 L33.0 43.8 L34.3 45.0 L35.5 46.8 L35.5 47.5 L45.7 51.2 L46.0 51.8 L45.2 52.2 L16.2 45.8 L10.5 52.3 L5.3 60.0 L21.3 66.0 L22.2 65.0 L24.0 64.5 L26.7 64.8 L29.7 65.8 L33.0 67.8 L34.3 69.0 L35.5 70.8 L35.5 71.5 L45.7 75.2 L46.0 75.8 L45.2 76.2 L2.2 66.7 L1.2 69.3Z" fill="#fff"/><ellipse cx="71.5" cy="45.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 45.0)" fill="#000"/><ellipse cx="71.5" cy="69.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 69.0)" fill="#000"/><ellipse cx="71.5" cy="93.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 93.0)" fill="#000"/><ellipse cx="28.5" cy="45.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 45.0)" fill="#000"/><ellipse cx="28.5" cy="69.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 69.0)" fill="#000"/><ellipse cx="28.5" cy="93.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 93.0)" fill="#000"/></mask><linearGradient id="blg0" x1="0" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#CDE1D0" stop-opacity="0.34"/><stop offset="1" stop-color="#CDE1D0" stop-opacity="0.0"/></linearGradient><linearGradient id="blg1" x1="0" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#E6DAB6" stop-opacity="0.24"/><stop offset="1" stop-color="#E6DAB6" stop-opacity="0.0"/></linearGradient><linearGradient id="blg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDE1D0" stop-opacity="0.3"/><stop offset="1" stop-color="#CDE1D0" stop-opacity="0.0"/></linearGradient><linearGradient id="blg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6DAB6" stop-opacity="0.2"/><stop offset="1" stop-color="#E6DAB6" stop-opacity="0.0"/></linearGradient></defs><g transform="translate(90 190) rotate(24) scale(2.9) scale(-1,1) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#blg0)" mask="url(#blm)"/></g><g transform="translate(150 250) rotate(-20) scale(2.0) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#blg1)" mask="url(#blm)"/></g><g transform="translate(70 270) rotate(50) scale(1.5) scale(-1,1) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#blg2)" mask="url(#blm)"/></g><g transform="translate(180 160) rotate(-62) scale(1.3) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#blg3)" mask="url(#blm)"/></g></svg>
+<svg class="leaf-decor leaf-tr" viewBox="0 0 400 520" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgtrFULL" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#1B4836"/><stop offset=".22" stop-color="#235840"/><stop offset=".45" stop-color="#307253"/><stop offset=".66" stop-color="#589B75"/><stop offset=".84" stop-color="#8BC2A0"/><stop offset="1" stop-color="#B5DEC4"/></linearGradient><linearGradient id="bgtrMID" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#286249"/><stop offset=".38" stop-color="#488D6C"/><stop offset=".72" stop-color="#7EB894"/><stop offset="1" stop-color="#B5DEC4"/></linearGradient><linearGradient id="bgtrSOFT" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#70AA8C"/><stop offset=".40" stop-color="#96C3AC"/><stop offset=".72" stop-color="#B9DDC8"/><stop offset="1" stop-color="#D8EEE2"/></linearGradient></defs><g><use href="#msLeaf" transform="translate(344 150) rotate(-34) scale(-5.150 5.150) translate(-50 -45)" fill="url(#bgtrSOFT)"/><use href="#msLeaf" transform="translate(250 238) rotate(-24) scale(4.150 4.150) translate(-50 -45)" fill="url(#bgtrMID)"/><use href="#msLeaf" transform="translate(372 66) rotate(16) scale(-2.850 2.850) translate(-50 -45)" fill="url(#bgtrFULL)"/><use href="#msLeaf" transform="translate(118 98) rotate(-62) scale(2.320 2.320) translate(-50 -45)" fill="url(#bgtrFULL)"/></g></svg>
+<svg class="leaf-decor leaf-bl" viewBox="0 0 400 520" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgblFULL" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#1B4836"/><stop offset=".22" stop-color="#235840"/><stop offset=".45" stop-color="#307253"/><stop offset=".66" stop-color="#589B75"/><stop offset=".84" stop-color="#8BC2A0"/><stop offset="1" stop-color="#B5DEC4"/></linearGradient><linearGradient id="bgblMID" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#286249"/><stop offset=".38" stop-color="#488D6C"/><stop offset=".72" stop-color="#7EB894"/><stop offset="1" stop-color="#B5DEC4"/></linearGradient><linearGradient id="bgblSOFT" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#70AA8C"/><stop offset=".40" stop-color="#96C3AC"/><stop offset=".72" stop-color="#B9DDC8"/><stop offset="1" stop-color="#D8EEE2"/></linearGradient></defs><g><use href="#msLeaf" transform="translate(44 390) rotate(30) scale(4.900 4.900) translate(-50 -45)" fill="url(#bgblSOFT)"/><use href="#msLeaf" transform="translate(156 368) rotate(18) scale(-3.720 3.720) translate(-50 -45)" fill="url(#bgblMID)"/><use href="#msLeaf" transform="translate(-26 486) rotate(-12) scale(2.700 2.700) translate(-50 -45)" fill="url(#bgblFULL)"/><use href="#msLeaf" transform="translate(208 508) rotate(50) scale(-1.880 1.880) translate(-50 -45)" fill="url(#bgblFULL)"/></g></svg>
 </div>
 
 <div class="sheet">
+<svg class="sheet-leaf sheet-leaf-tr" viewBox="0 0 400 520" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shtrFULL" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#1B4836"/><stop offset=".22" stop-color="#235840"/><stop offset=".45" stop-color="#307253"/><stop offset=".66" stop-color="#589B75"/><stop offset=".84" stop-color="#8BC2A0"/><stop offset="1" stop-color="#B5DEC4"/></linearGradient><linearGradient id="shtrMID" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#286249"/><stop offset=".38" stop-color="#488D6C"/><stop offset=".72" stop-color="#7EB894"/><stop offset="1" stop-color="#B5DEC4"/></linearGradient><linearGradient id="shtrSOFT" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#70AA8C"/><stop offset=".40" stop-color="#96C3AC"/><stop offset=".72" stop-color="#B9DDC8"/><stop offset="1" stop-color="#D8EEE2"/></linearGradient><linearGradient id="shtrFD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.50" stop-color="#fff"/><stop offset="0.80" stop-color="#000"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="shtrMSK" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="520"><rect width="400" height="520" fill="url(#shtrFD)"/></mask></defs><g mask="url(#shtrMSK)"><use href="#msLeaf" transform="translate(344 150) rotate(-34) scale(-5.150 5.150) translate(-50 -45)" fill="url(#shtrSOFT)"/><use href="#msLeaf" transform="translate(250 238) rotate(-24) scale(4.150 4.150) translate(-50 -45)" fill="url(#shtrMID)"/><use href="#msLeaf" transform="translate(372 66) rotate(16) scale(-2.850 2.850) translate(-50 -45)" fill="url(#shtrFULL)"/><use href="#msLeaf" transform="translate(118 98) rotate(-62) scale(2.320 2.320) translate(-50 -45)" fill="url(#shtrFULL)"/></g></svg>
+<svg class="sheet-leaf sheet-leaf-bl" viewBox="0 0 400 520" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shblFULL" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#1B4836"/><stop offset=".22" stop-color="#235840"/><stop offset=".45" stop-color="#307253"/><stop offset=".66" stop-color="#589B75"/><stop offset=".84" stop-color="#8BC2A0"/><stop offset="1" stop-color="#B5DEC4"/></linearGradient><linearGradient id="shblMID" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#286249"/><stop offset=".38" stop-color="#488D6C"/><stop offset=".72" stop-color="#7EB894"/><stop offset="1" stop-color="#B5DEC4"/></linearGradient><linearGradient id="shblSOFT" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#70AA8C"/><stop offset=".40" stop-color="#96C3AC"/><stop offset=".72" stop-color="#B9DDC8"/><stop offset="1" stop-color="#D8EEE2"/></linearGradient></defs><g><use href="#msLeaf" transform="translate(44 390) rotate(30) scale(4.900 4.900) translate(-50 -45)" fill="url(#shblSOFT)"/><use href="#msLeaf" transform="translate(156 368) rotate(18) scale(-3.720 3.720) translate(-50 -45)" fill="url(#shblMID)"/><use href="#msLeaf" transform="translate(-26 486) rotate(-12) scale(2.700 2.700) translate(-50 -45)" fill="url(#shblFULL)"/><use href="#msLeaf" transform="translate(208 508) rotate(50) scale(-1.880 1.880) translate(-50 -45)" fill="url(#shblFULL)"/></g></svg>
 
   <div class="mast">
-    <svg class="mast-leaf" viewBox="0 0 130 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><mask id="msm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120"><path d="M49.2 105.8 L49.7 107.3 L50.3 107.3 L49.8 107.7 L51.0 110.2 L53.3 117.7 L53.8 117.8 L53.3 118.0 L53.7 119.3 L54.2 119.5 L53.7 119.8 L55.3 119.8 L54.8 116.8 L52.5 109.5 L51.8 109.5 L52.3 109.2 L51.2 106.7 L51.0 105.2Z M0.0 75.5 L0.0 81.5 L0.3 82.2 L21.3 90.0 L22.2 89.0 L24.0 88.5 L26.7 88.8 L31.0 90.5 L33.0 91.8 L34.7 93.5 L40.0 92.2 L44.8 90.0 L46.8 88.7 L49.2 86.3 L49.8 83.5 L50.2 83.7 L50.7 86.3 L53.0 88.7 L55.0 90.0 L59.8 92.2 L65.2 93.5 L66.8 91.8 L70.2 89.8 L73.2 88.8 L75.8 88.5 L77.7 89.0 L78.5 90.0 L99.2 82.3 L99.8 81.5 L99.7 74.0 L98.7 69.3 L97.7 66.8 L54.7 76.2 L53.8 75.8 L54.2 75.2 L64.3 71.5 L64.3 70.8 L65.5 69.0 L66.8 67.8 L70.2 65.8 L73.2 64.8 L75.8 64.5 L77.7 65.0 L78.5 66.0 L94.5 60.0 L89.3 52.3 L83.7 45.8 L54.7 52.2 L53.8 51.8 L54.2 51.2 L64.3 47.5 L64.3 46.8 L65.5 45.0 L66.8 43.8 L70.2 41.8 L73.2 40.8 L75.8 40.5 L77.7 41.0 L78.5 42.0 L79.7 41.7 L64.3 26.7 L57.5 18.8 L54.3 14.3 L54.2 8.7 L51.5 6.3 L50.5 5.0 L50.0 3.5 L48.3 6.3 L45.7 8.7 L45.5 14.3 L42.3 18.8 L35.5 26.7 L20.2 41.7 L21.3 42.0 L22.2 41.0 L24.0 40.5 L26.7 40.8 L29.7 41.8 L33.0 43.8 L34.3 45.0 L35.5 46.8 L35.5 47.5 L45.7 51.2 L46.0 51.8 L45.2 52.2 L16.2 45.8 L10.5 52.3 L5.3 60.0 L21.3 66.0 L22.2 65.0 L24.0 64.5 L26.7 64.8 L29.7 65.8 L33.0 67.8 L34.3 69.0 L35.5 70.8 L35.5 71.5 L45.7 75.2 L46.0 75.8 L45.2 76.2 L2.2 66.7 L1.2 69.3Z" fill="#fff"/><ellipse cx="71.5" cy="45.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 45.0)" fill="#000"/><ellipse cx="71.5" cy="69.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 69.0)" fill="#000"/><ellipse cx="71.5" cy="93.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 93.0)" fill="#000"/><ellipse cx="28.5" cy="45.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 45.0)" fill="#000"/><ellipse cx="28.5" cy="69.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 69.0)" fill="#000"/><ellipse cx="28.5" cy="93.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 93.0)" fill="#000"/></mask><linearGradient id="msg0" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#CDE1D0" stop-opacity="0.3"/><stop offset="1" stop-color="#CDE1D0" stop-opacity="0.02"/></linearGradient><linearGradient id="msg1" x1="0" y1="0" x2="1" y2="0.8"><stop offset="0" stop-color="#E6DAB6" stop-opacity="0.22"/><stop offset="1" stop-color="#E6DAB6" stop-opacity="0.0"/></linearGradient><linearGradient id="msg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDE1D0" stop-opacity="0.24"/><stop offset="1" stop-color="#CDE1D0" stop-opacity="0.0"/></linearGradient></defs><g transform="translate(72 30) rotate(-24) scale(1.55) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#msg0)" mask="url(#msm)"/></g><g transform="translate(95 78) rotate(26) scale(1.2) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#msg1)" mask="url(#msm)"/></g><g transform="translate(45 86) rotate(-58) scale(0.95) scale(-1,1) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#msg2)" mask="url(#msm)"/></g></svg>
-    <img class="mark" src="emblem-gold.png" alt="세림원예 엠블럼" width="24" height="34">
+    <img class="mark" src="emblem-terracotta.png" alt="세림원예 엠블럼" width="24" height="34">
     <span class="txt">
       <b>세림원예</b>
       <span class="sub">Serim Horticulture · Green Office Care</span>
@@ -378,7 +389,7 @@
   </div>
 
   <div class="qr">
-    <svg class="qr-leaf" viewBox="0 0 140 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><mask id="qrm" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120"><path d="M49.2 105.8 L49.7 107.3 L50.3 107.3 L49.8 107.7 L51.0 110.2 L53.3 117.7 L53.8 117.8 L53.3 118.0 L53.7 119.3 L54.2 119.5 L53.7 119.8 L55.3 119.8 L54.8 116.8 L52.5 109.5 L51.8 109.5 L52.3 109.2 L51.2 106.7 L51.0 105.2Z M0.0 75.5 L0.0 81.5 L0.3 82.2 L21.3 90.0 L22.2 89.0 L24.0 88.5 L26.7 88.8 L31.0 90.5 L33.0 91.8 L34.7 93.5 L40.0 92.2 L44.8 90.0 L46.8 88.7 L49.2 86.3 L49.8 83.5 L50.2 83.7 L50.7 86.3 L53.0 88.7 L55.0 90.0 L59.8 92.2 L65.2 93.5 L66.8 91.8 L70.2 89.8 L73.2 88.8 L75.8 88.5 L77.7 89.0 L78.5 90.0 L99.2 82.3 L99.8 81.5 L99.7 74.0 L98.7 69.3 L97.7 66.8 L54.7 76.2 L53.8 75.8 L54.2 75.2 L64.3 71.5 L64.3 70.8 L65.5 69.0 L66.8 67.8 L70.2 65.8 L73.2 64.8 L75.8 64.5 L77.7 65.0 L78.5 66.0 L94.5 60.0 L89.3 52.3 L83.7 45.8 L54.7 52.2 L53.8 51.8 L54.2 51.2 L64.3 47.5 L64.3 46.8 L65.5 45.0 L66.8 43.8 L70.2 41.8 L73.2 40.8 L75.8 40.5 L77.7 41.0 L78.5 42.0 L79.7 41.7 L64.3 26.7 L57.5 18.8 L54.3 14.3 L54.2 8.7 L51.5 6.3 L50.5 5.0 L50.0 3.5 L48.3 6.3 L45.7 8.7 L45.5 14.3 L42.3 18.8 L35.5 26.7 L20.2 41.7 L21.3 42.0 L22.2 41.0 L24.0 40.5 L26.7 40.8 L29.7 41.8 L33.0 43.8 L34.3 45.0 L35.5 46.8 L35.5 47.5 L45.7 51.2 L46.0 51.8 L45.2 52.2 L16.2 45.8 L10.5 52.3 L5.3 60.0 L21.3 66.0 L22.2 65.0 L24.0 64.5 L26.7 64.8 L29.7 65.8 L33.0 67.8 L34.3 69.0 L35.5 70.8 L35.5 71.5 L45.7 75.2 L46.0 75.8 L45.2 76.2 L2.2 66.7 L1.2 69.3Z" fill="#fff"/><ellipse cx="71.5" cy="45.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 45.0)" fill="#000"/><ellipse cx="71.5" cy="69.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 69.0)" fill="#000"/><ellipse cx="71.5" cy="93.0" rx="7.5" ry="3.12" transform="rotate(-24.06 71.5 93.0)" fill="#000"/><ellipse cx="28.5" cy="45.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 45.0)" fill="#000"/><ellipse cx="28.5" cy="69.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 69.0)" fill="#000"/><ellipse cx="28.5" cy="93.0" rx="7.5" ry="3.12" transform="rotate(24.06 28.5 93.0)" fill="#000"/></mask><linearGradient id="qrg0" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#CDE1D0" stop-opacity="0.28"/><stop offset="1" stop-color="#CDE1D0" stop-opacity="0.0"/></linearGradient><linearGradient id="qrg1" x1="0" y1="0" x2="1" y2="0.8"><stop offset="0" stop-color="#E6DAB6" stop-opacity="0.2"/><stop offset="1" stop-color="#E6DAB6" stop-opacity="0.0"/></linearGradient></defs><g transform="translate(104 26) rotate(-20) scale(1.5) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#qrg0)" mask="url(#qrm)"/></g><g transform="translate(128 86) rotate(28) scale(1.15) translate(-50 -60)"><rect x="-10" y="-10" width="120" height="140" fill="url(#qrg1)" mask="url(#qrm)"/></g></svg>
+    <svg class="qr-leaf" viewBox="0 0 170 150" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="qrFULL" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#1B4836"/><stop offset=".22" stop-color="#235840"/><stop offset=".45" stop-color="#307253"/><stop offset=".66" stop-color="#589B75"/><stop offset=".84" stop-color="#8BC2A0"/><stop offset="1" stop-color="#B5DEC4"/></linearGradient><linearGradient id="qrMID" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#286249"/><stop offset=".38" stop-color="#488D6C"/><stop offset=".72" stop-color="#7EB894"/><stop offset="1" stop-color="#B5DEC4"/></linearGradient><linearGradient id="qrSOFT" x1="0.16" y1="0" x2="0.66" y2="1"><stop offset="0" stop-color="#70AA8C"/><stop offset=".40" stop-color="#96C3AC"/><stop offset=".72" stop-color="#B9DDC8"/><stop offset="1" stop-color="#D8EEE2"/></linearGradient></defs><use href="#msLeaf" transform="translate(112 62) rotate(-22) scale(-1.55 1.55) translate(-50 -45)" fill="url(#qrSOFT)"/><use href="#msLeaf" transform="translate(134 104) rotate(24) scale(1.12 1.12) translate(-50 -45)" fill="url(#qrMID)"/><use href="#msLeaf" transform="translate(78 118) rotate(-64) scale(0.72 0.72) translate(-50 -45)" fill="url(#qrFULL)"/></svg>
     <div class="txt">
       <span class="k">Scan</span>
       <b>QR로 명함 열기</b>
