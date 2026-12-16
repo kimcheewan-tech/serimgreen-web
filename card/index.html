@@ -229,9 +229,9 @@
 
   /* ---------- footer ---------- */
   .foot{padding:20px 22px calc(228px + env(safe-area-inset-bottom));text-align:center}
-  /* 잎 무늬 위에서도 읽히도록 푸터는 살짝 눌러 주는 화이트 글로우 (흰 띠 없이) */
-  .foot p{margin:0;font-size:11px;font-weight:500;color:#2C332E;line-height:1.8;letter-spacing:.01em;
-    text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 11px rgba(255,255,255,.92)}
+  /* 사업자 정보는 잎 위에 그냥 두면 흐려지므로 Clients·QR 패널과 같은 아주 옅은 판 위에 올린다 */
+  .foot p{margin:0;font-size:10.5px;color:var(--ink-soft2);line-height:1.8;letter-spacing:.01em;
+    background:rgba(246,251,247,.9);border:1px solid var(--leaf-line);border-radius:10px;padding:9px 12px}
   .foot .sep{color:rgba(156,122,60,.8);padding:0 5px}
 
   /* ---------- toast ---------- */
