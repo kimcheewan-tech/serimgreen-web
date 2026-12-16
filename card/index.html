@@ -93,8 +93,8 @@
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
   .bg-decor{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  /* 2026-12-16: 흰 베일 제거 — 잎마다 바깥 0.52 → 중간 0.34 → 안쪽 0.23 로
-     불투명도를 이어 주어 경계선 없는 그라데이션을 만든다 */
+  /* 2026-12-16 밤: 흰 베일 없이 잎마다 바깥 0.74 → 안쪽 0.22 로 불투명도를 이어
+     사이드는 짙게, 글자 영역은 가볍게 — 경계선 없는 그라데이션 */
   /* 4종 나뭇잎 일러스트를 크고 작게 겹친 바탕 — 명함 이미지와 같은 구도 */
   .leaf-field{position:absolute;pointer-events:none;overflow:hidden}
   .lf-bg{left:50%;top:50%;transform:translate(-50%,-50%);
@@ -264,11 +264,14 @@
     body{padding-top:34px}
     .name{font-size:38px}
   }
+  /* 넓은 화면(PC)에서는 바탕 잎이 벽지처럼 무겁지 않게 한 단계만 눌러 준다 */
+  @media (min-width:1024px){
+    .lf-bg{opacity:.82}
+  }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important}
   }
-  /* 2026-12-16: 4종 나뭇잎을 5가지 녹색 계열로 물들인 겹침 바탕 + 화이트 베일 */
-  /* 2026-12-16: 흰 베일 없는 3구간 연속 잎 그라데이션 */
+  /* 2026-12-16 밤: 사이드 더 짙게 · 잎별 색 차이 확대 */
 </style>
 </head>
 <body>
