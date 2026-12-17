@@ -6,7 +6,7 @@
 <title>김건후 주임 · 세림원예 디지털 명함</title>
 <meta name="description" content="세림원예 김건후 주임의 디지털 명함입니다. 대형 오피스 화분 유지관리·보식, 조경·공간 시공, 대외용 단품 화분, 경조화환. T. 010-9457-3337">
 <meta name="author" content="김건후">
-<meta name="theme-color" content="#0E1E16">
+<meta name="theme-color" content="#FDFEFD">
 <link rel="canonical" href="http://serimgreen.co.kr/card/kimgeonhu/">
 
 <!-- 카카오톡·SNS 공유 미리보기 -->
@@ -56,16 +56,22 @@
 
 <style>
   :root{
-    --deep:#183126;
-    --deep-2:#1B3B2B;
-    --deep-3:#12241B;
-    --gold:#C5A059;
-    --gold-ink:#8A6F3A;
-    --ivory:#F8F6F0;
-    --ivory-2:#F1EDE3;
-    --ink:#1B3B2B;
-    --ink-soft:#5F6F64;
-    --line:rgba(27,59,43,.13);
+    --ink:#161917;
+    --ink-soft:#3D4540;
+    --ink-soft2:#5A635C;
+    --ink-label:#1B211D;   /* 2026-12-16 밤 2차: 작은 라벨용 진한 차콜 — 잎 무늬 위에서도 또렷하게 */
+    --deep:#23533D;
+    --deep-2:#2E6F4E;
+    --deep-3:#1B3F2F;
+    --gold:#B8934D;
+    --gold-b:#C9A45C;
+    --gold-b2:#E0C68F;
+    --gold-ink:#8C6B34;
+    --terra:#D46A34;
+    --terra-2:#C25B2B;
+    --paper:#FDFEFD;
+    --line:rgba(22,25,23,.12);
+    --leaf-line:rgba(35,83,61,.14);
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -74,7 +80,7 @@
     min-height:100dvh;
     padding:22px 16px calc(30px + env(safe-area-inset-bottom));
     background:
-      radial-gradient(130% 70% at 50% -10%, #23493A 0%, #16291F 46%, #0E1E16 100%) fixed;
+      radial-gradient(120% 70% at 50% -10%, #F1F8F3 0%, #FBFDFB 54%, #FFFFFF 100%) fixed;
     color:var(--ink);
     font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
     font-size:15px;
@@ -87,45 +93,64 @@
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
+  .bg-decor{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  /* 2026-12-16 밤: 흰 베일 없이 잎마다 바깥 0.74 → 안쪽 0.22 로 불투명도를 이어
+     사이드는 짙게, 글자 영역은 가볍게 — 경계선 없는 그라데이션 */
+  /* 4종 나뭇잎 일러스트를 크고 작게 겹친 바탕 — 명함 이미지와 같은 구도 */
+  .leaf-field{position:absolute;pointer-events:none;overflow:hidden}
+  .lf-bg{left:50%;top:50%;transform:translate(-50%,-50%);
+    width:max(100%, 56.25vh);aspect-ratio:1080/1920;min-height:100vh}
+  .lf-sheet{left:0;top:0;width:100%;height:100%}
+  .leaf-field .lf,.qr-leaf .lf{position:absolute;display:block;height:auto;pointer-events:none}
+
   .sheet{
     position:relative;
+    z-index:1;
     width:100%;
     max-width:440px;
     margin:0 auto;
-    background:var(--ivory);
+    background:var(--paper);
     border-radius:26px;
     overflow:hidden;
-    box-shadow:0 30px 70px -40px rgba(0,0,0,.85), 0 2px 0 rgba(255,255,255,.06) inset;
+    box-shadow:0 30px 70px -46px rgba(18,45,32,.42), 0 0 0 1px rgba(35,83,61,.09);
   }
+  /* 2026-12-16 밤(대표님 요청): 시트 안쪽 잎은 '보일 듯 말 듯' 0.10 으로 통일 —
+     글자·버튼은 또렷하게 읽히되 백지처럼 밋밋하지 않게 은은한 보태니컬 결을 남긴다. */
+  .lf-sheet{z-index:0}
+  .lf-sheet .lf{opacity:.10!important}
+  .sheet > *:not(.leaf-field){position:relative;z-index:1}
 
   /* ---------- masthead ---------- */
   .mast{
-    background:linear-gradient(160deg,var(--deep-2) 0%, var(--deep) 55%, #14291F 100%);
-    color:var(--ivory);
+    position:relative;
+    overflow:hidden;
+    background:transparent;
+    color:var(--ink);
     padding:20px 22px 19px;
     display:flex;align-items:center;gap:11px;
-    border-bottom:1px solid rgba(197,160,89,.34);
+    border-bottom:1px solid var(--leaf-line);
   }
   .mast .mark{height:38px;width:auto;flex:none;display:block}
   .mast .txt{min-width:0;flex:1}
-  .mast b{display:block;font-family:"Nanum Myeongjo","Hahmlet",serif;font-size:19px;font-weight:600;letter-spacing:.04em;line-height:1.2}
-  .mast .sub{display:block;font-size:7.5px;letter-spacing:.22em;color:rgba(248,246,240,.62);text-transform:uppercase;margin-top:3px}
+  .mast b{display:block;font-family:"Nanum Myeongjo","Hahmlet",serif;font-size:19px;font-weight:700;letter-spacing:.04em;line-height:1.2;color:var(--ink)}
+  .mast .sub{display:block;font-size:8.5px;letter-spacing:.2em;color:var(--ink-label);font-weight:700;text-transform:uppercase;margin-top:3px}
   .mast .tag{
-    flex:none;font-size:9px;letter-spacing:.2em;color:var(--gold);
-    border:1px solid rgba(197,160,89,.42);border-radius:999px;
-    padding:5px 9px 4px;white-space:nowrap;
+    flex:none;font-size:9px;letter-spacing:.2em;color:var(--gold-ink);
+    border:1px solid rgba(156,122,60,.5);border-radius:999px;
+    background:#FFFFFF;
+    padding:5px 9px 4px;white-space:nowrap;position:relative;z-index:2;
   }
 
   /* ---------- identity ---------- */
   .id{padding:27px 22px 20px}
-  .eyebrow{font-size:9px;letter-spacing:.24em;color:var(--gold-ink);text-transform:uppercase;font-weight:600}
-  .name{margin:9px 0 0;font-family:"Nanum Myeongjo","Hahmlet",serif;font-size:35px;font-weight:600;letter-spacing:-.01em;line-height:1.18;color:var(--ink)}
-  .name .role{font-family:"Pretendard",sans-serif;font-size:16px;font-weight:600;color:var(--ink-soft);margin-left:7px;letter-spacing:.02em}
-  .name-en{margin:4px 0 0;font-family:"Georgia","Times New Roman",serif;font-size:15px;letter-spacing:.04em;color:var(--gold-ink)}
+  .eyebrow{font-size:9.5px;letter-spacing:.22em;color:var(--ink-label);text-transform:uppercase;font-weight:700}
+  .name{margin:9px 0 0;font-family:"Nanum Myeongjo","Hahmlet",serif;font-size:35px;font-weight:700;letter-spacing:-.01em;line-height:1.18;color:var(--ink)}
+  .name .role{font-family:"Pretendard",sans-serif;font-size:16px;font-weight:700;color:var(--ink-label);margin-left:7px;letter-spacing:.02em}
+  .name-en{margin:4px 0 0;font-family:"Georgia","Times New Roman",serif;font-size:16px;letter-spacing:.05em;color:#232925}
   .role-line{margin:8px 0 0;font-size:14px;color:var(--ink-soft);line-height:1.6}
   .role-line b{color:var(--ink);font-weight:600}
 
-  .rule{height:1px;background:linear-gradient(90deg,var(--gold) 0%, rgba(197,160,89,.15) 46%, transparent 100%);margin:20px 22px 0}
+  .rule{height:2px;background:linear-gradient(90deg,var(--gold) 0%, rgba(184,147,77,.28) 46%, transparent 100%);margin:20px 22px 0;border-radius:2px}
 
   /* ---------- actions ---------- */
   .actions{padding:18px 22px 0}
@@ -138,26 +163,28 @@
   .btn:active{transform:scale(.975)}
   .btn svg{width:17px;height:17px;flex:none}
   .btn.primary{
-    background:var(--deep);color:var(--ivory);
-    box-shadow:0 10px 22px -14px rgba(24,49,38,.9);
+    background:linear-gradient(155deg,#30644E 0%, #1F4636 100%);color:var(--paper);
+    box-shadow:0 12px 24px -15px rgba(18,40,30,.55), inset 0 1px 0 rgba(255,255,255,.10);
+    border:1px solid rgba(184,147,77,.35);
     width:100%;
   }
   .btn.primary span{letter-spacing:.02em}
   .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
   .row2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
   .btn.ghost{
-    background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500;
+    background:#FFFFFF;color:var(--ink);border:1px solid var(--line);font-weight:500;
     padding:13px 6px;font-size:13px;
   }
   .btn.ghost svg{width:16px;height:16px;color:var(--gold-ink)}
-  .btn.quiet{background:rgba(27,59,43,.045);border:1px solid transparent;color:var(--ink-soft);font-weight:500;padding:11px 6px;font-size:12.5px}
+  /* 버튼 뒤로 잎이 비치지 않도록 흰 바탕을 불투명하게 */
+  .btn.quiet{background:#FFFFFF;border:1px solid rgba(22,25,23,.10);color:var(--ink-soft);font-weight:500;padding:11px 6px;font-size:12.5px}
   .btn.quiet svg{width:15px;height:15px}
 
   /* ---------- info ---------- */
   .info{padding:22px 22px 0}
   .sect-label{
     display:flex;align-items:center;gap:10px;
-    font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);font-weight:600;
+    font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-label);font-weight:700;
     margin:0 0 6px;
   }
   .sect-label:after{content:"";height:1px;flex:1;background:var(--line)}
@@ -166,55 +193,59 @@
   .row:last-child{border-bottom:0}
   .row .ic{width:19px;height:19px;flex:none;margin-top:2px;color:var(--gold-ink)}
   .row .ic svg{width:19px;height:19px}
-  .row .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);display:block;line-height:1.5}
+  .row .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-label);font-weight:700;display:block;line-height:1.5}
   .row .v{font-size:16.5px;font-weight:600;color:var(--ink);line-height:1.45;word-break:break-all;letter-spacing:-.005em}
   .row .v.small{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
   .row a.v:active{color:var(--gold-ink)}
   .maps{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
   .maps a{
     font-size:11px;font-weight:600;letter-spacing:0;color:var(--deep);
-    background:rgba(197,160,89,.16);border:1px solid rgba(197,160,89,.42);
+    background:rgba(184,147,77,.14);border:1px solid rgba(156,122,60,.42);
     border-radius:999px;padding:5px 10px 4px;display:inline-flex;align-items:center;gap:4px;
   }
-  .maps a:active{background:rgba(197,160,89,.3)}
+  .maps a:active{background:rgba(184,147,77,.3)}
 
   /* ---------- services ---------- */
   .services{padding:24px 22px 0}
   .svc{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
   .svc:last-child{border-bottom:0}
   .svc .num{
-    flex:none;width:26px;height:26px;border-radius:8px;border:1px solid rgba(197,160,89,.5);
-    color:var(--gold-ink);font-size:10px;font-weight:700;letter-spacing:.04em;
+    flex:none;width:26px;height:26px;border-radius:8px;border:1px solid rgba(156,122,60,.5);
+    color:#1B211D;font-size:10.5px;font-weight:800;letter-spacing:.04em;
     display:flex;align-items:center;justify-content:center;margin-top:2px;
   }
   .svc h3{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
   .svc p{margin:3px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.55}
 
-  .clients{margin:16px 22px 0;padding:13px 15px;background:var(--ivory-2);border-radius:12px;border:1px solid var(--line)}
-  .clients .k{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+  .clients{margin:16px 22px 0;padding:13px 15px;background:#F4FAF6;border-radius:12px;border:1px solid var(--leaf-line)}
+  .clients .k{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-label);font-weight:700}
   .clients p{margin:5px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.7}
 
   /* ---------- qr ---------- */
-  .qr{margin:22px 22px 0;background:linear-gradient(155deg,var(--deep-2),#14291F);border-radius:16px;padding:16px;display:flex;align-items:center;gap:15px}
+  .qr{position:relative;overflow:hidden;margin:22px 22px 0;background:linear-gradient(150deg,#F6FBF7 0%, #EAF4EE 100%);border:1px solid rgba(35,83,61,.16);border-radius:16px;padding:16px;display:flex;align-items:center;gap:15px;box-shadow:0 14px 30px -26px rgba(18,40,30,.32)}
+  .qr-leaf{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .qr .txt,.qr .tile{position:relative;z-index:1}
   .qr .txt{flex:1;min-width:0}
-  .qr .k{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
-  .qr b{display:block;margin-top:6px;color:var(--ivory);font-size:14.5px;font-weight:600;line-height:1.4}
-  .qr .url{display:block;margin-top:4px;font-size:11px;color:rgba(248,246,240,.66);word-break:break-all}
-  .qr .tile{flex:none;width:106px;height:106px;background:#fff;border-radius:10px;padding:6px;box-shadow:0 0 0 1px rgba(197,160,89,.35)}
+  .qr .k{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-label);font-weight:700}
+  .qr b{display:block;margin-top:6px;color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.4}
+  .qr .url{display:block;margin-top:4px;font-size:11px;color:var(--gold-ink);word-break:break-all}
+  .qr .tile{flex:none;width:106px;height:106px;background:#fff;border-radius:10px;padding:6px;box-shadow:0 0 0 1px rgba(156,122,60,.5), 0 8px 18px -12px rgba(10,26,19,.35)}
   .qr .tile img{display:block;width:100%;height:100%}
 
   /* ---------- footer ---------- */
-  .foot{padding:20px 22px 24px;text-align:center}
-  .foot p{margin:0;font-size:10.5px;color:#8A968C;line-height:1.8;letter-spacing:.01em}
-  .foot .sep{color:rgba(197,160,89,.7);padding:0 5px}
+  .foot{padding:20px 22px calc(228px + env(safe-area-inset-bottom));text-align:center}
+  /* 사업자 정보는 잎 위에 그냥 두면 흐려지므로 Clients·QR 패널과 같은 아주 옅은 판 위에 올린다 */
+  .foot p{margin:0;font-size:10.5px;color:var(--ink-soft2);line-height:1.8;letter-spacing:.01em;
+    background:#F7FBF8;border:1px solid var(--leaf-line);border-radius:10px;padding:9px 12px}
+  .foot .sep{color:rgba(156,122,60,.8);padding:0 5px}
 
   /* ---------- toast ---------- */
   .toast{
     position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
-    background:rgba(14,30,22,.95);color:var(--ivory);border:1px solid rgba(197,160,89,.4);
+    background:rgba(31,70,54,.96);color:var(--paper);border:1px solid rgba(184,147,77,.45);
     padding:11px 16px;border-radius:999px;font-size:13px;line-height:1.4;max-width:88vw;
     opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;z-index:50;
-    box-shadow:0 14px 30px -18px rgba(0,0,0,.9);text-align:center;
+    box-shadow:0 14px 30px -18px rgba(0,0,0,.5);text-align:center;
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -232,25 +263,195 @@
     .clients{margin:14px 20px 0}
     .qr{margin:20px 20px 0}
     .name{font-size:32px}
+    .foot{padding-bottom:calc(208px + env(safe-area-inset-bottom))}
   }
   @media (min-width:520px){
     body{padding-top:34px}
     .name{font-size:38px}
   }
+  /* 넓은 화면(PC)에서는 바탕 잎이 벽지처럼 무겁지 않게 한 단계만 눌러 준다 */
+  @media (min-width:1024px){
+    .lf-bg{opacity:.82}
+  }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important}
   }
+  /* 2026-12-16 밤: 사이드 더 짙게 · 잎별 색 차이 확대 */
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><path id="msLeaf" d="M49.8,0.0,49.0,3.2,47.8,5.8,43.2,12.0,35.0,20.5,27.0,27.2,32.2,28.2,39.2,28.8,39.8,29.2,30.5,29.5,25.0,29.0,14.5,38.2,23.2,40.2,32.2,41.8,37.8,42.0,39.8,42.8,31.2,43.0,11.8,41.0,8.5,44.5,5.2,49.0,5.8,49.5,9.2,50.0,21.0,53.2,32.8,55.2,38.2,55.5,39.8,56.2,31.8,56.5,24.2,56.0,12.0,54.5,3.0,52.8,0.2,60.2,0.2,61.2,14.5,65.2,16.0,65.2,27.5,68.0,35.2,69.0,39.2,69.0,39.8,69.8,32.5,70.0,22.0,69.2,7.5,67.2,0.0,65.8,0.0,68.2,1.0,72.5,4.0,78.5,8.2,83.2,10.8,85.2,14.8,87.5,21.2,89.5,27.2,89.8,30.8,89.2,35.8,87.5,40.2,84.8,45.8,79.0,48.5,74.0,49.8,70.0,50.2,70.2,51.2,74.0,54.8,80.0,58.2,83.8,63.5,87.2,69.0,89.2,72.5,89.8,76.5,89.8,82.5,88.5,89.0,85.2,95.0,79.5,97.0,76.5,98.8,72.5,99.8,68.2,99.8,65.8,92.2,67.2,77.8,69.2,67.2,70.0,60.2,70.0,60.2,69.2,67.0,68.8,78.8,66.8,99.5,61.2,99.5,60.2,98.5,56.8,96.8,52.8,87.8,54.5,75.5,56.0,68.0,56.5,60.0,56.2,61.5,55.5,67.0,55.2,78.8,53.2,90.5,50.0,94.0,49.5,94.5,49.0,91.2,44.5,88.0,41.0,72.5,42.8,60.0,42.8,62.0,42.0,67.5,41.8,76.5,40.2,85.2,38.2,74.8,29.0,69.2,29.5,60.0,29.2,60.5,28.8,67.5,28.2,72.8,27.2,64.8,20.5,56.5,12.0,52.0,5.8Z M84.2,70.5,83.5,71.8,72.8,74.5,70.0,74.5,68.2,75.0,58.5,74.8,57.5,73.8,58.0,73.0,60.5,71.8,70.8,69.8,80.0,69.2,82.8,69.5Z M15.5,70.5,17.0,69.5,19.8,69.2,29.0,69.8,39.2,71.8,41.8,73.0,42.2,73.8,41.2,74.8,31.5,75.0,29.8,74.5,27.0,74.5,16.2,71.8Z M84.5,57.2,83.2,59.0,74.2,61.2,67.0,62.0,58.8,61.8,57.5,60.8,60.5,58.8,72.2,56.5,81.2,56.2Z M15.2,57.2,18.5,56.2,27.5,56.5,39.2,58.8,42.2,60.8,41.5,61.5,39.8,62.0,32.8,62.0,25.5,61.2,16.5,59.0Z M79.8,44.0,79.8,44.5,78.0,46.0,69.8,48.0,60.2,48.5,57.5,48.0,56.5,47.2,56.5,46.8,58.2,45.5,63.0,44.0,68.0,43.2,77.0,43.0Z M20.0,44.0,22.8,43.0,31.8,43.2,36.8,44.0,42.5,46.0,43.2,47.2,42.2,48.0,39.5,48.5,30.0,48.0,21.8,46.0,20.0,44.5Z M54.2,33.2,55.2,32.0,57.2,31.0,62.2,29.8,67.8,29.8,70.5,31.0,70.2,32.0,68.8,33.0,65.2,34.2,61.8,34.8,57.0,34.8Z M29.2,31.0,32.0,29.8,37.5,29.8,42.5,31.0,44.5,32.0,45.5,33.2,42.8,34.8,38.0,34.8,34.5,34.2,31.0,33.0,29.5,32.0Z"/></defs></svg>
+
+<div class="bg-decor">
+<div class="leaf-field lf-bg" aria-hidden="true">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:10.00%;top:5.00%;width:64.00%;opacity:0.68;transform:translate(-50%,-50%) rotate(118.0deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:16.00%;top:15.00%;width:46.00%;opacity:0.64;transform:translate(-50%,-50%) rotate(-58.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:74.00%;top:3.00%;width:50.00%;opacity:0.68;transform:translate(-50%,-50%) rotate(42.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:90.00%;top:10.00%;width:58.00%;opacity:0.68;transform:translate(-50%,-50%) rotate(-24.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:12.00%;top:96.00%;width:58.00%;opacity:0.68;transform:translate(-50%,-50%) rotate(-18.0deg)">
+<img class="lf" src="../leaves/frond-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:4.00%;top:50.00%;width:46.00%;opacity:0.61;transform:translate(-50%,-50%) rotate(64.0deg)">
+<img class="lf" src="../leaves/sage-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:90.00%;top:95.00%;width:56.00%;opacity:0.68;transform:translate(-50%,-50%) rotate(26.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:97.00%;top:52.00%;width:46.00%;opacity:0.63;transform:translate(-50%,-50%) rotate(-52.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:95.00%;top:30.00%;width:36.00%;opacity:0.66;transform:translate(-50%,-50%) rotate(96.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:3.00%;top:30.00%;width:34.00%;opacity:0.68;transform:translate(-50%,-50%) rotate(-70.0deg)">
+<img class="lf" src="../leaves/watercolor-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:56.00%;top:100.00%;width:44.00%;opacity:0.64;transform:translate(-50%,-50%) rotate(8.0deg)">
+<img class="lf" src="../leaves/vivid-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:44.00%;top:-1.00%;width:38.00%;opacity:0.64;transform:translate(-50%,-50%) rotate(-18.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:79.00%;top:60.00%;width:54.00%;opacity:0.22;transform:translate(-50%,-50%) rotate(-16.0deg)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:96.00%;top:66.00%;width:46.00%;opacity:0.65;transform:translate(-50%,-50%) rotate(34.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:68.00%;top:75.00%;width:40.00%;opacity:0.21;transform:translate(-50%,-50%) rotate(108.0deg)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:87.00%;top:82.00%;width:42.00%;opacity:0.64;transform:translate(-50%,-50%) rotate(-62.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:15.00%;top:76.00%;width:44.00%;opacity:0.52;transform:translate(-50%,-50%) rotate(22.0deg)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:4.00%;top:85.00%;width:46.00%;opacity:0.68;transform:translate(-50%,-50%) rotate(-42.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:23.00%;top:88.00%;width:36.00%;opacity:0.58;transform:translate(-50%,-50%) rotate(148.0deg)">
+<img class="lf" src="../leaves/vivid-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:9.00%;top:67.00%;width:32.00%;opacity:0.56;transform:translate(-50%,-50%) rotate(74.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:45.00%;top:80.00%;width:36.00%;opacity:0.20;transform:translate(-50%,-50%) rotate(-8.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:16.87%;top:-1.17%;width:50.81%;opacity:0.68;transform:translate(-50%,-50%) rotate(24.3deg)">
+<img class="lf" src="../leaves/frond-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:44.93%;top:1.50%;width:50.80%;opacity:0.61;transform:translate(-50%,-50%) rotate(-136.6deg)">
+<img class="lf" src="../leaves/vivid-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:68.41%;top:4.83%;width:36.45%;opacity:0.62;transform:translate(-50%,-50%) rotate(-166.1deg)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:92.93%;top:4.26%;width:44.61%;opacity:0.68;transform:translate(-50%,-50%) rotate(169.0deg)">
+<img class="lf" src="../leaves/sage-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:-9.09%;top:15.45%;width:50.80%;opacity:0.68;transform:translate(-50%,-50%) rotate(-142.8deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:23.91%;top:14.74%;width:41.84%;opacity:0.51;transform:translate(-50%,-50%) rotate(175.8deg)">
+<img class="lf" src="../leaves/frond-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:44.69%;top:16.15%;width:36.48%;opacity:0.24;transform:translate(-50%,-50%) rotate(0.8deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:76.10%;top:16.18%;width:48.93%;opacity:0.48;transform:translate(-50%,-50%) rotate(14.8deg)">
+<img class="lf" src="../leaves/frond-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:19.68%;top:29.96%;width:43.83%;opacity:0.32;transform:translate(-50%,-50%) rotate(28.6deg)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:39.37%;top:25.80%;width:39.65%;opacity:0.20;transform:translate(-50%,-50%) rotate(47.1deg)">
+<img class="lf" src="../leaves/sage-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:69.25%;top:27.08%;width:46.76%;opacity:0.20;transform:translate(-50%,-50%) rotate(-122.2deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:93.64%;top:26.09%;width:48.45%;opacity:0.66;transform:translate(-50%,-50%) rotate(-81.9deg)">
+<img class="lf" src="../leaves/vivid-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:-3.93%;top:40.45%;width:38.69%;opacity:0.68;transform:translate(-50%,-50%) rotate(157.5deg)">
+<img class="lf" src="../leaves/frond-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:19.70%;top:42.30%;width:50.94%;opacity:0.23;transform:translate(-50%,-50%) rotate(171.9deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:50.25%;top:40.53%;width:47.23%;opacity:0.20;transform:translate(-50%,-50%) rotate(78.1deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:76.46%;top:38.43%;width:37.28%;opacity:0.20;transform:translate(-50%,-50%) rotate(-6.5deg)">
+<img class="lf" src="../leaves/vivid-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:18.58%;top:53.83%;width:42.82%;opacity:0.23;transform:translate(-50%,-50%) rotate(-80.8deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:40.67%;top:57.30%;width:49.95%;opacity:0.20;transform:translate(-50%,-50%) rotate(25.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:68.37%;top:51.15%;width:48.35%;opacity:0.20;transform:translate(-50%,-50%) rotate(-17.5deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:98.77%;top:52.48%;width:44.46%;opacity:0.66;transform:translate(-50%,-50%) rotate(65.4deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:-10.00%;top:67.16%;width:40.86%;opacity:0.68;transform:translate(-50%,-50%) rotate(92.1deg)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:19.22%;top:69.41%;width:49.22%;opacity:0.32;transform:translate(-50%,-50%) rotate(-162.5deg)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:44.99%;top:66.07%;width:43.86%;opacity:0.20;transform:translate(-50%,-50%) rotate(40.7deg)">
+<img class="lf" src="../leaves/vivid-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:71.05%;top:65.44%;width:50.61%;opacity:0.20;transform:translate(-50%,-50%) rotate(1.5deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:12.03%;top:81.81%;width:49.22%;opacity:0.65;transform:translate(-50%,-50%) rotate(147.2deg)">
+<img class="lf" src="../leaves/sage-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:39.59%;top:81.81%;width:36.46%;opacity:0.23;transform:translate(-50%,-50%) rotate(-160.7deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:72.14%;top:78.48%;width:47.58%;opacity:0.30;transform:translate(-50%,-50%) rotate(50.7deg) scaleX(-1)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:96.57%;top:81.31%;width:41.38%;opacity:0.68;transform:translate(-50%,-50%) rotate(145.9deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:-8.73%;top:90.98%;width:48.59%;opacity:0.68;transform:translate(-50%,-50%) rotate(134.2deg)">
+<img class="lf" src="../leaves/frond-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:15.56%;top:89.99%;width:48.28%;opacity:0.68;transform:translate(-50%,-50%) rotate(-131.5deg)">
+<img class="lf" src="../leaves/vivid-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:49.81%;top:95.49%;width:37.09%;opacity:0.53;transform:translate(-50%,-50%) rotate(46.7deg)">
+<img class="lf" src="../leaves/sage-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:73.58%;top:93.02%;width:49.41%;opacity:0.63;transform:translate(-50%,-50%) rotate(165.1deg)">
+<img class="lf" src="../leaves/watercolor-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:64.45%;top:9.32%;width:10.58%;opacity:0.47;transform:translate(-50%,-50%) rotate(-137.4deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:15.50%;top:92.02%;width:15.95%;opacity:0.68;transform:translate(-50%,-50%) rotate(171.7deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:13.50%;top:48.76%;width:11.14%;opacity:0.34;transform:translate(-50%,-50%) rotate(150.7deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:79.93%;top:12.31%;width:15.35%;opacity:0.62;transform:translate(-50%,-50%) rotate(-164.7deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:58.45%;top:49.89%;width:14.49%;opacity:0.20;transform:translate(-50%,-50%) rotate(90.5deg) scaleX(-1)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:37.95%;top:6.64%;width:10.16%;opacity:0.52;transform:translate(-50%,-50%) rotate(51.7deg)">
+<img class="lf" src="../leaves/watercolor-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:55.46%;top:72.17%;width:12.15%;opacity:0.20;transform:translate(-50%,-50%) rotate(-77.5deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:23.24%;top:39.29%;width:15.16%;opacity:0.20;transform:translate(-50%,-50%) rotate(152.5deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:99.30%;top:77.10%;width:9.60%;opacity:0.68;transform:translate(-50%,-50%) rotate(105.3deg)">
+<img class="lf" src="../leaves/vivid-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:35.94%;top:48.46%;width:10.90%;opacity:0.20;transform:translate(-50%,-50%) rotate(112.5deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:22.48%;top:85.83%;width:17.59%;opacity:0.55;transform:translate(-50%,-50%) rotate(-88.7deg)">
+<img class="lf" src="../leaves/watercolor-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:31.63%;top:76.54%;width:11.58%;opacity:0.22;transform:translate(-50%,-50%) rotate(-113.3deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:39.76%;top:6.87%;width:9.35%;opacity:0.50;transform:translate(-50%,-50%) rotate(10.1deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:10.70%;top:67.90%;width:16.22%;opacity:0.52;transform:translate(-50%,-50%) rotate(-59.8deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:60.57%;top:1.59%;width:18.00%;opacity:0.63;transform:translate(-50%,-50%) rotate(-143.8deg)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:11.44%;top:98.27%;width:11.89%;opacity:0.68;transform:translate(-50%,-50%) rotate(-6.1deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:66.55%;top:66.62%;width:14.99%;opacity:0.20;transform:translate(-50%,-50%) rotate(-145.6deg)">
+<img class="lf" src="../leaves/sage-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:36.68%;top:33.49%;width:16.99%;opacity:0.20;transform:translate(-50%,-50%) rotate(7.7deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:65.76%;top:7.20%;width:17.96%;opacity:0.54;transform:translate(-50%,-50%) rotate(137.4deg)">
+<img class="lf" src="../leaves/vivid-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:71.40%;top:88.14%;width:9.89%;opacity:0.50;transform:translate(-50%,-50%) rotate(77.9deg)">
+<img class="lf" src="../leaves/watercolor-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:78.24%;top:94.99%;width:16.61%;opacity:0.68;transform:translate(-50%,-50%) rotate(108.4deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:86.93%;top:63.81%;width:13.41%;opacity:0.41;transform:translate(-50%,-50%) rotate(-64.6deg)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:63.60%;top:30.43%;width:16.18%;opacity:0.20;transform:translate(-50%,-50%) rotate(141.7deg)">
+<img class="lf" src="../leaves/watercolor-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:32.73%;top:96.00%;width:10.40%;opacity:0.62;transform:translate(-50%,-50%) rotate(-56.2deg)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:49.90%;top:58.40%;width:10.74%;opacity:0.20;transform:translate(-50%,-50%) rotate(83.8deg) scaleX(-1)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:56.88%;top:43.04%;width:11.41%;opacity:0.20;transform:translate(-50%,-50%) rotate(118.5deg)">
+<img class="lf" src="../leaves/watercolor-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:78.27%;top:84.71%;width:15.08%;opacity:0.54;transform:translate(-50%,-50%) rotate(-0.6deg)">
+<img class="lf" src="../leaves/frond-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:31.82%;top:58.64%;width:17.51%;opacity:0.20;transform:translate(-50%,-50%) rotate(138.3deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:10.61%;top:2.95%;width:12.65%;opacity:0.68;transform:translate(-50%,-50%) rotate(-111.1deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:31.35%;top:36.39%;width:14.27%;opacity:0.20;transform:translate(-50%,-50%) rotate(155.8deg)">
+</div>
+</div>
+
 <div class="sheet">
+<div class="leaf-field lf-sheet" aria-hidden="true">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:10.00%;top:5.00%;width:64.00%;opacity:0.44;transform:translate(-50%,-50%) rotate(118.0deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:16.00%;top:15.00%;width:46.00%;opacity:0.32;transform:translate(-50%,-50%) rotate(-58.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:74.00%;top:3.00%;width:50.00%;opacity:0.37;transform:translate(-50%,-50%) rotate(42.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:90.00%;top:10.00%;width:58.00%;opacity:0.41;transform:translate(-50%,-50%) rotate(-24.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:12.00%;top:96.00%;width:58.00%;opacity:0.45;transform:translate(-50%,-50%) rotate(-18.0deg)">
+<img class="lf" src="../leaves/frond-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:4.00%;top:50.00%;width:46.00%;opacity:0.30;transform:translate(-50%,-50%) rotate(64.0deg)">
+<img class="lf" src="../leaves/sage-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:90.00%;top:95.00%;width:56.00%;opacity:0.45;transform:translate(-50%,-50%) rotate(26.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:97.00%;top:52.00%;width:46.00%;opacity:0.31;transform:translate(-50%,-50%) rotate(-52.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:95.00%;top:30.00%;width:36.00%;opacity:0.33;transform:translate(-50%,-50%) rotate(96.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:3.00%;top:30.00%;width:34.00%;opacity:0.35;transform:translate(-50%,-50%) rotate(-70.0deg)">
+<img class="lf" src="../leaves/watercolor-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:56.00%;top:100.00%;width:44.00%;opacity:0.39;transform:translate(-50%,-50%) rotate(8.0deg)">
+<img class="lf" src="../leaves/vivid-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:44.00%;top:-1.00%;width:38.00%;opacity:0.34;transform:translate(-50%,-50%) rotate(-18.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:79.00%;top:60.00%;width:54.00%;opacity:0.18;transform:translate(-50%,-50%) rotate(-16.0deg)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:96.00%;top:66.00%;width:46.00%;opacity:0.34;transform:translate(-50%,-50%) rotate(34.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:68.00%;top:75.00%;width:40.00%;opacity:0.19;transform:translate(-50%,-50%) rotate(108.0deg)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:87.00%;top:82.00%;width:42.00%;opacity:0.35;transform:translate(-50%,-50%) rotate(-62.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:15.00%;top:76.00%;width:44.00%;opacity:0.29;transform:translate(-50%,-50%) rotate(22.0deg)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:4.00%;top:85.00%;width:46.00%;opacity:0.44;transform:translate(-50%,-50%) rotate(-42.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:23.00%;top:88.00%;width:36.00%;opacity:0.34;transform:translate(-50%,-50%) rotate(148.0deg)">
+<img class="lf" src="../leaves/vivid-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:9.00%;top:67.00%;width:32.00%;opacity:0.29;transform:translate(-50%,-50%) rotate(74.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:45.00%;top:80.00%;width:36.00%;opacity:0.19;transform:translate(-50%,-50%) rotate(-8.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:16.87%;top:-1.17%;width:50.81%;opacity:0.44;transform:translate(-50%,-50%) rotate(24.3deg)">
+<img class="lf" src="../leaves/frond-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:44.93%;top:1.50%;width:50.80%;opacity:0.32;transform:translate(-50%,-50%) rotate(-136.6deg)">
+<img class="lf" src="../leaves/vivid-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:68.41%;top:4.83%;width:36.45%;opacity:0.32;transform:translate(-50%,-50%) rotate(-166.1deg)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:92.93%;top:4.26%;width:44.61%;opacity:0.45;transform:translate(-50%,-50%) rotate(169.0deg)">
+<img class="lf" src="../leaves/sage-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:-9.09%;top:15.45%;width:50.80%;opacity:0.44;transform:translate(-50%,-50%) rotate(-142.8deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:23.91%;top:14.74%;width:41.84%;opacity:0.27;transform:translate(-50%,-50%) rotate(175.8deg)">
+<img class="lf" src="../leaves/frond-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:44.69%;top:16.15%;width:36.48%;opacity:0.19;transform:translate(-50%,-50%) rotate(0.8deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:76.10%;top:16.18%;width:48.93%;opacity:0.25;transform:translate(-50%,-50%) rotate(14.8deg)">
+<img class="lf" src="../leaves/frond-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:19.68%;top:29.96%;width:43.83%;opacity:0.20;transform:translate(-50%,-50%) rotate(28.6deg)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:39.37%;top:25.80%;width:39.65%;opacity:0.18;transform:translate(-50%,-50%) rotate(47.1deg)">
+<img class="lf" src="../leaves/sage-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:69.25%;top:27.08%;width:46.76%;opacity:0.18;transform:translate(-50%,-50%) rotate(-122.2deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:93.64%;top:26.09%;width:48.45%;opacity:0.33;transform:translate(-50%,-50%) rotate(-81.9deg)">
+<img class="lf" src="../leaves/vivid-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:-3.93%;top:40.45%;width:38.69%;opacity:0.35;transform:translate(-50%,-50%) rotate(157.5deg)">
+<img class="lf" src="../leaves/frond-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:19.70%;top:42.30%;width:50.94%;opacity:0.18;transform:translate(-50%,-50%) rotate(171.9deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:50.25%;top:40.53%;width:47.23%;opacity:0.18;transform:translate(-50%,-50%) rotate(78.1deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:76.46%;top:38.43%;width:37.28%;opacity:0.18;transform:translate(-50%,-50%) rotate(-6.5deg)">
+<img class="lf" src="../leaves/vivid-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:18.58%;top:53.83%;width:42.82%;opacity:0.18;transform:translate(-50%,-50%) rotate(-80.8deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:40.67%;top:57.30%;width:49.95%;opacity:0.18;transform:translate(-50%,-50%) rotate(25.0deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:68.37%;top:51.15%;width:48.35%;opacity:0.18;transform:translate(-50%,-50%) rotate(-17.5deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:98.77%;top:52.48%;width:44.46%;opacity:0.33;transform:translate(-50%,-50%) rotate(65.4deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:-10.00%;top:67.16%;width:40.86%;opacity:0.39;transform:translate(-50%,-50%) rotate(92.1deg)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:19.22%;top:69.41%;width:49.22%;opacity:0.21;transform:translate(-50%,-50%) rotate(-162.5deg)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:44.99%;top:66.07%;width:43.86%;opacity:0.18;transform:translate(-50%,-50%) rotate(40.7deg)">
+<img class="lf" src="../leaves/vivid-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:71.05%;top:65.44%;width:50.61%;opacity:0.18;transform:translate(-50%,-50%) rotate(1.5deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:12.03%;top:81.81%;width:49.22%;opacity:0.36;transform:translate(-50%,-50%) rotate(147.2deg)">
+<img class="lf" src="../leaves/sage-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:39.59%;top:81.81%;width:36.46%;opacity:0.20;transform:translate(-50%,-50%) rotate(-160.7deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:72.14%;top:78.48%;width:47.58%;opacity:0.22;transform:translate(-50%,-50%) rotate(50.7deg) scaleX(-1)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:96.57%;top:81.31%;width:41.38%;opacity:0.42;transform:translate(-50%,-50%) rotate(145.9deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:-8.73%;top:90.98%;width:48.59%;opacity:0.46;transform:translate(-50%,-50%) rotate(134.2deg)">
+<img class="lf" src="../leaves/frond-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:15.56%;top:89.99%;width:48.28%;opacity:0.40;transform:translate(-50%,-50%) rotate(-131.5deg)">
+<img class="lf" src="../leaves/vivid-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:49.81%;top:95.49%;width:37.09%;opacity:0.33;transform:translate(-50%,-50%) rotate(46.7deg)">
+<img class="lf" src="../leaves/sage-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:73.58%;top:93.02%;width:49.41%;opacity:0.37;transform:translate(-50%,-50%) rotate(165.1deg)">
+<img class="lf" src="../leaves/watercolor-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:64.45%;top:9.32%;width:10.58%;opacity:0.26;transform:translate(-50%,-50%) rotate(-137.4deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:15.50%;top:92.02%;width:15.95%;opacity:0.42;transform:translate(-50%,-50%) rotate(171.7deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:13.50%;top:48.76%;width:11.14%;opacity:0.20;transform:translate(-50%,-50%) rotate(150.7deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:79.93%;top:12.31%;width:15.35%;opacity:0.31;transform:translate(-50%,-50%) rotate(-164.7deg) scaleX(-1)">
+<img class="lf" src="../leaves/sage-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:58.45%;top:49.89%;width:14.49%;opacity:0.18;transform:translate(-50%,-50%) rotate(90.5deg) scaleX(-1)">
+<img class="lf" src="../leaves/frond-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:37.95%;top:6.64%;width:10.16%;opacity:0.28;transform:translate(-50%,-50%) rotate(51.7deg)">
+<img class="lf" src="../leaves/watercolor-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:55.46%;top:72.17%;width:12.15%;opacity:0.18;transform:translate(-50%,-50%) rotate(-77.5deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:23.24%;top:39.29%;width:15.16%;opacity:0.18;transform:translate(-50%,-50%) rotate(152.5deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:99.30%;top:77.10%;width:9.60%;opacity:0.42;transform:translate(-50%,-50%) rotate(105.3deg)">
+<img class="lf" src="../leaves/vivid-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:22.48%;top:85.83%;width:17.59%;opacity:0.32;transform:translate(-50%,-50%) rotate(-88.7deg)">
+<img class="lf" src="../leaves/watercolor-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:39.76%;top:6.87%;width:9.35%;opacity:0.27;transform:translate(-50%,-50%) rotate(10.1deg)">
+<img class="lf" src="../leaves/vivid-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:60.57%;top:1.59%;width:18.00%;opacity:0.33;transform:translate(-50%,-50%) rotate(-143.8deg)">
+<img class="lf" src="../leaves/sage-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:66.55%;top:66.62%;width:14.99%;opacity:0.18;transform:translate(-50%,-50%) rotate(-145.6deg)">
+<img class="lf" src="../leaves/frond-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:65.76%;top:7.20%;width:17.96%;opacity:0.29;transform:translate(-50%,-50%) rotate(137.4deg)">
+<img class="lf" src="../leaves/watercolor-olive.webp" alt="" aria-hidden="true" decoding="async" style="left:78.24%;top:94.99%;width:16.61%;opacity:0.41;transform:translate(-50%,-50%) rotate(108.4deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-emerald.webp" alt="" aria-hidden="true" decoding="async" style="left:63.60%;top:30.43%;width:16.18%;opacity:0.18;transform:translate(-50%,-50%) rotate(141.7deg)">
+<img class="lf" src="../leaves/watercolor-eucalyptus.webp" alt="" aria-hidden="true" decoding="async" style="left:49.90%;top:58.40%;width:10.74%;opacity:0.18;transform:translate(-50%,-50%) rotate(83.8deg) scaleX(-1)">
+<img class="lf" src="../leaves/watercolor-mint.webp" alt="" aria-hidden="true" decoding="async" style="left:78.27%;top:84.71%;width:15.08%;opacity:0.31;transform:translate(-50%,-50%) rotate(-0.6deg)">
+<img class="lf" src="../leaves/watercolor-sage.webp" alt="" aria-hidden="true" decoding="async" style="left:10.61%;top:2.95%;width:12.65%;opacity:0.45;transform:translate(-50%,-50%) rotate(-111.1deg) scaleX(-1)">
+</div>
 
   <div class="mast">
-    <img class="mark" src="../emblem-gold.png" alt="세림원예 엠블럼" width="24" height="34">
+    <img class="mark" src="../emblem-terracotta.png" alt="세림원예 엠블럼" width="24" height="34">
     <span class="txt">
       <b>세림원예</b>
-      <span class="sub">Serim Horticulture · Green Office Care</span>
+      <span class="sub">Serim Horticulture</span>
     </span>
     <span class="tag latin">Digital Card</span>
   </div>
@@ -258,7 +459,7 @@
   <div class="id">
     <p class="eyebrow">Green Office Care · Since 2001</p>
     <h1 class="name">김건후<span class="role">주임</span></h1>
-        <p class="role-line"><b>세림원예</b> · 대형 오피스 화분 유지관리 · 조경 시공</p>
+    <p class="role-line"><b>세림원예</b> · 대형 오피스 화분 유지관리 · 조경 시공</p>
   </div>
 
   <div class="rule"></div>
@@ -355,10 +556,15 @@
   </div>
 
   <div class="qr">
+    <div class="qr-leaf" aria-hidden="true">
+<img class="lf" src="../leaves/frond-eucalyptus.webp" alt="" aria-hidden="true" loading="lazy" style="right:-26px;bottom:-40px;width:132px;opacity:0.30;transform:rotate(28deg) scaleX(-1)">
+<img class="lf" src="../leaves/vivid-olive.webp" alt="" aria-hidden="true" loading="lazy" style="right:14px;bottom:-58px;width:104px;opacity:0.26;transform:rotate(-52deg)">
+<img class="lf" src="../leaves/sage-sage.webp" alt="" aria-hidden="true" loading="lazy" style="right:-8px;bottom:-26px;width:74px;opacity:0.21;transform:rotate(96deg)">
+</div>
     <div class="txt">
       <span class="k">Scan</span>
       <b>QR로 명함 열기</b>
-      <span class="url">serimgreen.co.kr/card/</span>
+      <span class="url">serimgreen.co.kr/card/kimgeonhu/</span>
     </div>
     <div class="tile"><img src="qr.png" alt="모바일 명함 QR코드" width="106" height="106" loading="lazy"></div>
   </div>
@@ -398,7 +604,7 @@
       "VERSION:3.0",
       "N:김건후;;;;",
       "FN:김건후",
-            "ORG:세림원예;주임",
+      "ORG:세림원예;주임",
       "TITLE:주임",
       "TEL;TYPE=CELL,VOICE:010-9457-3337",
       "TEL;TYPE=WORK,VOICE:02-529-8280",
