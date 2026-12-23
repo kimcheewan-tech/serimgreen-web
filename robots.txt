@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://serimgreen.co.kr/sitemap.xml
+Sitemap: https://serimgreen.co.kr/sitemap.xml
