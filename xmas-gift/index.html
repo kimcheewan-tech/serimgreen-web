@@ -842,7 +842,7 @@ function startShow(){
   }catch(e){ enterWait(); }
 
   clearTimeout(introGuard);
-  var guardMs = (vIntro.duration && isFinite(vIntro.duration) && vIntro.duration > 1) ? Math.round(vIntro.duration * 1000 + 1500) : 12600;
+  var guardMs = (vIntro.duration && isFinite(vIntro.duration) && vIntro.duration > 1) ? Math.round(vIntro.duration * 1000 + 1500) : 28700;
   introGuard = setTimeout(function(){
     if (state === 'intro') enterWait();
   }, guardMs);
@@ -861,7 +861,7 @@ function skipIntro(){
   if (state !== 'intro') return;
   try{
     vIntro.pause();
-    var endT = (vIntro.duration && isFinite(vIntro.duration)) ? Math.max(0, vIntro.duration - 0.05) : 10.75;
+    var endT = (vIntro.duration && isFinite(vIntro.duration)) ? Math.max(0, vIntro.duration - 0.05) : 27.1;
     vIntro.currentTime = endT;
   }catch(e){}
   enterWait();
