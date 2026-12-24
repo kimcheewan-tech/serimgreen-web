@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎁 크리스마스 선물이 도착했어요!</title>
+<meta name="description" content="터치해서 선물 상자를 열어 보세요! 크리스마스 이브, 깜짝 선물이 기다리고 있어요.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#140906">
+<link rel="canonical" href="https://serimgreen.co.kr/xmas-gift/">
+
+<!-- 카카오톡·문자 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="김치완의 크리스마스 선물">
+<meta property="og:title" content="🎁 크리스마스 선물이 도착했어요!">
+<meta property="og:description" content="터치해서 선물 상자를 열어 보세요! 🎄">
+<meta property="og:url" content="https://serimgreen.co.kr/xmas-gift/">
+<meta property="og:image" content="https://serimgreen.co.kr/xmas-gift/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="크리스마스 선물이 도착했어요!">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎁 크리스마스 선물이 도착했어요!">
+<meta name="twitter:description" content="터치해서 선물 상자를 열어 보세요! 🎄">
+<meta name="twitter:image" content="https://serimgreen.co.kr/xmas-gift/og.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='82' font-size='84'%3E🎁%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="og.jpg">
+<link rel="preload" as="image" href="cover.jpg">
+
+<style>
+@font-face{font-family:'XmasSans';src:url('fonts/xmas-sans-r.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'XmasSans';src:url('fonts/xmas-sans-b.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'XmasSans';src:url('fonts/xmas-sans-xb.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'XmasSerif';src:url('fonts/xmas-serif-b.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root{
+  --sans:'XmasSans','Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --serif:'XmasSerif','Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo',serif;
+  --gold:#F4CF7E; --gold-l:#FFE9B5; --gold-d:#C99A3F;
+  --red:#D8283A; --red-deep:#9B0F1B;
+  --cream:#FFF8EA; --ink:#3A2114; --brown:#7C5A42;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#0a0504}
+body{font-family:var(--sans);color:#fff;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;-webkit-appearance:none;appearance:none}
+p,h1,h2{margin:0}
+
+#app{position:relative;width:100%;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:#0d0605;
+  box-shadow:0 0 80px rgba(0,0,0,.7);user-select:none;-webkit-user-select:none}
+
+/* ============ COVER ============ */
+.cover{position:absolute;inset:0;z-index:20;overflow:hidden;transition:opacity .65s ease,visibility .65s}
+.cover.hide{opacity:0;visibility:hidden;pointer-events:none}
+.cover-bg{position:absolute;inset:-4%;background:url(cover.jpg) center 42%/cover no-repeat;filter:brightness(.86) saturate(1.06);
+  transform:scale(1.02);animation:kb 16s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.cover-shade{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,6,20,.62) 0%,rgba(8,6,20,.18) 26%,rgba(10,5,4,.12) 48%,rgba(10,5,4,.72) 78%,rgba(8,4,3,.94) 100%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cover-inner{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 6.5%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.3em;color:#FFE6B8;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.6);margin-bottom:14px}
+.cover-title{font-family:var(--serif);font-weight:700;font-size:clamp(30px,9.2vw,43px);line-height:1.24;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#FFF8DC 0%,#FFE29A 46%,#F3BE62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 14px rgba(255,170,70,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+.cover-title small{display:block;font-size:.62em;letter-spacing:.06em;margin-bottom:2px}
+.cover-sub{margin-top:14px;font-size:14.5px;font-weight:400;color:#FFF1DC;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.cover-bottom{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 7.5%);display:flex;flex-direction:column;align-items:center;padding:0 26px;text-align:center}
+.start-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:62px;padding:0 34px;border-radius:999px;font-size:19px;font-weight:800;letter-spacing:.01em;color:#FFF9EC;
+  background:linear-gradient(180deg,#E8453A 0%,#C41E2C 55%,#A01220 100%);
+  border:1px solid rgba(255,222,160,.65);
+  box-shadow:0 12px 34px rgba(216,40,58,.5),0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
+  animation:btnPulse 1.7s ease-in-out infinite}
+.start-btn .gift-ico{font-size:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+@keyframes btnPulse{0%,100%{transform:scale(1);box-shadow:0 12px 34px rgba(216,40,58,.5),0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 0 rgba(255,210,120,.55)}
+  50%{transform:scale(1.045);box-shadow:0 14px 40px rgba(216,40,58,.62),0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 14px rgba(255,210,120,0)}}
+.cover-note{margin-top:16px;font-size:12.5px;color:#FFEBD3;opacity:.82;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.cover-from{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);font-family:var(--serif);font-style:italic;font-size:13px;color:#FFE2B4;opacity:.78;letter-spacing:.04em}
+
+/* ============ SCENE ============ */
+.scene{position:absolute;inset:0;z-index:10;background:#0c0605;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s;overflow:hidden}
+.scene.on{opacity:1;visibility:visible}
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+.vid-intro{opacity:1;transition:opacity .25s ease}
+.vid-open{opacity:0;transition:opacity .2s ease}
+.scene.opening .vid-intro{opacity:0}
+.scene.opening .vid-open{opacity:1}
+.vignette{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(8,4,3,.66) 0%,rgba(8,4,3,.12) 17%,rgba(8,4,3,0) 34%,rgba(8,4,3,0) 78%,rgba(8,4,3,.42) 100%),
+    radial-gradient(120% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(8,3,2,.5) 100%)}
+.scene-top{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);display:flex;justify-content:center;pointer-events:none;transition:opacity .4s}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#FFE9C2;
+  background:rgba(22,10,7,.48);border:1px solid rgba(255,214,140,.36);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.scene.opening .scene-top{opacity:0}
+
+/* hint */
+.hint{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.hint.show{opacity:1;visibility:visible}
+.hint-title{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 66px);text-align:center;font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:-.01em;
+  color:#FFF3D6;text-shadow:0 2px 12px rgba(0,0,0,.75),0 0 22px rgba(255,170,70,.35)}
+@keyframes ringPulse{0%,100%{opacity:.55;transform:scale(.985)}50%{opacity:1;transform:scale(1.012)}}
+.hint-ring{position:absolute;left:3.2%;right:3.2%;top:33.5%;height:62%;border-radius:28px;
+  border:2px solid rgba(255,216,140,.9);
+  box-shadow:0 0 22px rgba(255,190,90,.62),inset 0 0 30px rgba(255,200,110,.2);
+  animation:ringPulse 1.5s ease-in-out infinite}
+.hint-chip-wrap{position:absolute;left:0;right:0;top:29.4%;display:flex;justify-content:center}
+@keyframes chipBlink{0%,100%{opacity:1;transform:translateY(0) scale(1)}50%{opacity:.42;transform:translateY(-5px) scale(.97)}}
+.hint-chip{display:inline-flex;align-items:center;gap:6px;padding:9px 20px 9px 14px;border-radius:999px;
+  font-size:19px;font-weight:800;color:#6B1D12;letter-spacing:.01em;
+  background:linear-gradient(180deg,#FFF0C4 0%,#FFD77E 100%);
+  box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,240,200,.6) inset,0 0 26px rgba(255,200,100,.55);
+  animation:chipBlink 1.05s ease-in-out infinite}
+@keyframes fingerBob{0%,100%{transform:translateY(2px) rotate(-6deg)}50%{transform:translateY(-6px) rotate(-2deg)}}
+.hint-chip .finger{display:inline-block;font-size:27px;line-height:1;animation:fingerBob .62s ease-in-out infinite;filter:drop-shadow(0 2px 2px rgba(120,50,0,.3))}
+
+/* ============ FX CANVAS ============ */
+#fx{position:absolute;inset:0;z-index:30;width:100%;height:100%;pointer-events:none}
+
+/* ============ COUPON LAYER ============ */
+.coupon-layer{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 0 calc(env(safe-area-inset-bottom,0px) + 14px);
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.coupon-layer.show{opacity:1;visibility:visible}
+.coupon-layer .dim{position:absolute;inset:0;background:radial-gradient(120% 55% at 50% 100%,rgba(36,14,6,.28) 0%,rgba(14,6,4,.72) 62%,rgba(8,4,3,.82) 100%)}
+.coupon-wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;padding:0 16px;margin:auto 0}
+
+/* --- coupon card (HTML) --- */
+.coupon{position:relative;width:min(84vw,328px);aspect-ratio:4/5;border-radius:19px;overflow:hidden;
+  background:radial-gradient(120% 52% at 50% 0%,#FFFDF6 0%,rgba(255,248,234,0) 62%),linear-gradient(180deg,#FFFBF0 0%,#FFEFD3 100%);
+  color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.62),0 2px 0 rgba(255,255,255,.4) inset;
+  transform:scale(.55) translateY(60px);opacity:0}
+.coupon-layer.show .coupon{animation:cardIn .62s cubic-bezier(.2,1.25,.32,1) .05s forwards}
+@keyframes cardIn{0%{transform:scale(.55) translateY(70px);opacity:0}62%{transform:scale(1.045) translateY(-6px);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+.coupon .frame{position:absolute;inset:2.6%;border-radius:14px;border:2px solid #C99A3F;pointer-events:none}
+.coupon .frame::after{content:"";position:absolute;inset:5px;border-radius:10px;border:1px solid rgba(201,154,63,.55)}
+.coupon .sheen{position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 58%);
+  transform:translateX(-70%);animation:sheen 1.6s ease-out .5s 1}
+@keyframes sheen{0%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+.coupon .dots{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle,rgba(201,154,63,.5) 1px,transparent 1.6px),radial-gradient(circle,rgba(201,154,63,.35) 0.8px,transparent 1.4px);
+  background-size:34px 34px,52px 52px;background-position:0 0,17px 24px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.25) 38%,rgba(0,0,0,.15) 70%,rgba(0,0,0,.4));mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.25) 38%,rgba(0,0,0,.15) 70%,rgba(0,0,0,.4))}
+.c-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6.2% 6% 7.4%}
+.c-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.22em;color:#A9792B;white-space:nowrap}
+.c-gift{width:31%;margin-top:1.2%;filter:drop-shadow(0 6px 10px rgba(120,50,10,.22))}
+.c-gift svg{display:block;width:100%;height:auto}
+.c-t1{font-family:var(--serif);font-weight:700;font-size:clamp(18px,5.7vw,22px);color:#5B2E1C;letter-spacing:-.015em;line-height:1.15;margin-top:1.6%;white-space:nowrap}
+.c-t2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,10.1vw,38px);line-height:1.12;letter-spacing:-.015em;
+  background:linear-gradient(180deg,#DE2734 0%,#B81523 60%,#960E1B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 1px rgba(120,20,10,.22));white-space:nowrap}
+.c-t2 .em{font-size:.72em;vertical-align:.06em;-webkit-text-fill-color:initial;color:initial;margin-left:2px}
+.c-perf{position:relative;width:calc(100% + 12%);height:14px;margin:3.4% 0 2.6%;flex:none}
+.c-perf::before{content:"";position:absolute;left:10%;right:10%;top:50%;border-top:2px dashed #C9A25B;opacity:.85}
+.c-perf i{position:absolute;top:50%;width:17px;height:17px;border-radius:50%;background:#F4DDB6;transform:translateY(-50%);box-shadow:inset 0 1px 2px rgba(140,90,30,.25)}
+.c-perf i.l{left:-8.5px}
+.c-perf i.r{right:-8.5px}
+.c-main{font-weight:800;font-size:clamp(16.5px,5.35vw,19.5px);color:#3A2114;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+.c-desc{margin-top:1.8%;font-size:clamp(9.6px,3.05vw,11px);font-weight:400;color:var(--brown);line-height:1.3;white-space:nowrap}
+.c-badge{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:56%;margin-top:3.4%;padding:5px 18px;border-radius:999px;
+  background:linear-gradient(180deg,#FFF6DE 0%,#FFE3A8 100%);border:1.5px solid #C99A3F;box-shadow:0 2px 5px rgba(160,110,40,.2),inset 0 1px 0 #fff;white-space:nowrap}
+.c-badge .hb{width:11px;height:10px;flex:none}
+#nameBadge{font-weight:800;font-size:clamp(14.5px,4.7vw,17px);letter-spacing:-.01em;color:#B91523;line-height:1.25}
+#nameBadge.empty{color:rgba(140,95,40,.52);font-weight:700}
+.c-valid{margin-top:3.6%;width:100%;padding:7px 6px;border-radius:999px;color:#FFF6E0;font-weight:800;font-size:clamp(12px,3.65vw,13.5px);letter-spacing:.02em;
+  background:linear-gradient(180deg,#D6242F 0%,#A8121F 100%);box-shadow:0 3px 8px rgba(160,20,30,.35),inset 0 1px 0 rgba(255,220,160,.45);white-space:nowrap}
+.c-foot{margin-top:auto;padding-top:2.2%;font-size:8.4px;letter-spacing:.055em;color:#A9792B;white-space:nowrap}
+
+/* --- actions --- */
+.name-field{position:relative;display:flex;align-items:center;width:100%}
+.nf-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none;line-height:1}
+.nf-input{width:100%;height:50px;padding:0 14px 0 42px;border-radius:15px;border:1.5px solid rgba(255,216,140,.85);outline:none;
+  background:linear-gradient(180deg,#FFFBF0 0%,#FFEFD3 100%);color:#3A2114;font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:-.01em;
+  box-shadow:0 8px 22px rgba(0,0,0,.38),inset 0 1px 0 #fff;transition:box-shadow .2s,border-color .2s}
+.nf-input::placeholder{color:rgba(122,86,52,.62);font-weight:400;font-size:14.5px}
+.nf-input:focus{border-color:#FFE9B0;box-shadow:0 0 0 3px rgba(255,214,130,.45),0 8px 22px rgba(0,0,0,.4)}
+.name-field.shake{animation:shake .42s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.nf-hint{font-size:11px;line-height:1.35;color:#FFE9CC;opacity:.85;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.7);margin-top:-2px}
+.nf-hint b{color:#FFE9A8;font-weight:800}
+.actions{width:min(88vw,356px);display:flex;flex-direction:column;gap:8px;margin-top:12px;opacity:0;transform:translateY(14px)}
+.coupon-layer.show .actions{animation:actIn .5s ease .38s forwards}
+@keyframes actIn{to{opacity:1;transform:translateY(0)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:15px;font-size:16.5px;font-weight:800;letter-spacing:.01em;transition:transform .12s ease,filter .12s}
+.btn:active{transform:scale(.975);filter:brightness(1.06)}
+.btn-save{height:56px;font-size:17.5px;color:#4A1B08;background:linear-gradient(180deg,#FFE9AE 0%,#F7C968 55%,#EBAE45 100%);
+  border:1px solid rgba(255,250,225,.85);box-shadow:0 10px 26px rgba(0,0,0,.42),0 4px 14px rgba(255,190,80,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-sms{color:#FFF8EC;background:linear-gradient(180deg,#E3453A 0%,#C11E2C 55%,#9C1120 100%);border:1px solid rgba(255,220,160,.5);
+  box-shadow:0 10px 26px rgba(150,20,30,.5),0 3px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn-row{display:flex;gap:9px}
+.btn-row .btn{height:46px;font-size:14.5px;font-weight:700}
+.btn-ghost{color:#FFEBC9;background:rgba(255,240,215,.12);border:1px solid rgba(255,220,160,.4);box-shadow:0 4px 12px rgba(0,0,0,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.inapp-note{font-size:11px;line-height:1.45;color:#FFE9CC;opacity:.82;text-align:center;padding:0 6px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.inapp-note b{font-weight:700;color:#FFF4DC}
+.btn-replay{align-self:center;margin-top:2px;padding:8px 14px;font-size:12.5px;font-weight:700;color:#FFE6BE;opacity:.85;text-decoration:underline;text-underline-offset:3px}
+
+.music-btn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:50;display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+  background:rgba(22,10,7,.58);border:1px solid rgba(255,214,140,.42);font-size:17px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.music-btn.on{display:flex}
+.music-btn:active{transform:scale(.94)}
+
+.toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  max-width:88%;padding:11px 18px;border-radius:14px;background:rgba(20,10,6,.92);border:1px solid rgba(255,214,140,.45);color:#FFF3DE;
+  font-size:13px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-height:700px){
+  .cover-inner{top:calc(env(safe-area-inset-top,0px) + 5%)}
+  .cover-bottom{bottom:calc(env(safe-area-inset-bottom,0px) + 6%)}
+  .coupon{width:min(74vw,290px)}
+  .btn{height:48px}.btn-save{height:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cover-bg{animation:none}
+  .start-btn,.hint-ring,.hint-chip,.hint-chip .finger{animation-duration:2.6s}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== 장면 0: 표지 ===== -->
+  <section id="cover" class="cover" aria-label="크리스마스 선물 표지">
+    <div class="cover-bg"></div>
+    <div class="cover-shade"></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="cover-inner">
+      <p class="eyebrow">2026 · 12 · 24 &nbsp;CHRISTMAS EVE</p>
+      <h1 class="cover-title"><small>크리스마스</small>선물이 도착했어요!</h1>
+      <p class="cover-sub">당신에게 보내는 작은 선물 상자</p>
+    </div>
+    <div class="cover-bottom">
+      <button id="startBtn" class="start-btn" type="button"><span class="gift-ico">🎁</span>선물 열러 가기</button>
+      <p class="cover-note">🔊 소리를 켜고 보시면 더 좋아요</p>
+    </div>
+    <p class="cover-from">from. 김치완</p>
+  </section>
+
+  <!-- ===== 장면 1·2: 오두막 → 벽난로 → 닫힌 선물 상자 → 열림 ===== -->
+  <section id="scene" class="scene" role="button" tabindex="-1" aria-label="선물 상자 열기">
+    <video id="vIntro" class="vid vid-intro" playsinline muted preload="auto" poster="cover.jpg" aria-hidden="true">
+      <source src="intro.mp4" type="video/mp4">
+    </video>
+    <video id="vOpen" class="vid vid-open" playsinline muted preload="auto" poster="cover.jpg" aria-hidden="true">
+      <source src="open.mp4" type="video/mp4">
+    </video>
+    <div class="vignette"></div>
+    <header class="scene-top"><p class="tag">🎄 크리스마스 선물이 도착했어요!</p></header>
+    <div id="hint" class="hint" aria-hidden="true">
+      <p class="hint-title">선물 상자가 기다리고 있어요</p>
+      <div class="hint-chip-wrap">
+        <div class="hint-chip"><span class="finger">👆</span><span>눌러주세요!</span></div>
+      </div>
+      <div class="hint-ring"></div>
+    </div>
+  </section>
+
+  <!-- ===== 하트 폭죽 캔버스 ===== -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ===== 장면 3: 쿠폰 ===== -->
+  <section id="couponLayer" class="coupon-layer" aria-label="먹는거 머든 사달라고 쪼르기 쿠폰" aria-hidden="true">
+    <div class="dim"></div>
+    <div class="coupon-wrap">
+
+      <div class="coupon" id="coupon">
+        <div class="dots"></div>
+        <div class="c-inner">
+          <p class="c-eyebrow">CHRISTMAS EVE GIFT · 2026. 12. 24</p>
+          <div class="c-gift" aria-hidden="true">
+            <svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFD97A" stop-opacity=".55"/>
+                  <stop offset="100%" stop-color="#FFD97A" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E64A4D"/><stop offset="55%" stop-color="#C71F2B"/><stop offset="100%" stop-color="#9E101C"/>
+                </linearGradient>
+                <linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F06062"/><stop offset="100%" stop-color="#B91824"/>
+                </linearGradient>
+                <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#D9A94F"/><stop offset="35%" stop-color="#FBE7B4"/><stop offset="60%" stop-color="#F1CD7C"/><stop offset="100%" stop-color="#C9923D"/>
+                </linearGradient>
+                <linearGradient id="gBow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FDEBBE"/><stop offset="100%" stop-color="#D29C44"/>
+                </linearGradient>
+              </defs>
+              <circle cx="120" cy="98" r="92" fill="url(#gGlow)"/>
+              <ellipse cx="120" cy="186" rx="88" ry="9" fill="#7A4A1E" opacity=".18"/>
+              <rect x="48" y="88" width="144" height="94" rx="9" fill="url(#gBox)"/>
+              <rect x="53" y="94" width="10" height="82" rx="5" fill="#fff" opacity=".17"/>
+              <rect x="38" y="66" width="164" height="32" rx="9" fill="url(#gLid)"/>
+              <rect x="44" y="70" width="152" height="5" rx="2.5" fill="#fff" opacity=".22"/>
+              <rect x="106" y="66" width="28" height="116" fill="url(#gGold)"/>
+              <rect x="106" y="88" width="28" height="3" fill="#9E6B22" opacity=".45"/>
+              <path d="M120 68 C 88 20, 46 26, 56 56 C 63 78, 100 76, 120 68 Z" fill="url(#gBow)" stroke="#B8862F" stroke-width="2"/>
+              <path d="M120 68 C 152 20, 194 26, 184 56 C 177 78, 140 76, 120 68 Z" fill="url(#gBow)" stroke="#B8862F" stroke-width="2"/>
+              <path d="M120 68 C 100 44, 74 44, 70 58 C 76 68, 104 68, 120 68 Z" fill="#C9923D" opacity=".45"/>
+              <path d="M120 68 C 140 44, 166 44, 170 58 C 164 68, 136 68, 120 68 Z" fill="#C9923D" opacity=".45"/>
+              <path d="M110 74 C 96 98, 80 116, 66 124 L 84 134 C 98 118, 112 96, 120 76 Z" fill="url(#gBow)" stroke="#B8862F" stroke-width="1.6"/>
+              <path d="M130 74 C 144 98, 160 116, 174 124 L 156 134 C 142 118, 128 96, 120 76 Z" fill="url(#gBow)" stroke="#B8862F" stroke-width="1.6"/>
+              <rect x="105" y="56" width="30" height="24" rx="9" fill="#E9BC62" stroke="#B8862F" stroke-width="2"/>
+              <g fill="#FFD86B">
+                <path d="M22 56 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+                <path d="M220 44 l2.4 6.4 6.4 2.4 -6.4 2.4 -2.4 6.4 -2.4 -6.4 -6.4 -2.4 6.4 -2.4z" opacity=".9"/>
+                <path d="M204 118 l2 5.4 5.4 2 -5.4 2 -2 5.4 -2 -5.4 -5.4 -2 5.4 -2z" opacity=".8"/>
+                <path d="M26 126 l1.8 4.8 4.8 1.8 -4.8 1.8 -1.8 4.8 -1.8 -4.8 -4.8 -1.8 4.8 -1.8z" opacity=".8"/>
+              </g>
+            </svg>
+          </div>
+          <h2 class="c-t1">먹는거 머든 사달라고</h2>
+          <p class="c-t2">쪼르기 쿠폰<span class="em">🎁</span></p>
+          <div class="c-perf"><i class="l"></i><i class="r"></i></div>
+          <p class="c-main">오늘 맛있는 거 1회 쏘기!</p>
+          <p class="c-desc">이 쿠폰을 보여주시면 맛있는 걸 한 번 쏩니다!</p>
+          <div class="c-badge">
+            <svg class="hb" viewBox="0 0 24 22" xmlns="http://www.w3.org/2000/svg"><path d="M12 21 C 2 14, 0 8, 3.5 4.2 C 6.5 1, 10.8 2.4, 12 5.6 C 13.2 2.4, 17.5 1, 20.5 4.2 C 24 8, 22 14, 12 21Z" fill="#D8A54A"/></svg>
+            <span id="nameBadge" class="empty">[이름] 쪼름</span>
+            <svg class="hb" viewBox="0 0 24 22" xmlns="http://www.w3.org/2000/svg"><path d="M12 21 C 2 14, 0 8, 3.5 4.2 C 6.5 1, 10.8 2.4, 12 5.6 C 13.2 2.4, 17.5 1, 20.5 4.2 C 24 8, 22 14, 12 21Z" fill="#D8A54A"/></svg>
+          </div>
+          <p class="c-valid">유효기간 : 연말까지</p>
+          <p class="c-foot">2026 Christmas Eve · No. 2026-1224</p>
+        </div>
+        <div class="frame"></div>
+        <div class="sheen"></div>
+      </div>
+
+      <div class="actions">
+        <div class="name-field" id="nameField">
+          <span class="nf-ico" aria-hidden="true">✍️</span>
+          <input id="nameInput" class="nf-input" type="text" maxlength="12" placeholder="이름을 적어주세요 (예: 홍길동)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="보내는 사람 이름">
+        </div>
+        <p class="nf-hint">이름을 적으면 쿠폰과 문자에 <b>‘○○ 쪼름’</b>이 새겨져요</p>
+        <button id="saveBtn" class="btn btn-save" type="button">📥 쿠폰 저장</button>
+        <button id="smsBtn" class="btn btn-sms" type="button">💌 쿠폰 쓰러 보내기 (문자/공유)</button>
+        <div class="btn-row">
+          <button id="shareBtn" class="btn btn-ghost" type="button">🔗 공유하기</button>
+          <button id="copyBtn" class="btn btn-ghost" type="button">📋 문구 복사</button>
+        </div>
+        <p class="inapp-note">💡 카카오톡·인스타 등 앱 안에서 열었다면 오른쪽 위 <b>⋯</b> → <b>브라우저로 열기</b> 후 저장하시면 확실해요.</p>
+        <button id="replayBtn" class="btn-replay" type="button">🎬 오프닝 다시 보기</button>
+      </div>
+
+    </div>
+  </section>
+
+  <button id="musicBtn" class="music-btn" type="button" aria-label="캐롤 음악 켜기/끄기">🔇</button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+
+<script>
+(function(){
+'use strict';
+
+var SMS_TO = '010-5213-2133';
+var FILE_NAME = '쪼르기_쿠폰.png';
+var COUPON_NAME = '먹는거 머든 사달라고 쪼르기 쿠폰';
+var who = '';
+var autoDlDone = false;
+var savedName = null;
+function msgText(){
+  var n = who || '[이름]';
+  return n + ' 쪼름! 🎁 "' + COUPON_NAME + '" 사용합니다~ (유효기간: 연말까지)';
+}
+
+var app = document.getElementById('app');
+var cover = document.getElementById('cover');
+var startBtn = document.getElementById('startBtn');
+var scene = document.getElementById('scene');
+var vIntro = document.getElementById('vIntro');
+var vOpen = document.getElementById('vOpen');
+var hint = document.getElementById('hint');
+var fx = document.getElementById('fx');
+var couponLayer = document.getElementById('couponLayer');
+var bgm = document.getElementById('bgm');
+var toastEl = document.getElementById('toast');
+var nameInput = document.getElementById('nameInput');
+var nameField = document.getElementById('nameField');
+var nameBadge = document.getElementById('nameBadge');
+var musicBtn = document.getElementById('musicBtn');
+var LS_KEY = 'serimgreen.xmas-gift.v1';
+
+function loadOwned(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if (!raw) return null;
+    var d = JSON.parse(raw);
+    if (d && d.owned) return d;
+  }catch(e){}
+  return null;
+}
+function saveOwned(){
+  try{
+    var cur = loadOwned() || {};
+    var d = {
+      owned: true,
+      acquiredAt: cur.acquiredAt || new Date().toISOString(),
+      name: who || ''
+    };
+    localStorage.setItem(LS_KEY, JSON.stringify(d));
+  }catch(e){}
+}
+
+var state = 'cover';      // cover -> intro -> waiting -> opening -> coupon
+var courierTimer = null;
+var introGuard = null;
+var autoDlTimer = null;
+var nameDebounce = null;
+var couponBlobUrl = null;
+var couponBlob = null;
+
+function $(id){ return document.getElementById(id); }
+
+/* ---------------- toast ---------------- */
+var toastTimer = null;
+function toast(msg, ms){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, ms || 2600);
+}
+
+/* ---------------- snow (cover) ---------------- */
+var snow = $('snow'), sctx = snow.getContext('2d');
+var flakes = [];
+function initSnow(){
+  var r = app.getBoundingClientRect();
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  snow.width = Math.round(r.width * dpr); snow.height = Math.round(r.height * dpr);
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  flakes = [];
+  var n = 42;
+  for (var i = 0; i < n; i++){
+    flakes.push({
+      x: Math.random() * r.width,
+      y: Math.random() * r.height,
+      r: 0.8 + Math.random() * 2.1,
+      s: 12 + Math.random() * 26,
+      d: Math.random() * 6.28,
+      o: 0.35 + Math.random() * 0.55
+    });
+  }
+  snow._w = r.width; snow._h = r.height;
+}
+var lastSnow = 0;
+function drawSnow(t){
+  if (state !== 'cover') return;
+  var dt = Math.min(0.05, (t - lastSnow) / 1000 || 0.016); lastSnow = t;
+  var w = snow._w, h = snow._h;
+  sctx.clearRect(0, 0, w, h);
+  for (var i = 0; i < flakes.length; i++){
+    var f = flakes[i];
+    f.y += f.s * dt; f.x += Math.sin(t / 900 + f.d) * 8 * dt; f.d += dt;
+    if (f.y > h + 6){ f.y = -6; f.x = Math.random() * w; }
+    sctx.beginPath();
+    sctx.fillStyle = 'rgba(255,250,240,' + f.o + ')';
+    sctx.arc(f.x, f.y, f.r, 0, 6.2832);
+    sctx.fill();
+  }
+  requestAnimationFrame(drawSnow);
+}
+requestAnimationFrame(drawSnow);
+
+/* ---------------- WebAudio pop ---------------- */
+var actx = null;
+function playPop(){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!actx) actx = new AC();
+    if (actx.state === 'suspended') actx.resume();
+    var t = actx.currentTime;
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(170, t);
+    o.frequency.exponentialRampToValueAtTime(780, t + 0.13);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.2, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + 0.26);
+    var notes = [1046.5, 1318.5, 1568.0, 2093.0];
+    for (var i = 0; i < notes.length; i++){
+      (function(f, i){
+        var oo = actx.createOscillator(), gg = actx.createGain();
+        oo.type = 'triangle'; oo.frequency.value = f;
+        var st = t + 0.17 + i * 0.07;
+        gg.gain.setValueAtTime(0.0001, st);
+        gg.gain.exponentialRampToValueAtTime(0.085, st + 0.02);
+        gg.gain.exponentialRampToValueAtTime(0.0001, st + 0.4);
+        oo.connect(gg); gg.connect(actx.destination);
+        oo.start(st); oo.stop(st + 0.42);
+      })(notes[i], i);
+    }
+  }catch(e){}
+}
+
+/* ---------------- heart particles ---------------- */
+var COLORS = [
+  ['#FF3B4E', '#FFA0A8', '#C0122A'],
+  ['#FFD52E', '#FFF2A6', '#D9A400'],
+  ['#8CE04C', '#D2FAA6', '#4DA21C'],
+  ['#FF8A2B', '#FFC48A', '#D45A00'],
+  ['#9E55E8', '#D9B2FF', '#6A25B8'],
+  ['#FF5AA5', '#FFB0D0', '#C9196D']
+];
+var sprites = [];
+function makeHeartSprite(col){
+  var c = document.createElement('canvas'); c.width = c.height = 128;
+  var x = c.getContext('2d');
+  x.translate(64, 68);
+  x.beginPath();
+  x.moveTo(0, 40);
+  x.bezierCurveTo(-82, -2, -48, -60, 0, -22);
+  x.bezierCurveTo(48, -60, 82, -2, 0, 40);
+  x.closePath();
+  var gr = x.createLinearGradient(0, -56, 0, 46);
+  gr.addColorStop(0, col[1]); gr.addColorStop(0.42, col[0]); gr.addColorStop(1, col[2]);
+  x.fillStyle = gr; x.fill();
+  x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 2.5; x.stroke();
+  // highlight
+  x.save(); x.rotate(-0.5);
+  x.beginPath(); x.ellipse(-24, -26, 13, 8, 0, 0, 6.2832);
+  x.fillStyle = 'rgba(255,255,255,.62)'; x.fill();
+  x.restore();
+  x.beginPath(); x.arc(18, -30, 3.6, 0, 6.2832); x.fillStyle = 'rgba(255,255,255,.5)'; x.fill();
+  return c;
+}
+for (var ci = 0; ci < COLORS.length; ci++) sprites.push(makeHeartSprite(COLORS[ci]));
+
+var fxc = fx.getContext('2d');
+var FW = 0, FH = 0, FDPR = 1;
+var parts = [];
+var fxRunning = false, lastFx = 0;
+var ambient = false, ambientAcc = 0;
+
+function resizeFx(){
+  var r = app.getBoundingClientRect();
+  FDPR = Math.min(2, window.devicePixelRatio || 1);
+  FW = r.width; FH = r.height;
+  fx.width = Math.round(FW * FDPR); fx.height = Math.round(FH * FDPR);
+  fxc.setTransform(FDPR, 0, 0, FDPR, 0, 0);
+}
+
+function easeOutCubic(p){ return 1 - Math.pow(1 - p, 3); }
+
+function spawnHeart(o){
+  parts.push({
+    x: o.x, y: o.y, vx: o.vx, vy: o.vy,
+    s0: o.s0, s1: o.s1, t: 0, life: o.life,
+    rot: o.rot, vr: o.vr, wob: Math.random() * 6.28,
+    spr: o.spr, alpha: o.alpha, grav: o.grav || 0, damp: o.damp || 0.4,
+    fadeIn: o.fadeIn || 0.12, fadeOut: o.fadeOut || 0.3,
+    kind: o.kind || 'heart',
+    color: o.color || '#FFD86B', size: o.size || 3
+  });
+}
+
+var FW_COLORS = ['#FFD34D', '#FF5A66', '#FF9A3C', '#9BE85C', '#B06BFF', '#FF66B8', '#FFF3B0', '#7FE3FF'];
+
+// 제자리에서 팡팡 터지는 폭죽 (추적 선 없이 반짝이는 불꽃점들)
+function fireworkAt(cx, cy, power){
+  power = power || 1;
+  var n = Math.round(34 * power);
+  var baseCol = FW_COLORS[(Math.random() * FW_COLORS.length) | 0];
+  var i;
+  for (i = 0; i < n; i++){
+    var ang = (i / n) * 6.2832 + Math.random() * 0.3;
+    var sp = (70 + Math.random() * 200) * power;
+    var col = Math.random() < 0.72 ? baseCol : FW_COLORS[(Math.random() * FW_COLORS.length) | 0];
+    spawnHeart({
+      x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+      s0: 3, s1: 1, life: 0.78 + Math.random() * 0.68,
+      rot: 0, vr: 0, spr: null, alpha: 1, grav: 82, damp: 2.15,
+      fadeIn: 0.02, fadeOut: 0.55, kind: 'fw', color: col, size: 2.3 + Math.random() * 3.4 * power
+    });
+  }
+  // 반짝 확산 테두리
+  parts.push({kind: 'ring', x: cx, y: cy, t: 0, life: 0.52, r0: 8, r1: 78 + 46 * power, color: baseCol, alpha: 0.85});
+  for (i = 0; i < 6; i++){
+    spawnHeart({
+      x: cx, y: cy, vx: (Math.random() - 0.5) * 150, vy: (Math.random() - 0.5) * 150,
+      s0: 2 + Math.random() * 2, s1: 1, life: 0.45 + Math.random() * 0.35,
+      rot: 0, vr: 0, spr: null, alpha: 1, grav: 30, damp: 3,
+      fadeIn: 0.02, fadeOut: 0.6, kind: 'fw', color: '#FFFFFF', size: 2 + Math.random() * 2
+    });
+  }
+}
+
+function fireworkShow(){
+  var seq = [
+    [0.02, 0.50, 0.56, 1.15],
+    [0.30, 0.21, 0.42, 0.95],
+    [0.52, 0.80, 0.37, 1.0],
+    [0.80, 0.34, 0.24, 0.88],
+    [1.05, 0.69, 0.20, 0.92],
+    [1.35, 0.50, 0.12, 0.88],
+    [1.70, 0.13, 0.55, 0.82],
+    [1.95, 0.87, 0.52, 0.82],
+    [2.20, 0.50, 0.33, 0.75]
+  ];
+  seq.forEach(function(f){
+    setTimeout(function(){
+      if (state === 'opening' || state === 'coupon') fireworkAt(FW * f[1], FH * f[2], f[3]);
+    }, f[0] * 1000);
+  });
+}
+
+function burstHearts(){
+  var cx = FW * 0.5, cy = FH * 0.64;
+  var total = 78, made = 0;
+  var spawnOne = function(){
+    if (made++ > total) return;
+    var col = (Math.random() * sprites.length) | 0;
+    var a = (-90 + (Math.random() - 0.5) * 130) * Math.PI / 180;   // mostly upward fan
+    var sp = 130 + Math.random() * 330;
+    var big = Math.random();
+    spawnHeart({
+      x: cx + (Math.random() - 0.5) * FW * 0.46,
+      y: cy + (Math.random() - 0.5) * FH * 0.12,
+      vx: Math.cos(a) * sp * 0.62 + (Math.random() - 0.5) * 90,
+      vy: Math.sin(a) * sp,
+      s0: 8 + Math.random() * 14,
+      s1: (big > 0.78 ? 64 : 30) + Math.random() * 34,
+      life: 2.3 + Math.random() * 1.5,
+      rot: (Math.random() - 0.5) * 0.7, vr: (Math.random() - 0.5) * 0.9,
+      spr: sprites[col], alpha: 0.94, grav: 62, damp: 0.55,
+      fadeIn: 0.08, fadeOut: 0.32
+    });
+    // gold sparkles
+    for (var k = 0; k < 1; k++){
+      spawnHeart({
+        x: cx + (Math.random() - 0.5) * FW * 0.5,
+        y: cy + (Math.random() - 0.5) * FH * 0.15,
+        vx: (Math.random() - 0.5) * 220, vy: -120 - Math.random() * 230,
+        s0: 3 + Math.random() * 4, s1: 2 + Math.random() * 3,
+        life: 0.9 + Math.random() * 0.9, rot: 0, vr: 0,
+        spr: null, alpha: 0.95, grav: 90, damp: 0.8,
+        fadeIn: 0.05, fadeOut: 0.5, kind: 'spark'
+      });
+    }
+    if (made < total) setTimeout(spawnOne, 14 + Math.random() * 22);
+  };
+  spawnOne();
+  fireworkShow();
+  ambient = true;
+  startFx();
+}
+
+function startFx(){
+  if (fxRunning) return;
+  fxRunning = true; lastFx = 0;
+  requestAnimationFrame(fxLoop);
+}
+
+function fxLoop(t){
+  if (!lastFx) lastFx = t;
+  var dt = Math.min(0.05, (t - lastFx) / 1000); lastFx = t;
+
+  fxc.clearRect(0, 0, FW, FH);
+
+  // ambient gentle hearts while the coupon is shown
+  if (ambient){
+    ambientAcc += dt;
+    var rate = 0.5;
+    while (ambientAcc > rate){
+      ambientAcc -= rate;
+      var col = (Math.random() * sprites.length) | 0;
+      spawnHeart({
+        x: Math.random() * FW, y: FH + 20,
+        vx: (Math.random() - 0.5) * 26, vy: -(38 + Math.random() * 46),
+        s0: 7 + Math.random() * 6, s1: 18 + Math.random() * 20,
+        life: 5.2 + Math.random() * 2.4, rot: (Math.random() - 0.5) * 0.5, vr: (Math.random() - 0.5) * 0.5,
+        spr: sprites[col], alpha: 0.5, grav: 0, damp: 0.05,
+        fadeIn: 0.18, fadeOut: 0.4
+      });
+    }
+  }
+
+  for (var i = parts.length - 1; i >= 0; i--){
+    var p = parts[i];
+    p.t += dt;
+    if (p.t >= p.life){ parts.splice(i, 1); continue; }
+    var age = p.t / p.life;
+
+    if (p.kind === 'ring'){
+      var q = age;
+      fxc.globalAlpha = Math.max(0, (1 - q)) * p.alpha;
+      fxc.strokeStyle = p.color;
+      fxc.lineWidth = Math.max(0.8, 6 * (1 - q));
+      fxc.beginPath();
+      fxc.arc(p.x, p.y, p.r0 + (p.r1 - p.r0) * easeOutCubic(q), 0, 6.2832);
+      fxc.stroke();
+      continue;
+    }
+
+    p.vy -= p.grav * dt;
+    p.vx *= (1 - p.damp * dt);
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.rot += p.vr * dt;
+
+    var a = p.alpha;
+    if (age < p.fadeIn) a *= age / p.fadeIn;
+    if (age > 1 - p.fadeOut) a *= (1 - age) / p.fadeOut;
+
+    if (p.kind === 'spark'){
+      fxc.globalAlpha = a;
+      fxc.fillStyle = '#FFE08A';
+      fxc.beginPath();
+      fxc.arc(p.x, p.y, p.s0, 0, 6.2832);
+      fxc.fill();
+      fxc.globalAlpha = a * 0.28;
+      fxc.beginPath(); fxc.arc(p.x, p.y, p.s0 * 1.8, 0, 6.2832); fxc.fill();
+      continue;
+    }
+
+    if (p.kind === 'fw'){
+      // 반짝이는 폭죽 불꽃 한 점 (꼬리 없이 제자리에서 터짐)
+      var fs = p.size * (0.55 + 0.55 * (1 - age));
+      fxc.globalAlpha = a * 0.3;
+      fxc.fillStyle = p.color;
+      fxc.beginPath(); fxc.arc(p.x, p.y, fs * 2.3, 0, 6.2832); fxc.fill();
+      fxc.globalAlpha = a;
+      fxc.beginPath(); fxc.arc(p.x, p.y, fs, 0, 6.2832); fxc.fill();
+      if (a > 0.45){
+        fxc.globalAlpha = a * 0.8;
+        fxc.fillStyle = '#FFFFFF';
+        var gl = fs * 1.9;
+        fxc.fillRect(p.x - gl, p.y - 0.7, gl * 2, 1.4);
+        fxc.fillRect(p.x - 0.7, p.y - gl, 1.4, gl * 2);
+      }
+      continue;
+    }
+
+    var grow = easeOutCubic(Math.min(1, p.t / (p.life * 0.55)));
+    var sz = p.s0 + (p.s1 - p.s0) * grow;
+    var wob = Math.sin(p.wob + p.t * 3.2) * 6;
+    fxc.save();
+    fxc.globalAlpha = a;
+    fxc.translate(p.x + wob, p.y);
+    fxc.rotate(p.rot + Math.sin(p.wob + p.t * 2.4) * 0.12);
+    fxc.drawImage(p.spr, -sz * 0.62, -sz * 0.62, sz * 1.24, sz * 1.24);
+    fxc.restore();
+  }
+  fxc.globalAlpha = 1;
+
+  if (parts.length > 0 || ambient){
+    requestAnimationFrame(fxLoop);
+  } else {
+    fxRunning = false;
+  }
+}
+
+/* ================= flow ================= */
+function startShow(){
+  if (state !== 'cover') return;
+  state = 'intro';
+  // start music (user gesture)
+  try{
+    bgm.currentTime = 0;
+    bgm.volume = 0;
+    var pr = bgm.play();
+    if (pr && pr.catch) pr.catch(function(){});
+    var v = 0;
+    var fade = setInterval(function(){
+      v += 0.08;
+      if (v >= 0.92){ bgm.volume = 0.92; clearInterval(fade); }
+      else { try{ bgm.volume = v; }catch(e){} }
+    }, 90);
+  }catch(e){}
+
+  cover.classList.add('hide');
+  scene.classList.add('on');
+
+  try{
+    vIntro.currentTime = 0;
+    var p = vIntro.play();
+    if (p && p.catch) p.catch(function(){ enterWait(); });
+  }catch(e){ enterWait(); }
+
+  clearTimeout(introGuard);
+  introGuard = setTimeout(function(){
+    if (state === 'intro') enterWait();
+  }, 6800);
+}
+
+function enterWait(){
+  if (state !== 'intro') return;
+  clearTimeout(introGuard);
+  state = 'waiting';
+  try{ vIntro.pause(); }catch(e){}
+  hint.classList.add('show');
+}
+
+function openBox(){
+  if (state !== 'waiting') return;
+  state = 'opening';
+  saveOwned();
+  hint.classList.remove('show');
+  scene.classList.add('opening');
+  try{
+    vOpen.currentTime = 0;
+    var p = vOpen.play();
+    if (p && p.catch) p.catch(function(){});
+  }catch(e){}
+  playPop();
+  burstHearts();
+  clearTimeout(courierTimer);
+  courierTimer = setTimeout(showCoupon, 2500);
+}
+
+/* ================= coupon canvas ================= */
+var CW = 1080, CH = 1350;
+var cvs = null;
+
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  if (ctx.roundRect){ ctx.roundRect(x, y, w, h, r); return; }
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function spaced(ctx, text, x, y, sp, align){
+  var chars = Array.from(text);
+  var i, ws = [], total = 0;
+  for (i = 0; i < chars.length; i++){ ws.push(ctx.measureText(chars[i]).width); total += ws[i]; }
+  total += sp * (chars.length - 1);
+  var cx = (align === 'right') ? x - total : (align === 'center' ? x - total / 2 : x);
+  ctx.textAlign = 'left';
+  for (i = 0; i < chars.length; i++){
+    ctx.fillText(chars[i], cx, y);
+    cx += ws[i] + sp;
+  }
+  return total;
+}
+
+function drawGift(ctx, cx, cy){
+  // glow
+  var g0 = ctx.createRadialGradient(cx, cy, 10, cx, cy, 240);
+  g0.addColorStop(0, 'rgba(255,208,96,.52)');
+  g0.addColorStop(0.55, 'rgba(255,208,96,.18)');
+  g0.addColorStop(1, 'rgba(255,208,96,0)');
+  ctx.fillStyle = g0;
+  ctx.beginPath(); ctx.arc(cx, cy, 240, 0, 6.2832); ctx.fill();
+
+  // shadow
+  ctx.fillStyle = 'rgba(120,70,30,.16)';
+  ctx.beginPath(); ctx.ellipse(cx, cy + 196, 168, 18, 0, 0, 6.2832); ctx.fill();
+
+  // box body
+  var bw = 250, bh = 160, by = cy + 24;
+  var gb = ctx.createLinearGradient(0, by, 0, by + bh);
+  gb.addColorStop(0, '#E64A4D'); gb.addColorStop(0.55, '#C71F2B'); gb.addColorStop(1, '#9E101C');
+  ctx.fillStyle = gb; rr(ctx, cx - bw / 2, by, bw, bh, 16); ctx.fill();
+  // highlight stripe
+  var gh = ctx.createLinearGradient(cx - bw / 2, 0, cx - bw / 2 + 46, 0);
+  gh.addColorStop(0, 'rgba(255,255,255,.24)'); gh.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = gh; rr(ctx, cx - bw / 2 + 8, by + 8, 46, bh - 16, 8); ctx.fill();
+
+  // lid
+  var lw = 300, lh = 50, ly = cy - 22;
+  var gl = ctx.createLinearGradient(0, ly, 0, ly + lh);
+  gl.addColorStop(0, '#F06062'); gl.addColorStop(1, '#B91824');
+  ctx.fillStyle = gl; rr(ctx, cx - lw / 2, ly, lw, lh, 14); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.24)'; rr(ctx, cx - lw / 2 + 8, ly + 5, lw - 16, 7, 3.5); ctx.fill();
+
+  // vertical gold ribbon
+  var rw = 46;
+  var gg = ctx.createLinearGradient(cx - rw / 2, 0, cx + rw / 2, 0);
+  gg.addColorStop(0, '#D9A94F'); gg.addColorStop(0.35, '#FBE7B4'); gg.addColorStop(0.62, '#F1CD7C'); gg.addColorStop(1, '#C9923D');
+  ctx.fillStyle = gg; ctx.fillRect(cx - rw / 2, ly, rw, (by + bh) - ly);
+  ctx.fillStyle = 'rgba(158,107,34,.4)'; ctx.fillRect(cx - rw / 2, by + 2, rw, 4);
+
+  // bow tails
+  function tail(dir){
+    ctx.beginPath();
+    ctx.moveTo(cx + dir * -14, cy - 4);
+    ctx.bezierCurveTo(cx + dir * -34, cy + 34, cx + dir * -58, cy + 64, cx + dir * -76, cy + 74);
+    ctx.lineTo(cx + dir * -50, cy + 86);
+    ctx.bezierCurveTo(cx + dir * -32, cy + 64, cx + dir * -16, cy + 36, cx, cy - 2);
+    ctx.closePath();
+    var gt = ctx.createLinearGradient(0, cy, 0, cy + 90);
+    gt.addColorStop(0, '#FDEBBE'); gt.addColorStop(1, '#D29C44');
+    ctx.fillStyle = gt; ctx.fill();
+    ctx.strokeStyle = '#B8862F'; ctx.lineWidth = 3; ctx.stroke();
+  }
+  tail(-1); tail(1);
+
+  // bow loops
+  function loop(dir){
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 4);
+    ctx.bezierCurveTo(cx + dir * 44, cy - 108, cx + dir * 150, cy - 86, cx + dir * 126, cy - 30);
+    ctx.bezierCurveTo(cx + dir * 112, cy + 10, cx + dir * 46, cy + 8, cx, cy - 4);
+    ctx.closePath();
+    var gl2 = ctx.createLinearGradient(0, cy - 96, 0, cy + 8);
+    gl2.addColorStop(0, '#FDEBBE'); gl2.addColorStop(1, '#D29C44');
+    ctx.fillStyle = gl2; ctx.fill();
+    ctx.strokeStyle = '#B8862F'; ctx.lineWidth = 4; ctx.stroke();
+    // inner hole
+    ctx.beginPath();
+    ctx.moveTo(cx + dir * 22, cy - 8);
+    ctx.bezierCurveTo(cx + dir * 46, cy - 52, cx + dir * 92, cy - 50, cx + dir * 92, cy - 36);
+    ctx.bezierCurveTo(cx + dir * 92, cy - 14, cx + dir * 46, cy - 8, cx + dir * 22, cy - 8);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(185,134,47,.42)'; ctx.fill();
+  }
+  loop(-1); loop(1);
+
+  // knot
+  var gk = ctx.createLinearGradient(0, cy - 36, 0, cy + 10);
+  gk.addColorStop(0, '#FBE7B4'); gk.addColorStop(1, '#D9A94F');
+  ctx.fillStyle = gk; rr(ctx, cx - 30, cy - 32, 60, 46, 17); ctx.fill();
+  ctx.strokeStyle = '#B8862F'; ctx.lineWidth = 4; ctx.stroke();
+
+  // sparkles
+  function star(x, y, r, a){
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#FFD86B';
+    ctx.translate(x, y);
+    for (var k = 0; k < 4; k++){
+      ctx.rotate(Math.PI / 2);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(r * 0.22, -r * 0.22, r, 0);
+      ctx.quadraticCurveTo(r * 0.22, r * 0.22, 0, 0); ctx.fill();
+    }
+    ctx.restore();
+  }
+  star(cx - 190, cy - 96, 28, 0.95);
+  star(cx + 196, cy - 118, 24, 0.9);
+  star(cx + 232, cy + 26, 16, 0.8);
+  star(cx - 228, cy + 40, 16, 0.8);
+  star(cx + 60, cy - 150, 14, 0.85);
+}
+
+function drawCoupon(){
+  cvs = cvs || document.createElement('canvas');
+  cvs.width = CW; cvs.height = CH;
+  var ctx = cvs.getContext('2d');
+
+  // background
+  var bg = ctx.createLinearGradient(0, 0, 0, CH);
+  bg.addColorStop(0, '#FFFCF2'); bg.addColorStop(1, '#FFEED0');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, CW, CH);
+  var gl = ctx.createRadialGradient(540, 60, 20, 540, 60, 640);
+  gl.addColorStop(0, 'rgba(255,228,150,.55)'); gl.addColorStop(1, 'rgba(255,228,150,0)');
+  ctx.fillStyle = gl; ctx.fillRect(0, 0, CW, CH);
+
+  // snow dots (deterministic)
+  var seed = 1224;
+  function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+  for (var i = 0; i < 54; i++){
+    var px = rnd() * CW, py = rnd() * 420, pr = 1.5 + rnd() * 3.4;
+    ctx.beginPath(); ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + rnd() * 0.45) + ')';
+    ctx.arc(px, py, pr, 0, 6.2832); ctx.fill();
+  }
+  for (i = 0; i < 26; i++){
+    var qx = rnd() * CW, qy = rnd() * CH;
+    ctx.beginPath(); ctx.fillStyle = 'rgba(201,154,63,' + (0.08 + rnd() * 0.12) + ')';
+    ctx.arc(qx, qy, 1.2 + rnd() * 2.2, 0, 6.2832); ctx.fill();
+  }
+
+  // borders
+  ctx.strokeStyle = '#C99A3F'; ctx.lineWidth = 6;
+  rr(ctx, 28, 28, CW - 56, CH - 56, 58); ctx.stroke();
+  ctx.strokeStyle = 'rgba(227,194,124,.95)'; ctx.lineWidth = 2.5;
+  rr(ctx, 50, 50, CW - 100, CH - 100, 42); ctx.stroke();
+
+  // eyebrow
+  ctx.fillStyle = '#A9792B';
+  ctx.font = '700 30px XmasSans, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  ctx.textBaseline = 'alphabetic';
+  spaced(ctx, 'CHRISTMAS EVE GIFT · 2026. 12. 24', 540, 122, 3.2, 'center');
+
+  // gift illustration
+  drawGift(ctx, 540, 252);
+
+  // title line 1
+  ctx.fillStyle = '#5B2E1C';
+  ctx.font = '700 74px XmasSerif, "Noto Serif KR", "Nanum Myeongjo", serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('먹는거 머든 사달라고', 540, 552);
+
+  // title line 2 (gradient red) + emoji
+  var t2 = '쪼르기 쿠폰';
+  ctx.font = '700 134px XmasSerif, "Noto Serif KR", "Nanum Myeongjo", serif';
+  var w2 = ctx.measureText(t2).width;
+  ctx.font = '102px "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+  var e2 = ctx.measureText('🎁').width;
+  var gap = 22;
+  var groupW = w2 + gap + e2;
+  var gx = 540 - groupW / 2;
+
+  ctx.font = '700 134px XmasSerif, "Noto Serif KR", "Nanum Myeongjo", serif';
+  var tg = ctx.createLinearGradient(0, 600, 0, 712);
+  tg.addColorStop(0, '#E22A37'); tg.addColorStop(0.55, '#BC1624'); tg.addColorStop(1, '#930D1A');
+  ctx.fillStyle = 'rgba(120,20,10,.22)';
+  ctx.textAlign = 'left';
+  ctx.fillText(t2, gx, 710);
+  ctx.fillStyle = tg;
+  ctx.fillText(t2, gx, 706);
+
+  ctx.font = '102px "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#000';
+  ctx.fillText('🎁', gx + w2 + gap, 700);
+
+  // perforation
+  var py2 = 778;
+  ctx.fillStyle = '#F3DDB7';
+  ctx.beginPath(); ctx.arc(30, py2, 30, 0, 6.2832); ctx.fill();
+  ctx.beginPath(); ctx.arc(CW - 30, py2, 30, 0, 6.2832); ctx.fill();
+  ctx.strokeStyle = '#D9B77E'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(30, py2, 30, 0, 6.2832); ctx.stroke();
+  ctx.beginPath(); ctx.arc(CW - 30, py2, 30, 0, 6.2832); ctx.stroke();
+  ctx.save();
+  ctx.setLineDash([16, 12]); ctx.strokeStyle = '#C9A25B'; ctx.lineWidth = 4.5;
+  ctx.beginPath(); ctx.moveTo(108, py2); ctx.lineTo(CW - 108, py2); ctx.stroke();
+  ctx.restore();
+
+  // main line
+  ctx.fillStyle = '#3A2114';
+  ctx.font = '800 68px XmasSans, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('오늘 맛있는 거 1회 쏘기!', 540, 884);
+
+  // desc
+  ctx.fillStyle = '#7C5A42';
+  ctx.font = '400 36px XmasSans, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  ctx.fillText('이 쿠폰을 보여주시면 맛있는 걸 한 번 쏩니다!', 540, 948);
+
+  // name badge : [이름] 쪼름
+  var hasName = !!who;
+  var badgeText = hasName ? (who + ' 쪼름') : '[이름] 쪼름';
+  var fsz = 62;
+  var bFam = '800 ' + fsz + 'px XmasSans, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  ctx.font = bFam;
+  var btW = ctx.measureText(badgeText).width;
+  if (btW > 720){
+    fsz = Math.max(36, Math.floor(fsz * 720 / btW));
+    bFam = '800 ' + fsz + 'px XmasSans, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+    ctx.font = bFam;
+    btW = ctx.measureText(badgeText).width;
+  }
+  var by2 = 992, bh2 = 108;
+  var bw2 = Math.min(984, Math.max(540, btW + 200));
+  var bx = 540 - bw2 / 2;
+  var bgr = ctx.createLinearGradient(0, by2, 0, by2 + bh2);
+  bgr.addColorStop(0, '#FFF6DE'); bgr.addColorStop(1, '#FFE3A8');
+  ctx.fillStyle = bgr; rr(ctx, bx, by2, bw2, bh2, 54); ctx.fill();
+  ctx.strokeStyle = '#C99A3F'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = hasName ? '#B91523' : 'rgba(140,95,40,.52)';
+  ctx.fillText(badgeText, 540, by2 + 76);
+  function tinyHeart(hx, hy, s, col){
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(hx, hy + s * 0.9);
+    ctx.bezierCurveTo(hx - s * 1.15, hy + s * 0.05, hx - s * 0.75, hy - s * 0.7, hx, hy - s * 0.25);
+    ctx.bezierCurveTo(hx + s * 0.75, hy - s * 0.7, hx + s * 1.15, hy + s * 0.05, hx, hy + s * 0.9);
+    ctx.closePath(); ctx.fill();
+  }
+  tinyHeart(bx + 64, by2 + bh2 / 2, 20, '#D8A54A');
+  tinyHeart(bx + bw2 - 64, by2 + bh2 / 2, 20, '#D8A54A');
+
+  // validity ribbon : 유효기간 : 연말까지
+  var rx = 150, ry = 1124, rwid = 780, rh = 98;
+  var grd = ctx.createLinearGradient(0, ry, 0, ry + rh);
+  grd.addColorStop(0, '#D6242F'); grd.addColorStop(1, '#9B0F1B');
+  ctx.fillStyle = grd; rr(ctx, rx, ry, rwid, rh, 49); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,222,160,.55)'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.14)'; rr(ctx, rx + 26, ry + 10, rwid - 52, 10, 5); ctx.fill();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#FFF6E0';
+  ctx.font = '800 48px XmasSans, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  ctx.fillText('유효기간 : 연말까지', 540, ry + 65);
+
+  // bottom line
+  ctx.fillStyle = '#A9792B';
+  ctx.font = '400 27px XmasSans, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('2026 Christmas Eve · No. 2026-1224', 540, 1276);
+
+  return cvs;
+}
+
+/* ---------------- download / share ---------------- */
+function dlBlob(blob, name){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ a.remove(); URL.revokeObjectURL(url); }, 20000);
+}
+
+function buildCouponBlob(cb){
+  try{
+    var c = drawCoupon();
+    if (c.toBlob){
+      c.toBlob(function(b){ cb(b, c); }, 'image/png');
+    } else {
+      var data = c.toDataURL('image/png');
+      var bin = atob(data.split(',')[1]);
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      cb(new Blob([arr], {type: 'image/png'}), c);
+    }
+  }catch(e){ cb(null, null); }
+}
+
+// 쿠폰 이미지를 localStorage에 보관 (다음에 열어도 내 쿠폰으로 남음)
+function storeCouponImage(c){
+  try{
+    if (!c) return;
+    var url = c.toDataURL('image/png');
+    if (url.length > 2200000) url = c.toDataURL('image/jpeg', 0.86);
+    var cur = loadOwned() || {owned: true, acquiredAt: new Date().toISOString(), name: who || ''};
+    cur.owned = true;
+    cur.name = who || '';
+    cur.savedAt = new Date().toISOString();
+    cur.couponImg = url;
+    localStorage.setItem(LS_KEY, JSON.stringify(cur));
+  }catch(e){
+    try{
+      var d = loadOwned() || {owned: true, acquiredAt: new Date().toISOString(), name: who || ''};
+      d.owned = true; d.name = who || ''; d.savedAt = new Date().toISOString();
+      localStorage.setItem(LS_KEY, JSON.stringify(d));
+    }catch(e2){}
+  }
+}
+
+function saveCoupon(manual){
+  buildCouponBlob(function(blob, c){
+    if (!blob){ toast('쿠폰 이미지를 만들지 못했어요. 화면을 캡처해 주세요 🙏'); return; }
+    couponBlob = blob;
+    dlBlob(blob, FILE_NAME);
+    storeCouponImage(c);
+    autoDlDone = true; savedName = who;
+    if (manual){
+      if (who) toast('쿠폰을 저장했어요! 📥 다음에 다시 열어도 내 쿠폰이 그대로 있어요', 2800);
+      else {
+        toast('쿠폰을 저장했어요! 이름을 적으면 ‘○○ 쪼름’이 새겨진 쿠폰이 돼요 ✍️', 3200);
+        try{ nameInput.focus({preventScroll: true}); }catch(e){}
+      }
+    }
+  });
+}
+
+function autoSave(){
+  if (!who || savedName === who) return;
+  buildCouponBlob(function(blob, c){
+    if (!blob) return;
+    couponBlob = blob;
+    dlBlob(blob, FILE_NAME);
+    storeCouponImage(c);
+    autoDlDone = true; savedName = who;
+  });
+}
+
+function updateBadge(){
+  if (!nameBadge) return;
+  if (who){ nameBadge.textContent = who + ' 쪼름'; nameBadge.classList.remove('empty'); }
+  else { nameBadge.textContent = '[이름] 쪼름'; nameBadge.classList.add('empty'); }
+}
+
+function requireName(){
+  if (who) return true;
+  if (nameField){
+    nameField.classList.remove('shake'); void nameField.offsetWidth; nameField.classList.add('shake');
+  }
+  try{ nameInput.focus({preventScroll: true}); }catch(e){ try{ nameInput.focus(); }catch(e2){} }
+  try{ nameInput.scrollIntoView({behavior: 'smooth', block: 'center'}); }catch(e){}
+  toast('이름을 먼저 적어 주세요! (예: 홍길동)', 2600);
+  return false;
+}
+
+function copyText(text){
+  return new Promise(function(resolve){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        var ok = document.execCommand('copy');
+        ta.remove();
+        resolve(ok);
+      }catch(e){ resolve(false); }
+    }
+  });
+}
+
+function updateMusicBtn(){
+  if (!musicBtn) return;
+  musicBtn.textContent = bgm.paused ? '🔇' : '🔊';
+}
+
+function showCoupon(){
+  if (state !== 'opening') return;
+  state = 'coupon';
+  updateBadge();
+  saveOwned();
+  couponLayer.classList.add('show');
+  couponLayer.setAttribute('aria-hidden', 'false');
+  if (musicBtn) musicBtn.classList.add('on');
+  updateMusicBtn();
+  // pre-build the high-res canvas
+  buildCouponBlob(function(b){ couponBlob = b; });
+  // automatic download attempt: once the name is in it saves the named coupon;
+  // if nobody is typing a name after a short wait, it saves the coupon as-is (brief)
+  clearTimeout(autoDlTimer);
+  autoDlTimer = setTimeout(function(){
+    if (autoDlDone) return;
+    var typing = (document.activeElement === nameInput);
+    if (who) autoSave();
+    else if (!typing) saveCoupon(false);
+  }, 3000);
+}
+
+// 이미 획득해 소유 중인 쿠폰 화면으로 바로 열기
+function enterOwned(d){
+  state = 'coupon';
+  who = String(d.name || '').slice(0, 12);
+  if (nameInput) nameInput.value = who;
+  updateBadge();
+  autoDlDone = true; savedName = who || null;
+  cover.classList.add('hide');
+  scene.classList.add('on', 'opening');
+  var seekEnd = function(){
+    try{ vOpen.pause(); }catch(e){}
+    try{ vOpen.currentTime = Math.max(0, (vOpen.duration || 6.5) - 0.08); }catch(e){}
+  };
+  if (vOpen.readyState >= 1) seekEnd(); else vOpen.addEventListener('loadedmetadata', seekEnd, {once: true});
+  ambient = true; startFx();  couponLayer.classList.add('show');
+  couponLayer.setAttribute('aria-hidden', 'false');
+  if (musicBtn) musicBtn.classList.add('on');
+  updateMusicBtn();
+  buildCouponBlob(function(b){ couponBlob = b; });
+}
+
+function replayShow(){
+  clearTimeout(autoDlTimer);
+  couponLayer.classList.remove('show');
+  couponLayer.setAttribute('aria-hidden', 'true');
+  if (musicBtn) musicBtn.classList.remove('on');
+  ambient = false;
+  scene.classList.remove('on', 'opening');
+  try{ vOpen.pause(); vOpen.currentTime = 0; }catch(e){}
+  try{ vIntro.pause(); vIntro.currentTime = 0; }catch(e){}
+  try{ bgm.pause(); bgm.currentTime = 0; }catch(e){}
+  autoDlDone = false; savedName = null;
+  // 이름과 획득 정보는 그대로 유지
+  state = 'cover';
+  cover.classList.remove('hide');
+}
+
+/* ================= events ================= */
+startBtn.addEventListener('click', startShow);
+cover.addEventListener('click', function(e){ if (e.target === startBtn) return; startShow(); });
+
+vIntro.addEventListener('ended', enterWait);
+vIntro.addEventListener('error', function(){ if (state === 'intro') enterWait(); });
+
+scene.addEventListener('click', function(){ if (state === 'waiting') openBox(); });
+
+$('saveBtn').addEventListener('click', function(){ saveCoupon(true); });
+
+nameInput.addEventListener('input', function(){
+  var v = nameInput.value.replace(/\s+/g, ' ').replace(/^\s+/, '').trim().slice(0, 12);
+  if (v === who) return;
+  who = v;
+  updateBadge();
+  saveOwned();
+  clearTimeout(nameDebounce);
+  nameDebounce = setTimeout(function(){
+    buildCouponBlob(function(b){ couponBlob = b; });
+    if (state === 'coupon' && who){
+      if (autoDlDone){ if (savedName !== who) autoSave(); }
+      else {
+        clearTimeout(autoDlTimer);
+        autoDlTimer = setTimeout(function(){ if (!autoDlDone && who && savedName !== who) autoSave(); }, 700);
+      }
+    }
+  }, 500);
+});
+nameInput.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); nameInput.blur(); } });
+nameInput.addEventListener('focus', function(){
+  // 이름을 적는 중이면 자동 저장을 잡시 미루고 이름이 들어간 쿠폰을 저장한다
+  if (state === 'coupon' && !who){ clearTimeout(autoDlTimer); }
+});
+nameInput.addEventListener('blur', function(){
+  if (state === 'coupon' && !who && !autoDlDone){
+    clearTimeout(autoDlTimer);
+    autoDlTimer = setTimeout(function(){ if (state === 'coupon' && !who && !autoDlDone) saveCoupon(false); }, 1200);
+  }
+});
+
+$('smsBtn').addEventListener('click', function(){
+  if (!requireName()) return;
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  var body = encodeURIComponent(msgText());
+  var href = isIOS
+    ? ('sms:' + SMS_TO + '&body=' + body)
+    : ('sms:' + SMS_TO + '?body=' + body);
+  try{
+    var a = document.createElement('a');
+    a.href = href; a.rel = 'noopener'; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ a.remove(); }, 1500);
+  }catch(e){}
+});
+
+$('shareBtn').addEventListener('click', function(){
+  if (!requireName()) return;
+  var msg = msgText();
+  if (navigator.share){
+    navigator.share({
+      title: '🎁 크리스마스 선물이 도착했어요!',
+      text: msg
+    }).catch(function(err){
+      if (err && err.name === 'AbortError') return;
+      copyText(msg).then(function(){ toast('공유가 안 되면 복사한 문구를 카톡에 붙여넣어 보내세요 💌', 3200); });
+    });
+  } else {
+    copyText(msg).then(function(ok){
+      toast(ok ? '문구를 복사했어요! 카톡에 붙여넣어 보내세요 💌' : '복사가 안 됐어요. 문구를 길게 눌러 복사해 주세요');
+    });
+  }
+});
+
+$('copyBtn').addEventListener('click', function(){
+  if (!requireName()) return;
+  copyText(msgText()).then(function(ok){
+    toast(ok ? '문구를 복사했어요! 카톡에 붙여넣어 보내세요 💌' : '복사가 안 됐어요. 문구를 길게 눌러 복사해 주세요');
+  });
+});
+
+$('replayBtn').addEventListener('click', replayShow);
+
+musicBtn.addEventListener('click', function(){
+  if (bgm.paused){
+    try{ var p = bgm.play(); if (p && p.catch) p.catch(function(){}); }catch(e){}
+  } else {
+    try{ bgm.pause(); }catch(e){}
+  }
+  setTimeout(updateMusicBtn, 60);
+});
+bgm.addEventListener('play', updateMusicBtn);
+bgm.addEventListener('playing', updateMusicBtn);
+bgm.addEventListener('pause', updateMusicBtn);
+bgm.addEventListener('ended', updateMusicBtn);
+
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden){
+    try{ bgm.pause(); }catch(e){}
+  } else if (state !== 'cover'){
+    try{ var p = bgm.play(); if (p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+});
+
+window.addEventListener('resize', function(){
+  initSnow();
+  resizeFx();
+});
+
+/* init */
+initSnow();
+resizeFx();
+vIntro.addEventListener('loadedmetadata', function(){
+  // preload the open clip as soon as the intro data is in
+  try{ vOpen.load(); }catch(e){}
+}, {once: true});
+
+var owned = loadOwned();
+if (owned) enterOwned(owned);
+
+})();
+</script>
+</body>
+</html>
